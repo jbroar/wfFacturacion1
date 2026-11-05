@@ -1,0 +1,15 @@
+-- ============================================================
+-- OBSOLETO - NO EJECUTAR
+-- ============================================================
+-- Este script fue un primer intento de stored procedures para fc_Compras_Partes,
+-- escrito antes de que existieran los procedures reales en la base de datos
+-- [dbAsodumiha3]. Esos procedures (sp_ComprasCab_list/edit/mant/est/insert/delete,
+-- sp_ComprasDet_list/edit/mant/insert/update/est/delete, sp_Suplidores_*) ya fueron
+-- creados por el equipo de base de datos con una estructura distinta a la de este
+-- archivo (ver supli.txt para el script real).
+--
+-- Este archivo hace DROP + CREATE de nombres que YA EXISTEN con la implementacion
+-- correcta. Ejecutarlo pisaria los procedures reales con estas versiones viejas
+-- e incorrectas. fc_Compras_Partes.aspx.vb ya fue actualizado para usar los
+-- procedures reales; este archivo se deja solo como referencia historica.
+-- ============================================================

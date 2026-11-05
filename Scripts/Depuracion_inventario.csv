@@ -1,0 +1,855 @@
+﻿tipo,esquema,nombre,filas,estado,detalle
+Procedimiento,dbo,sp_ServComprobanteTipos_mant,,Blazor,Features/ComprobantesFiscales/ComprobantesFiscalesService.cs
+Procedimiento,dbo,sp_igop_rpt_Combustible_Cobro_Mes,,SIN USO,
+Procedimiento,dbo,spIgTiposCuentas_Edit,,WF,Pages/IG/ig_TiposCuentas.aspx.vb
+Procedimiento,dbo,sp_ct_EnviosRec_List_Edit,,SIN USO,
+Procedimiento,dbo,spMax_Codigo,,WF,Pages/FC/fc_MCodigos.aspx.vb
+Procedimiento,dbo,sp_ServFacturas_ClientesPend_list,,SIN USO,
+Procedimiento,dbo,sp_igop_rpt_Combustible_Cobro_Periodo,,SIN USO,
+Procedimiento,dbo,spIgTiposCuentas_Combo,,WF,App_Code/IgCombos.vb
+Procedimiento,dbo,sp_ct_EnviosRec_Mant,,SIN USO,
+Procedimiento,dbo,spMax_ID,,WF,Pages/FC/fc_MCodigos.aspx.vb
+Procedimiento,dbo,sp_ServFacturas_delete,,SIN USO,
+Procedimiento,dbo,sp_igop_rpt_Combustible_Facturado_Mes,,SIN USO,
+Procedimiento,dbo,spIgTiposCuentas_Mant,,WF,Pages/IG/ig_TiposCuentas.aspx.vb
+Procedimiento,dbo,sp_ct_Facturas_Delete,,SIN USO,
+Procedimiento,dbo,sp_ServFacturas_edit,,SIN USO,
+Procedimiento,dbo,spRpt_CuadrePartesRecibos,,WF,Pages/FC/fc_rpt_CuadrePartesRecibos.aspx.vb
+Procedimiento,dbo,sp_igop_rpt_Combustible_Facturado_Periodo,,SIN USO,
+Procedimiento,dbo,spIgTiposCuentas_Est,,WF,Pages/IG/ig_TiposCuentas.aspx.vb
+Procedimiento,dbo,sp_ct_Facturas_Est,,SIN USO,
+Procedimiento,dbo,sp_envEnvios_Facturas_Pendientes,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_ServFacturas_est,,SIN USO,
+Procedimiento,dbo,sp_igop_rpt_Combustible_Galones_Mes,,SIN USO,
+Procedimiento,dbo,spIgTiposDocumentos_List,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_ct_Facturas_List_Edit,,SIN USO,
+Procedimiento,dbo,sp_envEnvios_Mant,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_ServFacturas_Fecha_list,,Blazor,Features/RampaPos/RampaPosService.cs
+Procedimiento,dbo,sp_igop_rpt_Combustible_Galones_Periodo,,SIN USO,
+Procedimiento,dbo,spIgTiposDocumentos_Edit,,WF,Pages/IG/ig_TipoDocumentos.aspx.vb
+Procedimiento,dbo,sp_ct_Facturas_List_Pend,,SIN USO,
+Procedimiento,dbo,sp_envEnviosDetalle_Mant,,WF,Pages/EN/en_envios.aspx.vb
+Procedimiento,dbo,sp_ServFacturas_insert,,SIN USO,
+Procedimiento,dbo,_aspnet_Membership_GetPassword,,Sistema/Membership,
+Procedimiento,dbo,sp_igop_rpt_Combustible_Gls_Mes,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,spIgTiposDocumentos_Combo,,WF,App_Code/IgCombos.vb
+Procedimiento,dbo,sp_ct_Facturas_list_SinCobrar,,SIN USO,
+Procedimiento,dbo,sp_envEnvios_edit,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_ServFacturas_list,,SIN USO,
+Procedimiento,dbo,_aspnet_Membership_GetPasswordWithFormat,,Sistema/Membership,
+Funcion escalar,dbo,fn_recibos,,SIN USO,
+Procedimiento,dbo,sp_igop_rpt_Combustible_Gls_Mes_New,,SIN USO,
+Procedimiento,dbo,spIgTiposDocumentos_Mant,,WF,Pages/IG/ig_TipoDocumentos.aspx.vb
+Procedimiento,dbo,sp_ct_Facturas_list_SinCobrarChofer,,SIN USO,
+Procedimiento,dbo,sp_envEnviosDetalle_list,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_ServFacturas_mant,,Blazor,llamado desde sp_ServFacturas_POS_FinalizarVenta; llamado desde sp_ServFacturasConsolidacion_Generar
+Procedimiento,dbo,sp_RecibosDetalle,,SIN USO,
+Funcion escalar,dbo,fn_facturas,,SIN USO,
+Procedimiento,dbo,sp_igop_rpt_Combustible_Gls_Periodo,,SIN USO,
+Procedimiento,dbo,spIgTiposDocumentos_Est,,WF,Pages/IG/ig_TipoDocumentos.aspx.vb
+Procedimiento,dbo,sp_ct_Facturas_list_SinCobrarFicha,,SIN USO,
+Procedimiento,dbo,sp_ServFacturas_POS_FinalizarVenta,,Blazor,Features/RampaPos/RampaPosService.cs
+Procedimiento,dbo,sp_igop_rpt_Combustible_imp_Cuadro,,SIN USO,
+Procedimiento,dbo,spIgGrupos_Mant,,WF,Pages/IG/ig_Grupos.aspx.vb
+Vista,posversion,vw_UsuariosRoles,,SIN USO,
+Procedimiento,dbo,sp_ct_Facturas_Mant,,SIN USO,
+Procedimiento,dbo,sp_env_Facturas_EstadoEnvio_Upd,,WF,Pages/EN/en_EnviosFac.aspx.vb
+Procedimiento,dbo,sp_ServFacturas_rpt,,Blazor,Features/RampaPos/RampaPosService.cs
+Procedimiento,dbo,spMant_AnularRecibos,,SIN USO,
+Procedimiento,dbo,sp_igop_rpt_Conceptos,,WF,Pages/IG/ig_rpt_Conceptos.aspx.vb
+Procedimiento,dbo,spIgConceptos_Combo,,WF,App_Code/IgCombos.vb
+Procedimiento,dbo,sp_UsuariosIdentity_List,,SIN USO,
+Procedimiento,dbo,sp_ct_FacturasSinCobrarDetalle,,SIN USO,
+Procedimiento,dbo,sp_envEnvios_Facturas_Procesados,,WF,Pages/EN/en_envios.aspx.vb
+Procedimiento,dbo,sp_ServFacturas_update,,SIN USO,
+Procedimiento,dbo,spRpt_CuadreCobro_bck,,SIN USO,
+Procedimiento,dbo,spIgOperaciones_Est,,WF,UserControl/IG/uc_IgOperaciones.ascx.vb
+Procedimiento,dbo,sp_UsuariosIdentity_Edit,,SIN USO,
+Procedimiento,dbo,sp_ct_FacturasSinCobrarResumen,,SIN USO,
+Procedimiento,dbo,sp_ServFacturasCliente_edit,,SIN USO,
+Procedimiento,dbo,spRpt_Facturas,,WF,App_Code/dsRpt_Facturas.xsd
+Procedimiento,dbo,sp_UsuariosIdentity_LockToggle,,SIN USO,
+Procedimiento,dbo,sp_ct_Fichas,,SIN USO,
+Procedimiento,dbo,sp_ServFacturasConsolidacion_ClientesPendientes,,Blazor,Features/RampaConsolidacion/RampaConsolidacionService.cs
+Procedimiento,dbo,spSelect_FacturasDetalle,,SIN USO,
+Procedimiento,dbo,sp_ct_Paradas_Edit,,SIN USO,
+Procedimiento,dbo,sp_ServFacturasConsolidacion_ConducesPendientes,,Blazor,Features/RampaConsolidacion/RampaConsolidacionService.cs
+Procedimiento,dbo,spIgIngresosAuto,,WF,App_Code/ModelosFacturacion.vb; llamado desde sp_IngresosDia
+Procedimiento,dbo,sp_ct_Paradas_est,,SIN USO,
+Procedimiento,dbo,sp_ServFacturasConsolidacion_Generar,,Blazor,Features/RampaConsolidacion/RampaConsolidacionService.cs
+Procedimiento,dbo,sp_Facturas_Controles,,WF,Pages/CN/cn_Facturas_Controles.aspx.vb
+Procedimiento,dbo,sp_igop_rpt_Ingresos_Gastos_Cta,,WF,Pages/IG/ig_rpt_Ingreso_Gastos.aspx.vb
+Procedimiento,dbo,sp_ct_Paradas_List,,SIN USO,
+Funcion escalar,dbo,fn_CalcMora,,SIN USO,
+Procedimiento,dbo,sp_ServFacturasDetalle_delete,,SIN USO,
+Procedimiento,dbo,sp_igop_rpt_Mes,,WF,Pages/IG/ig_rpt_Mes.aspx.vb
+Procedimiento,dbo,sp_ct_Paradas_List_Edit,,SIN USO,
+Procedimiento,dbo,sp_ServFacturasDetalle_edit,,SIN USO,
+Procedimiento,dbo,sp_igop_rpt_Ingresos_Gastos,,WF,Pages/IG/Ig_rpt_Lista_Ingresos_Gastos.aspx.vb
+Procedimiento,dbo,sp_igop_rpt_Dias,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_ct_Paradas_Mant,,SIN USO,
+Procedimiento,dbo,sp_ServFacturasDetalle_est,,SIN USO,
+Procedimiento,dbo,spRpt_CuadreCombustibles,,WF,App_Code/dsRpt_CuadreCombustibles.xsd; llamado desde spRpt_CuadreRodajes; llamado desde spRpt_CuadreTiposFacturas
+Procedimiento,dbo,sp_ct_Recibos,,SIN USO,
+Procedimiento,dbo,sp_ServFacturasDetalle_insert,,Blazor,llamado desde sp_ServFacturas_POS_FinalizarVenta; llamado desde sp_ServFacturasConsolidacion_Generar
+Procedimiento,dbo,spRpt_CuadrePartes,,WF,App_Code/dsRpt_CuadrePartes.xsd
+Procedimiento,dbo,sp_ct_Recibos_Est,,SIN USO,
+Procedimiento,dbo,sp_ServFacturasDetalle_list,,SIN USO,
+Procedimiento,dbo,sp_ct_Recibos_List_Edit,,SIN USO,
+Procedimiento,dbo,sp_ServFacturasDetalle_list2,,Blazor,Features/RampaPos/RampaPosService.cs
+Procedimiento,dbo,sp_ct_Recibos_Mant,,SIN USO,
+Procedimiento,dbo,sp_ServFacturasDetalle_mant,,SIN USO,
+Funcion tabla,dbo,fnTbl_DeudasFacturas,,SIN USO,
+Procedimiento,dbo,sp_ct_RecibosDetalle_Datos,,SIN USO,
+Procedimiento,dbo,sp_ServFacturasDetalle_update,,SIN USO,
+Procedimiento,dbo,sp_igop_rpt_Resumen_Ingresos_Gastos,,WF,Pages/IG/Ig_rpt_Resumen_Ingreso_Gastos.aspx.vb
+Procedimiento,dbo,sp_ct_RecibosDetalle_est,,SIN USO,
+Procedimiento,dbo,sp_ServRecibos_edit,,SIN USO,
+Procedimiento,dbo,sp_igop_rpt_Rodaje_imp_Cuadro,,SIN USO,
+Procedimiento,dbo,sp_ct_RecibosDetalle_Mant,,SIN USO,
+Procedimiento,dbo,sp_ServRecibos_est,,SIN USO,
+Procedimiento,dbo,sp_ct_rpt_FacturasDia,,SIN USO,
+Procedimiento,dbo,sp_ServRecibos_exist,,SIN USO,
+Procedimiento,dbo,sp_ctrpt_CobrosDias,,SIN USO,
+Procedimiento,dbo,sp_ServRecibos_insert,,SIN USO,
+Procedimiento,dbo,sp_IngresosDia,,WF,Main.aspx.vb
+Procedimiento,dbo,sp_ctrpt_Multas,,SIN USO,
+Procedimiento,dbo,sp_ServRecibos_list,,SIN USO,
+Procedimiento,dbo,spUC_Autoriza,,WF,UserControl/FC/uc_Autoriza.ascx.vb
+Procedimiento,dbo,sp_Kardex_list,,WF,Pages/CM/cm_Kardex.aspx.vb
+Procedimiento,dbo,sp_Estados_edit,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_ServRecibos_mant,,SIN USO,
+Procedimiento,dbo,spUC_Choferes,,WF+Blazor,UserControl/FC/uc_Choferes.ascx.vb; Features/CombustiblePos/CombustiblePosService.cs
+Procedimiento,dbo,sp_List_FacturasPendientes,,SIN USO,
+Procedimiento,dbo,sp_Estados_est,,WF,Pages/FC/fc_MEstados.aspx.vb
+Procedimiento,dbo,sp_ServRecibos_update,,SIN USO,
+Procedimiento,dbo,spUC_Codigos,,WF,UserControl/FC/uc_LicenciaConducir.ascx.vb
+Procedimiento,dbo,sp_MarcasProductos_edit,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Estados_insert,,WF,Pages/FC/fc_MEstados.aspx.vb
+Procedimiento,dbo,spRpt_CobrosDia,,WF,App_Code/dsRpt_CobrosDia.xsd; llamado desde spRpt_CobrosDia_TipoFactura
+Procedimiento,dbo,sp_ServRecibosDetalle_edit,,SIN USO,
+Procedimiento,dbo,spUC_Fichas,,WF,UserControl/FC/uc_Fichas.ascx.vb
+Procedimiento,dbo,sp_MarcasProductos_est,,WF,Pages/CM/cm_MarcasProductos.aspx.vb
+Procedimiento,dbo,sp_Estados_list,,WF,Pages/FC/fc_MEstados.aspx.vb
+Procedimiento,dbo,sp_ServRecibosDetalle_est,,SIN USO,
+Procedimiento,dbo,spUC_FichasAll,,WF+Blazor,UserControl/FC/uc_FichasAll.ascx.vb; Features/CombustiblePos/CombustiblePosService.cs
+Procedimiento,dbo,sp_MarcasProductos_exist,,WF,Pages/CM/cm_MarcasProductos.aspx.vb
+Procedimiento,dbo,sp_Estados_mant,,SIN USO,
+Procedimiento,dbo,spRpt_CombustibleFechas,,WF,App_Code/dsRpt_CombustibleFechas.xsd
+Procedimiento,dbo,sp_ServRecibosDetalle_insert,,SIN USO,
+Procedimiento,dbo,spUC_FichasOtras,,WF,UserControl/FC/uc_FichasOtras.ascx.vb
+Procedimiento,dbo,sp_MarcasProductos_insert,,WF,Pages/CM/cm_MarcasProductos.aspx.vb
+Procedimiento,dbo,sp_Estados_update,,WF,Pages/FC/fc_MEstados.aspx.vb
+Procedimiento,dbo,spRpt_CombustibleMes,,WF,App_Code/dsRpt_CombustibleMes.xsd
+Procedimiento,dbo,sp_envRecepcion_Envios_List,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_ServRecibosDetalle_insert2,,SIN USO,
+Procedimiento,dbo,spUC_Suplidores,,WF,UserControl/FC/uc_Suplidores.ascx.vb
+Procedimiento,dbo,sp_MarcasProductos_list,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_FactFichas_edit,,WF,Pages/CN/cn_CobroControles.aspx.vb
+Procedimiento,dbo,spRpt_CombustibleNoComprado,,WF,App_Code/dsRpt_CmbustibleNoComprado.xsd
+Procedimiento,dbo,sp_envRecepcion_Detalle_List,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_ServRecibosDetalle_list,,SIN USO,
+Procedimiento,dbo,sp_Rpt_DeudaPendiente,,WF,App_Code/dsRpt_DeudaPendiente.xsd
+Procedimiento,dbo,sp_MarcasProductos_select,,WF,Pages/CM/cm_StockActual.aspx.vb
+Procedimiento,dbo,sp_FactFichas_list,,WF,Pages/FC/fc_AbonoFactura.aspx.vb
+Procedimiento,dbo,sp_envRecepcion_Recibir,,WF,Pages/EN/en_Recepcion.aspx.vb
+Procedimiento,dbo,sp_ServRecibosDetalle_mant,,SIN USO,
+Procedimiento,dbo,sp_MarcasProductos_update,,WF,Pages/CM/cm_MarcasProductos.aspx.vb
+Procedimiento,dbo,sp_Suplidores_edit,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,spRpt_ControlesDia,,WF,App_Code/dsRpt_ControlesDia.xsd
+Procedimiento,dbo,sp_Rpt_CuadreEnvios,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_ServRecibosDetalle_rpt,,SIN USO,
+Procedimiento,dbo,sp_Mcodigos_edit,,WF,Pages/FC/fc_MCodigos.aspx.vb
+Procedimiento,dbo,sp_Suplidores_est,,WF,Pages/CM/cm_Suplidores.aspx.vb
+Procedimiento,dbo,sp_FacturaSecuenciaMensual_peek,,Blazor,Features/CombustiblePos/CombustiblePosService.cs
+Procedimiento,dbo,sp_ServRecibosDetalle_update,,SIN USO,
+Procedimiento,dbo,sp_Rpt_EstadoCuentaFicha,,WF,App_Code/vvv/dsRpt_EstadoCuentaFicha.Designer.vb
+Procedimiento,dbo,sp_Mcodigos_est,,WF,Pages/FC/fc_MCodigos.aspx.vb
+Procedimiento,dbo,sp_Suplidores_insert,,SIN USO,
+Procedimiento,dbo,spIgCuentasContables_List,,WF,App_Code/IgCombos.vb
+Procedimiento,dbo,sp_ServServicios_delete,,SIN USO,
+Procedimiento,dbo,sp_Rpt_FacturasFechas,,WF,App_Code/dsRpt_FacturasFechas.xsd
+Procedimiento,dbo,sp_Mcodigos_list,,WF,Pages/FC/fc_MCodigos.aspx.vb
+Procedimiento,dbo,sp_Suplidores_list,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,spIgCuentasContables_Edit,,WF,Pages/IG/ig_CuentasContables.aspx.vb
+Procedimiento,dbo,spUC_Socios,,Blazor,Features/CombustiblePos/CombustiblePosService.cs
+Procedimiento,dbo,sp_ServServicios_edit,,SIN USO,
+Procedimiento,dbo,sp_Mcodigos_mant,,WF,Pages/FC/fc_MCodigos.aspx.vb
+Procedimiento,dbo,sp_Suplidores_mant,,WF,Pages/CM/cm_Suplidores.aspx.vb
+Procedimiento,dbo,spIgCuentasContables_Mant,,WF,Pages/IG/ig_CuentasContables.aspx.vb
+Procedimiento,dbo,sp_ServServicios_est,,SIN USO,
+Procedimiento,dbo,sp_rpt_FacturasDeudasFichas,,SIN USO,
+Procedimiento,dbo,sp_Medidas_est,,WF,Pages/FC/fc_Medidas.aspx.vb
+Procedimiento,dbo,sp_Suplidores_update,,SIN USO,
+Procedimiento,dbo,spIgCuentasContables_Est,,WF,Pages/IG/ig_CuentasContables.aspx.vb
+Procedimiento,dbo,sp_ServServicios_insert,,SIN USO,
+Procedimiento,dbo,sp_Medidas_list_edit,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,spIgComprobantes_CrearSimple,,WF,llamado desde spIgMovimientos_Mant; llamado desde spIgMovimientosCaja_Registrar; llamado desde spIgMovimientos_Registrar
+Procedimiento,dbo,sp_ServServicios_list,,Blazor,Features/RampaPos/RampaPosService.cs
+Procedimiento,dbo,sp_rpt_InformeDeudasSocio,,WF,App_Code/dsRpt_InformeDeudasSocio.xsd
+Procedimiento,dbo,sp_Medidas_List_Fecha,,SIN USO,
+Procedimiento,dbo,spIgComprobantes_Anular,,WF,llamado desde spIgApertura_Anular; llamado desde spIgMovimientosCaja_Revertir; llamado desde spIgMovimientos_Revertir
+Procedimiento,dbo,sp_ServServicios_mant,,SIN USO,
+Procedimiento,dbo,sp_Medidas_Mant,,WF,Pages/FC/fc_Medidas.aspx.vb
+Procedimiento,dbo,spIgComprobantes_List,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_ServServicios_update,,SIN USO,
+Procedimiento,dbo,sp_MEstados_edit,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,spIgComprobantes_Edit,,WF,Pages/IG/ig_Comprobantes.aspx.vb
+Procedimiento,dbo,sp_ServVehiculos_delete,,SIN USO,
+Procedimiento,dbo,sp_MEstados_est,,WF,Pages/FC/fc_MEstados.aspx.vb
+Procedimiento,dbo,sp_Rpt_CuadreCombustibles,,WF,llamado desde spRpt_CuadreRodajes; llamado desde spRpt_CuadreTiposFacturas
+Procedimiento,dbo,spIgComprobantes_Detalle,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_ServVehiculos_edit,,Blazor,Features/RampaPos/RampaPosService.cs
+Procedimiento,dbo,sp_MEstados_list,,WF,Pages/FC/fc_MEstados.aspx.vb
+Procedimiento,dbo,sp_upgraddiagrams,,SIN USO,
+Procedimiento,dbo,spRpt_Acuerdos,,WF,App_Code/dsRpt_Acuerdos.xsd
+Procedimiento,dbo,spIgCajas_RecalcBalance,,WF,llamado desde spIgMovimientosCaja_Registrar; llamado desde spIgMovimientosCaja_Revertir
+Procedimiento,dbo,sp_ServVehiculos_est,,SIN USO,
+Procedimiento,dbo,sp_MEstados_mant,,SIN USO,
+Procedimiento,dbo,sp_ComprasCab_list,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,spIgCajas_List,,WF,App_Code/IgCombos.vb
+Procedimiento,dbo,sp_ServVehiculos_insert,,SIN USO,
+Procedimiento,dbo,sp_OrdenesCompra_anular,,WF,Pages/CM/cm_OrdenesCompra.aspx.vb
+Procedimiento,dbo,sp_AjusteInventario_insertar,,WF,Pages/CM/cm_AjusteInventario.aspx.vb
+Procedimiento,dbo,sp_ComprasCab_mant,,WF,Pages/FC/fc_Compras_Partes.aspx.vb
+Procedimiento,dbo,spIgCajas_Edit,,WF,Pages/IG/ig_Cajas.aspx.vb
+Procedimiento,dbo,sp_ServVehiculos_list,,SIN USO,
+Procedimiento,dbo,spRpt_CuadreRodajes,,WF,App_Code/dsRpt_CuadreRodaje.xsd; llamado desde spRpt_CuadreRodajesTotal; llamado desde spRpt_CuadreTiposFacturasTotal
+Procedimiento,dbo,sp_OrdenesCompra_aprobar,,WF,Pages/CM/cm_OrdenesCompra.aspx.vb
+Procedimiento,dbo,sp_AjusteInventario_list,,WF,Pages/CM/cm_AjusteInventario.aspx.vb
+Procedimiento,dbo,sp_ComprasCab_est,,WF,Pages/FC/fc_Compras_Partes.aspx.vb
+Procedimiento,dbo,spIgCajas_Mant,,WF,Pages/IG/ig_Cajas.aspx.vb
+Procedimiento,dbo,sp_ServVehiculos_mant,,SIN USO,
+Procedimiento,dbo,spRpt_CuadreRodajesTotal,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_OrdenesCompra_exist,,WF,Pages/CM/cm_OrdenesCompra.aspx.vb
+Procedimiento,dbo,sp_helpdiagrams,,Sistema/Membership,
+Procedimiento,dbo,sp_ComprasCab_edit,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,spIgCajas_Est,,WF,Pages/IG/ig_Cajas.aspx.vb
+Procedimiento,dbo,sp_ServVehiculos_Placa,,SIN USO,
+Procedimiento,dbo,spRpt_CuadreControlesTotal,,SIN USO,
+Procedimiento,dbo,sp_OrdenesCompra_insert,,WF,Pages/CM/cm_OrdenesCompra.aspx.vb
+Procedimiento,dbo,sp_helpdiagramdefinition,,Sistema/Membership,
+Procedimiento,dbo,spIgMovimientosCaja_Registrar,,WF,llamado desde spIgMovimientosCaja_Mant; llamado desde spIgDepositos_Confirmar
+Procedimiento,dbo,sp_ServVehiculos_PlacaEdit,,SIN USO,
+Procedimiento,dbo,spRpt_Cuadrecontroles,,SIN USO,
+Procedimiento,dbo,sp_OrdenesCompra_update,,WF,Pages/CM/cm_OrdenesCompra.aspx.vb
+Procedimiento,dbo,sp_creatediagram,,Sistema/Membership,
+Procedimiento,dbo,spIgMovimientosCaja_Revertir,,WF,llamado desde spIgMovimientosCaja_Anular; llamado desde spIgDepositos_Anular
+Procedimiento,dbo,spRpt_DeudaPendiente,,SIN USO,
+Procedimiento,dbo,sp_ServVehiculos_placaInsert,,SIN USO,
+Procedimiento,dbo,sp_OrdenesCompraDet_delete,,WF,Pages/CM/cm_OrdenesCompra.aspx.vb
+Procedimiento,dbo,sp_renamediagram,,Sistema/Membership,
+Procedimiento,dbo,spIgMovimientosCaja_Mant,,WF,Pages/IG/ig_MovimientosCaja.aspx.vb
+Procedimiento,dbo,sp_ServVehiculos_update,,SIN USO,
+Procedimiento,dbo,sp_OrdenesCompraDet_insert,,WF,Pages/CM/cm_OrdenesCompra.aspx.vb
+Procedimiento,dbo,sp_alterdiagram,,Sistema/Membership,
+Procedimiento,dbo,spIgMovimientosCaja_Anular,,WF,Pages/IG/ig_MovimientosCaja.aspx.vb
+Procedimiento,dbo,sp_ServVehiculosClientes_list,,SIN USO,
+Procedimiento,dbo,sp_OrdenesCompraDet_list,,WF,Pages/CM/cm_OrdenesCompra.aspx.vb
+Procedimiento,dbo,sp_dropdiagram,,Sistema/Membership,
+Procedimiento,dbo,spIgMovimientosCaja_List,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Partes_edit,,WF,App_Code/ModelosFacturacion.vb
+Funcion escalar,dbo,fn_diagramobjects,,SIN USO,
+Procedimiento,dbo,spIgMovimientosCaja_Edit,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,spRpt_FacturasDia,,WF,App_Code/dsRpt_FacturasDia.xsd
+Procedimiento,dbo,spIgGrupos_list,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Socios_edit,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Partes_est,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,spIgConciliaciones_Totales,,WF,App_Code/ModelosFacturacion.vb; llamado desde spIgConciliaciones_Cerrar
+Procedimiento,dbo,spIgGrupos_Edit,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Socios_est,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Partes_insert,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,spIgConciliaciones_List,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,spRpt_FacturasPeriodo,,WF,App_Code/dsRpt_FacturasPeriodo.xsd
+Procedimiento,dbo,spIgGrupos_Combo,,WF,App_Code/IgCombos.vb
+Procedimiento,dbo,sp_Partes_list,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_ComprasDet_list,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,spIgConciliaciones_Mant,,WF,Pages/IG/ig_Conciliaciones.aspx.vb
+Procedimiento,dbo,sp_Socios_list,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Partes_Mant,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,spIgConciliaciones_Pendientes,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Socios_mant,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Partes_update,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_ActualizarChoferes,,SIN USO,
+Procedimiento,dbo,sp_ComprasDet_est,,WF,Pages/FC/fc_Compras_Partes.aspx.vb
+Procedimiento,dbo,spIgConciliaciones_SetMarcas,,WF,Pages/IG/ig_Conciliaciones.aspx.vb
+Procedimiento,dbo,spIgGrupos_est,,WF,Pages/IG/ig_Grupos.aspx.vb
+Procedimiento,dbo,sp_pre_Clientes_del,,SIN USO,
+Procedimiento,dbo,sp_ActualizarChoferesFacturas,,SIN USO,
+Procedimiento,dbo,sp_FacturaSecuenciaMensual_next,,WF+Blazor,App_Code/Class_Consultas.vb; llamado desde sp_ServFacturas_POS_FinalizarVenta; llamado desde sp_ServFacturasConsolidacion_Generar
+Procedimiento,dbo,spIgConciliaciones_Cerrar,,WF,Pages/IG/ig_Conciliaciones.aspx.vb
+Procedimiento,dbo,spRpt_RecibosPeriodo,,WF,App_Code/dsRpt_RecibosPeriodo.xsd
+Procedimiento,dbo,sp_StockActual_list,,WF,Pages/CM/cm_StockActual.aspx.vb
+Procedimiento,dbo,sp_pre_Clientes_est,,SIN USO,
+Procedimiento,dbo,sp_ActualizarChoferesNew,,SIN USO,
+Procedimiento,dbo,sp_ComprasDet_insert,,WF,Pages/FC/fc_Compras_Partes.aspx.vb
+Procedimiento,dbo,spIgConciliaciones_Anular,,WF,Pages/IG/ig_Conciliaciones.aspx.vb
+Procedimiento,dbo,spRpt_ResumenCobro,,WF,App_Code/dsRpt_ResumenCobro.xsd; llamado desde spRpt_CuadreCombustibles; llamado desde sp_Rpt_CuadreCombustibles
+Vista,dbo,vi_CT_EstadosF,,SIN USO,
+Procedimiento,dbo,sp_Suplidores_delete,,SIN USO,
+Procedimiento,dbo,sp_pre_Clientes_ins,,SIN USO,
+Procedimiento,dbo,spIgRpt_EstadoCuenta,,WF,App_Code/ModelosFacturacion.vb
+Vista,dbo,vi_Fichas,,SIN USO,
+Procedimiento,dbo,sp_pre_Clientes_list_edit,,SIN USO,
+Procedimiento,dbo,sp_ActualizarConsultas,,SIN USO,
+Procedimiento,dbo,spIgRpt_EstadoCaja,,WF,App_Code/ModelosFacturacion.vb; llamado desde spIgRpt_EstadoCuenta
+Vista,dbo,vi_Tablas,,SIN USO,
+Procedimiento,dbo,sp_Upd_FacturasDeudas,,SIN USO,
+Procedimiento,dbo,sp_pre_Clientes_Mant,,SIN USO,
+Procedimiento,dbo,sp_ActualizarCuentas,,SIN USO,
+Procedimiento,dbo,spIgRpt_LibroDiario,,WF,App_Code/ModelosFacturacion.vb; llamado desde spIgRpt_EstadoCuenta
+Procedimiento,dbo,spRpt_ResumenCobrosDia,,WF,App_Code/dsRpt_ResumenCobrosDia.xsd
+Vista,dbo,viBancos,,SIN USO,
+Procedimiento,dbo,sp_Usuarios_edit,,WF,Pages/ADM/amd_Usuarios.aspx.vb
+Procedimiento,dbo,sp_Trasferencia_Facturas,,WF,Pages/FC/fc_Transferencias.aspx.vb
+Procedimiento,dbo,sp_pre_Clientes_upd,,SIN USO,
+Procedimiento,dbo,sp_ActualizarFacturaccion,,SIN USO,
+Procedimiento,dbo,spIgRpt_Balanza,,WF,App_Code/ModelosFacturacion.vb; llamado desde spIgRpt_EstadoCuenta
+Vista,dbo,viC_Origenes,,SIN USO,
+Procedimiento,dbo,sp_Usuarios_est,,WF,Pages/ADM/amd_Usuarios.aspx.vb
+Procedimiento,dbo,sp_pre_Clientes_Update,,SIN USO,
+Procedimiento,dbo,sp_ActualizarPrestamos,,SIN USO,
+Vista,dbo,viC_Tarifas,,SIN USO,
+Procedimiento,dbo,sp_Usuarios_insert,,SIN USO,
+Procedimiento,dbo,spUC_Paradas,,WF,UserControl/CT/uc_Paradas.ascx.vb
+Procedimiento,dbo,sp_pre_Pagos_est,,SIN USO,
+Procedimiento,dbo,spRpt_RodajesDia,,WF,App_Code/dsRpt_RodajesDia.xsd
+Vista,dbo,viC_TipCombustibles,,WF,llamado desde sp_Medidas_list_edit
+Procedimiento,dbo,sp_Usuarios_list,,WF,Pages/ADM/amd_Usuarios.aspx.vb
+Procedimiento,dbo,sp_env_Facturas_Mant,,WF,Pages/EN/en_EnviosFac.aspx.vb
+Procedimiento,dbo,sp_pre_Pagos_list_edit,,SIN USO,
+Procedimiento,dbo,spRpt_RodajesNoCobrado,,WF,App_Code/dsRpt_RodajesNoCobrado.xsd
+Vista,dbo,viC_TipMedidas,,WF,llamado desde sp_Partes_edit; llamado desde sp_Partes_list
+Procedimiento,dbo,sp_Usuarios_mant,,WF,Pages/ADM/amd_Usuarios.aspx.vb
+Procedimiento,dbo,sp_env_Facturas_List,,WF,Pages/EN/en_EnviosFac.aspx.vb
+Procedimiento,dbo,sp_pre_Pagos_Mant,,SIN USO,
+Vista,dbo,viCobrosRealizados,,SIN USO,
+Procedimiento,dbo,sp_Usuarios_update,,SIN USO,
+Procedimiento,dbo,sp_env_Facturas_Pendientes,,SIN USO,
+Procedimiento,dbo,sp_pre_PagosDetalle_est,,SIN USO,
+Vista,dbo,viCondiciones,,SIN USO,
+Procedimiento,dbo,sp_VentasProductos_anular,,WF,Pages/CM/cm_VentaProductos.aspx.vb
+Procedimiento,dbo,sp_env_Facturas_Est,,WF,Pages/EN/en_EnviosFac.aspx.vb
+Procedimiento,dbo,sp_pre_Prestamos_Cheque,,SIN USO,
+Procedimiento,dbo,sp_Anos,,SIN USO,
+Vista,dbo,viDescRodaje,,SIN USO,
+Procedimiento,dbo,sp_VentasProductos_confirmar,,WF,Pages/CM/cm_VentaProductos.aspx.vb
+Procedimiento,dbo,sp_env_Recibos_Mant,,WF,Pages/EN/en_EnviosRec.aspx.vb
+Procedimiento,dbo,sp_pre_Prestamos_est,,SIN USO,
+Procedimiento,dbo,sp_Anular_Recibos,,WF,Pages/FC/fc_AnularRecibos.aspx.vb
+Vista,dbo,viDetalleCobros,,WF,llamado desde spRpt_FacturasPeriodo
+Procedimiento,dbo,sp_VentasProductos_edit,,WF,Pages/CM/cm_VentaProductos.aspx.vb
+Procedimiento,dbo,sp_env_Recibos_List,,SIN USO,
+Procedimiento,dbo,sp_pre_Prestamos_Update,,SIN USO,
+Procedimiento,dbo,spIgApertura_Pendientes,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Aplicaciones_delete,,SIN USO,
+Procedimiento,dbo,spSelect_FichaControles,,WF,Pages/CN/cn_Facturas_Controles.aspx.vb
+Vista,dbo,viDiaMora,,SIN USO,
+Procedimiento,dbo,sp_VentasProductos_exist,,WF,Pages/CM/cm_VentaProductos.aspx.vb
+Procedimiento,dbo,sp_env_Recibos_Est,,WF,Pages/EN/en_EnviosRec.aspx.vb
+Procedimiento,dbo,sp_pre_PrestamosCuotas_del,,SIN USO,
+Procedimiento,dbo,spIgApertura_Generar,,WF,Pages/IG/ig_Apertura.aspx.vb
+Procedimiento,dbo,sp_Aplicaciones_edit,,WF,Pages/ADM/amd_Modulos.aspx.vb
+Procedimiento,dbo,spSelect_FichaRodaje,,WF,Pages/CR/cr_Facturas_Rodajes.aspx.vb
+Vista,dbo,viE_Asignaciones,,SIN USO,
+Procedimiento,dbo,sp_VentasProductos_insert,,WF,Pages/CM/cm_VentaProductos.aspx.vb
+Procedimiento,dbo,sp_pre_PrestamosCuotas_est,,SIN USO,
+Procedimiento,dbo,spIgApertura_Anular,,WF,Pages/IG/ig_Apertura.aspx.vb
+Procedimiento,dbo,sp_Aplicaciones_est,,WF,Pages/ADM/amd_Modulos.aspx.vb
+Vista,dbo,viE_EstadoFacturas,,WF,llamado desde sp_Facturas_List_Pend; llamado desde sp_Facturas_Rodaje_Pend
+Procedimiento,dbo,sp_VentasProductos_list,,WF,Pages/CM/cm_VentaProductos.aspx.vb
+Procedimiento,dbo,sp_pre_Rpt_Cuotas,,SIN USO,
+Procedimiento,dbo,spIgApertura_List,,WF,Pages/IG/ig_Apertura.aspx.vb
+Procedimiento,dbo,sp_Aplicaciones_insert,,SIN USO,
+Vista,dbo,viE_Estados,,WF+Blazor,llamado desde sp_ServFacturas_Fecha_list; llamado desde sp_envEnvios_edit; llamado desde sp_ServFacturas_rpt
+Procedimiento,dbo,sp_VentasProductos_update,,WF,Pages/CM/cm_VentaProductos.aspx.vb
+Procedimiento,dbo,sp_Aplicaciones_list,,WF,Pages/ADM/amd_Modulos.aspx.vb
+Vista,dbo,viE_TipInteres,,SIN USO,
+Procedimiento,dbo,sp_VentasProductosDet_delete,,WF,Pages/CM/cm_VentaProductos.aspx.vb
+Procedimiento,dbo,sp_pre_Rpt_FacturasDeudas,,SIN USO,
+Procedimiento,dbo,sp_Aplicaciones_mant,,WF,Pages/ADM/amd_Modulos.aspx.vb
+Vista,dbo,viE_TipPrestamos,,SIN USO,
+Procedimiento,dbo,sp_VentasProductosDet_insert,,WF,Pages/CM/cm_VentaProductos.aspx.vb
+Procedimiento,dbo,sp_pre_Rpt_FacturasDeudasGeneral,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,spSelect_AcuerdosDetalle,,SIN USO,
+Procedimiento,dbo,sp_Aplicaciones_update,,SIN USO,
+Vista,dbo,ViFactCombSocios,,SIN USO,
+Procedimiento,dbo,sp_VentasProductosDet_list,,WF,Pages/CM/cm_VentaProductos.aspx.vb
+Procedimiento,dbo,sp_pre_rpt_FacturasDeudasPrestamo,,SIN USO,
+Procedimiento,dbo,spSelect_AcuerdosPendientes,,SIN USO,
+Procedimiento,dbo,sp_BombaUltimaLectura,,Blazor,Features/CombustiblePos/CombustiblePosService.cs
+Vista,dbo,ViSociosFichas,,SIN USO,
+Procedimiento,dbo,spAct_Detalles,,SIN USO,
+Procedimiento,dbo,sp_pre_rpt_FacturasDeudasPrestamoFichas,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Fichas_delete,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_BuscarCampos,,SIN USO,
+Vista,dbo,viMedidaTanques,,SIN USO,
+Procedimiento,dbo,spAnular_Recibos,,SIN USO,
+Procedimiento,dbo,sp_pre_Rpt_ResumenDeudaPendiente,,SIN USO,
+Procedimiento,dbo,sp_Fichas_edit,,WF,App_Code/ModelosFacturacion.vb
+Vista,dbo,viPorcientoMora,,SIN USO,
+Procedimiento,dbo,spCalc_TotalDeuda,,SIN USO,
+Procedimiento,dbo,sp_pre_Update_Clientes,,SIN USO,
+Procedimiento,dbo,sp_Fichas_est,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_CatProductos_edit,,WF,App_Code/ModelosFacturacion.vb
+Vista,dbo,viPre_ClientePre,,SIN USO,
+Procedimiento,dbo,spIgBancos_List,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,spConv_NumeroLetra,,SIN USO,
+Procedimiento,dbo,sp_pre_Update_Prestamos,,SIN USO,
+Procedimiento,dbo,spSelect_FichaLavado,,SIN USO,
+Procedimiento,dbo,sp_Fichas_insert,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_CatProductos_est,,WF,Pages/CM/cm_CatProductos.aspx.vb
+Vista,dbo,viPre_ClientePrestamos,,SIN USO,
+Procedimiento,dbo,spIgBancos_Edit,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,spCT_FacturasSinCobrar_Detalles,,SIN USO,
+Funcion escalar,dbo,fn_Limp_Mask,,SIN USO,
+Procedimiento,dbo,sp_Productos_edit,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Fichas_list,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_CatProductos_exist,,WF,Pages/CM/cm_CatProductos.aspx.vb
+Vista,dbo,viPre_ClientesSinPrestamos,,SIN USO,
+Procedimiento,dbo,spIgBancos_Combo,,SIN USO,
+Procedimiento,dbo,spCT_FacturasSinCobrar_Resumen,,SIN USO,
+Funcion escalar,dbo,fn_Mask,,SIN USO,
+Procedimiento,dbo,sp_Productos_est,,WF,Pages/CM/cm_Productos.aspx.vb
+Procedimiento,dbo,sp_Fichas_mant,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_CatProductos_insert,,WF,Pages/CM/cm_CatProductos.aspx.vb
+Vista,dbo,viPre_Prestamos,,SIN USO,
+Procedimiento,dbo,spIgBancos_Mant,,WF,Pages/IG/ig_Bancos.aspx.vb
+Procedimiento,dbo,spDel_Detalles,,SIN USO,
+Funcion escalar,dbo,fn_Origen,,WF,llamado desde sp_igop_rpt_Ingresos_Gastos
+Procedimiento,dbo,sp_Productos_exist,,WF,Pages/CM/cm_Productos.aspx.vb
+Procedimiento,dbo,sp_Fichas_Rodaje,,SIN USO,
+Procedimiento,dbo,sp_CatProductos_list,,WF,App_Code/ModelosFacturacion.vb
+Vista,dbo,viPre_Recibos,,SIN USO,
+Procedimiento,dbo,spIgBancos_Est,,WF,Pages/IG/ig_Bancos.aspx.vb
+Procedimiento,dbo,spDel_Factura,,SIN USO,
+Procedimiento,dbo,sp_Productos_insert,,WF,Pages/CM/cm_Productos.aspx.vb
+Procedimiento,dbo,sp_Fichas_SinRodaje,,SIN USO,
+Procedimiento,dbo,sp_CatProductos_select,,WF,Pages/CM/cm_StockActual.aspx.vb
+Vista,dbo,viReporteDeuda,,SIN USO,
+Procedimiento,dbo,spIgDepositos_List,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Productos_list,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Fichas_todas,,SIN USO,
+Procedimiento,dbo,sp_CatProductos_update,,WF,Pages/CM/cm_CatProductos.aspx.vb
+Vista,dbo,viRodajes,,SIN USO,
+Procedimiento,dbo,spIgDepositos_Edit,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,spIgConceptos_Edit,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Productos_select,,WF,Pages/CM/cm_AjusteInventario.aspx.vb
+Procedimiento,dbo,sp_Fichas_update,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Choferes_edit,,WF,App_Code/ModelosFacturacion.vb
+Vista,dbo,viTanques,,SIN USO,
+Procedimiento,dbo,spIgDepositos_Mant,,WF,Pages/IG/ig_Depositos.aspx.vb
+Procedimiento,dbo,spIgConceptos_est,,WF,Pages/IG/ig_Conceptos.aspx.vb
+Procedimiento,dbo,sp_Productos_update,,WF,Pages/CM/cm_Productos.aspx.vb
+Procedimiento,dbo,sp_FichasNoSocios_list,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Choferes_est,,WF,App_Code/ModelosFacturacion.vb
+Vista,dbo,viTipoAcuerdos,,SIN USO,
+Procedimiento,dbo,spIgDepositos_Confirmar,,WF,Pages/IG/ig_Depositos.aspx.vb
+Procedimiento,dbo,sp_Recepciones_anular,,WF,Pages/CM/cm_Recepciones.aspx.vb
+Procedimiento,dbo,sp_FichasSocio_edit,,WF,App_Code/ModelosFacturacion.vb
+Vista,dbo,viTipoFacturas,,WF+Blazor,App_Code/Class_Consultas.vb; llamado desde sp_rpt_InformeDeudasSocio; llamado desde sp_pre_Rpt_FacturasDeudasGeneral
+Procedimiento,dbo,spIgDepositos_Anular,,WF,Pages/IG/ig_Depositos.aspx.vb
+Procedimiento,dbo,spIgConceptos_list,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Recepciones_confirmar,,WF,Pages/CM/cm_Recepciones.aspx.vb
+Procedimiento,dbo,sp_FichasSocio_list,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Choferes_list,,WF,App_Code/ModelosFacturacion.vb
+Vista,dbo,viTipoFichas,,WF,llamado desde sp_FichasNoSocios_list; llamado desde sp_FichasSocio_edit; llamado desde sp_FichasSocio_list
+Procedimiento,dbo,spIgConceptos_Mant,,WF,Pages/IG/ig_Conceptos.aspx.vb
+Procedimiento,dbo,sp_Recepciones_exist,,WF,Pages/CM/cm_Recepciones.aspx.vb
+Procedimiento,dbo,sp_Choferes_Mant,,WF,App_Code/ModelosFacturacion.vb
+Vista,dbo,viTipoRecibos,,SIN USO,
+Procedimiento,dbo,sp_Recepciones_insert,,WF,Pages/CM/cm_Recepciones.aspx.vb
+Vista,dbo,viUnidadMedidas,,SIN USO,
+Procedimiento,dbo,spIgCuentas_Edit,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Recepciones_update,,WF,Pages/CM/cm_Recepciones.aspx.vb
+Procedimiento,dbo,sp_Codigos_edit,,WF,Pages/FC/fc_MCodigos.aspx.vb
+Vista,dbo,viUnidadMedidaz,,SIN USO,
+Procedimiento,dbo,spIgCuentas_Est,,WF,Pages/IG/ig_Cuentas.aspx.vb
+Procedimiento,dbo,sp_RecepcionesDet_delete,,WF,Pages/CM/cm_Recepciones.aspx.vb
+Procedimiento,dbo,sp_Codigos_est,,WF,Pages/FC/fc_MCodigos.aspx.vb
+Procedimiento,dbo,sp_RecepcionesDet_insert,,WF,Pages/CM/cm_Recepciones.aspx.vb
+Procedimiento,dbo,sp_Codigos_insert,,WF,Pages/FC/fc_MCodigos.aspx.vb
+Procedimiento,dbo,spIgCuentas_List,,WF,Pages/IG/ig_Cuentas.aspx.vb; llamado desde spIgTiposEstados_List
+Procedimiento,dbo,sp_RecepcionesDet_list,,WF,Pages/CM/cm_Recepciones.aspx.vb
+Procedimiento,dbo,spRpt_ResumenPartes,,SIN USO,
+Procedimiento,dbo,sp_Ig_Cuentas_List_Edit,,SIN USO,
+Procedimiento,dbo,sp_Codigos_list,,WF,Pages/FC/fc_MCodigos.aspx.vb
+Procedimiento,dbo,spIgCuentas_Mant,,WF,Pages/IG/ig_Cuentas.aspx.vb
+Procedimiento,dbo,spRpt_ResumenCombustibles,,SIN USO,
+Procedimiento,dbo,sp_Codigos_update,,WF,Pages/FC/fc_MCodigos.aspx.vb
+Procedimiento,dbo,spIgIngresos,,SIN USO,
+Procedimiento,dbo,sp_Recibos_edit,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Companias_edit,,WF+Blazor,App_Code/ModelosFacturacion.vb; Features/Company/CompanyProfileService.cs
+Procedimiento,dbo,sp_Recibos_est,,WF,Pages/CN/cn_CobroControles.aspx.vb
+Procedimiento,dbo,spIgCuentas_RecalcBalance,,WF,llamado desde spIgMovimientos_Registrar; llamado desde spIgMovimientos_Revertir
+Procedimiento,dbo,spIgOperaciones_Edit,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Facturas_edit,,WF+Blazor,App_Code/ModelosFacturacion.vb; Features/CombustiblePos/CombustiblePosService.cs
+Procedimiento,dbo,sp_ig_Operaciones_est,,SIN USO,
+Procedimiento,dbo,spIgMovimientos_Registrar,,WF,llamado desde spIgDepositos_Confirmar; llamado desde spIgMovimientos_Mant
+Procedimiento,dbo,sp_Recibos_Fecha,,WF,Pages/FC/fc_AnularRecibos.aspx.vb
+Procedimiento,dbo,sp_Facturas_est,,WF,Pages/CN/cn_Facturas_Controles.aspx.vb
+Procedimiento,dbo,spIgMovimientos_Revertir,,WF,llamado desde spIgDepositos_Anular; llamado desde spIgMovimientos_Anular
+Procedimiento,dbo,spIgOperaciones_List,,WF,App_Code/ModelosFacturacion.vb; llamado desde spIgTiposEstados_List
+Procedimiento,dbo,spIgMovimientos_Mant,,WF,Pages/IG/ig_Movimientos.aspx.vb
+Procedimiento,dbo,spIgMovimientos_Anular,,WF,Pages/IG/ig_Movimientos.aspx.vb
+Procedimiento,dbo,spIgOperaciones_Mant,,WF,UserControl/IG/uc_IgCargaExcel.ascx.vb
+Procedimiento,dbo,sp_Recibos_Mant,,WF,Pages/CN/cn_CobroControles.aspx.vb
+Procedimiento,dbo,spIgMovimientos_List,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,spIgMovimientos_Edit,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,spIgRpt_CierreCombustibleDiario,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Facturas_List_Pend,,WF,Pages/CN/cn_CobroControles.aspx.vb
+Procedimiento,dbo,sp_Compras_edit,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,spIgRpt_CierreFactCombustible,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Facturas_Mant,,WF,Pages/FC/fc_Facturas_Combustibles.aspx.vb
+Procedimiento,dbo,sp_Compras_est,,WF,Pages/FC/fc_Compras.aspx.vb
+Procedimiento,dbo,spIgRpt_CierreFactura,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Facturas_Registro,,WF+Blazor,Pages/FC/fc_Facturas_Combustibles.aspx.vb; Features/CombustiblePos/CombustiblePosService.cs
+Procedimiento,dbo,sp_Compras_exist,,WF,Pages/FC/fc_Compras.aspx.vb
+Procedimiento,dbo,spIgRpt_CierrePendiente,,SIN USO,
+Procedimiento,dbo,sp_Facturas_Rodaje,,WF,Pages/CR/cr_Facturas_Rodajes.aspx.vb
+Procedimiento,dbo,sp_ig_rpt_Mes_Comb,,SIN USO,
+Procedimiento,dbo,sp_Compras_insert,,WF,Pages/FC/fc_Compras.aspx.vb
+Procedimiento,dbo,spIgRpt_CierreRecibo,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_Facturas_Rodaje_Delete,,WF,Pages/CR/cr_Facturas_Rodajes.aspx.vb
+Procedimiento,dbo,sp_ig_rpt_Mes_Rodaje,,SIN USO,
+Procedimiento,dbo,sp_Compras_list,,WF,Pages/FC/fc_Compras.aspx.vb
+Procedimiento,dbo,sp_RecibosDetalle_list,,WF,Pages/CN/cn_CobroControles.aspx.vb
+Procedimiento,dbo,sp_Facturas_Rodaje_Pend,,WF,Pages/CR/cr_CobroRodajes.aspx.vb
+Procedimiento,dbo,sp_Compras_mant,,WF,Pages/FC/fc_Facturas_Compras.aspx.vb; llamado desde sp_Compras_insert
+Procedimiento,dbo,sp_RecibosDetalle_Mant,,WF,Pages/CN/cn_CobroControles.aspx.vb
+Procedimiento,dbo,sp_Compras_update,,WF,Pages/FC/fc_Compras.aspx.vb
+Procedimiento,dbo,sp_rpt_StockMinimo,,WF,Pages/CM/cm_rpt_StockMinimo.aspx.vb
+Procedimiento,dbo,sp_ServClientes_delete,,SIN USO,
+Procedimiento,dbo,sp_Conv_NumeroLetra,,SIN USO,
+Procedimiento,dbo,sp_ServClientes_edit,,SIN USO,
+Procedimiento,dbo,sp_FacturasDetalle_edit,,WF+Blazor,App_Code/ModelosFacturacion.vb; Features/CombustiblePos/CombustiblePosService.cs
+Procedimiento,dbo,sp_igop_DeudaTotal,,WF,Pages/IG/ig_DeudaTotal.aspx.vb
+Procedimiento,dbo,sp_ct_Consulta_minutos,,SIN USO,
+Procedimiento,dbo,spList_FacturasPendientes,,SIN USO,
+Procedimiento,dbo,sp_ServClientes_est,,SIN USO,
+Procedimiento,dbo,sp_igop_rpt_Anos,,WF,Pages/IG/ig_rpt_Anos.aspx.vb
+Procedimiento,dbo,sp_ct_Controles_edit,,SIN USO,
+Procedimiento,dbo,sp_ServClientes_FactPend_list,,SIN USO,
+Procedimiento,dbo,sp_FacturasDetalle_exist,,SIN USO,
+Procedimiento,dbo,sp_ct_Controles_est,,SIN USO,
+Procedimiento,dbo,sp_ServClientes_FactPendFecha_list,,SIN USO,
+Procedimiento,dbo,sp_FacturasDetalle_insert,,WF,Pages/FC/fc_Ventas_Partes.aspx.vb
+Procedimiento,dbo,sp_igop_rpt_ChequesBeneficiarios,,WF,Pages/IG/Ig_rpt_Beneficiarios.aspx.vb
+Procedimiento,dbo,sp_ct_Controles_list,,SIN USO,
+Procedimiento,dbo,sp_ServClientes_FactPendVehiculo_list,,SIN USO,
+Procedimiento,dbo,sp_FacturasDetalle_list,,WF,Pages/FC/fc_Facturas_Combustibles.aspx.vb
+Procedimiento,dbo,sp_igop_rpt_Comb_Ano_Cobro,,WF,Pages/IG/Ig_rpt_Comb_Ano_Cobro.aspx.vb
+Procedimiento,dbo,spIgTiposEstados_List,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_ct_Controles_list_edit,,SIN USO,
+Procedimiento,dbo,spRpt_CuadreTiposFacturas,,WF,Pages/CN/cn_rpt_CuadreControles.aspx.vb; llamado desde spRpt_CuadreTiposFacturasTotal
+Procedimiento,dbo,sp_ServClientes_insert,,SIN USO,
+Procedimiento,dbo,sp_igop_rpt_Comb_Ano_Facturado,,WF,Pages/IG/Ig_rpt_Comb_Ano_Facturado.aspx.vb
+Procedimiento,dbo,spIgTiposEstados_Edit,,WF,Pages/IG/ig_TiposEstados.aspx.vb
+Procedimiento,dbo,sp_ct_Controles_Mant,,SIN USO,
+Procedimiento,dbo,spRpt_CuadreTiposFacturasTotal,,WF,Pages/CN/cn_rpt_CuadreControles.aspx.vb
+Procedimiento,dbo,sp_ServClientes_list,,SIN USO,
+Procedimiento,dbo,sp_FacturasDetalle_Mant,,WF,Pages/FC/fc_Facturas_Combustibles.aspx.vb
+Procedimiento,dbo,sp_igop_rpt_Comb_Ano_Galones,,WF,Pages/IG/Ig_rpt_Comb_Ano_Galones.aspx.vb
+Procedimiento,dbo,spIgTiposEstados_Mant,,WF,Pages/IG/ig_TiposEstados.aspx.vb
+Procedimiento,dbo,sp_ct_Del_Detalles,,SIN USO,
+Procedimiento,dbo,spRpt_CobrosDia_TipoFactura,,WF,Pages/CN/cn_rpt_CobrosDia.aspx.vb
+Procedimiento,dbo,sp_ServClientes_mant,,SIN USO,
+Procedimiento,dbo,sp_igop_rpt_Comb_Mes_Cobro,,WF,Pages/IG/Ig_rpt_Comb_Mes_Cobro.aspx.vb
+Procedimiento,dbo,spIgTiposOperaciones_List,,WF,App_Code/IgCombos.vb
+Procedimiento,dbo,sp_ct_enviosFac_Est,,SIN USO,
+Procedimiento,dbo,sp_ServClientes_update,,SIN USO,
+Procedimiento,dbo,sp_igop_rpt_Comb_Mes_Facturado,,WF,Pages/IG/Ig_rpt_Comb_Mes_Facturado.aspx.vb
+Procedimiento,dbo,spIgTiposOperaciones_Edit,,WF,Pages/IG/ig_TiposOperaciones.aspx.vb
+Procedimiento,dbo,sp_ct_enviosFac_List_Edit,,SIN USO,
+Procedimiento,dbo,spUC_Agencias,,SIN USO,
+Procedimiento,dbo,sp_ServComprobanteConsumir,,Blazor,llamado desde sp_ServFacturas_POS_FinalizarVenta; llamado desde sp_ServFacturasConsolidacion_Generar
+Procedimiento,dbo,sp_FacturasFichasRodaje_list,,WF,Pages/CR/cr_CobroRodajes.aspx.vb
+Procedimiento,dbo,sp_igop_rpt_Comb_Mes_Galones,,WF,Pages/IG/Ig_rpt_Comb_Mes_Galones.aspx.vb
+Procedimiento,dbo,spIgTiposOperaciones_Mant,,WF,Pages/IG/ig_TiposOperaciones.aspx.vb
+Procedimiento,dbo,sp_ct_enviosFac_Mant,,SIN USO,
+Procedimiento,dbo,sp_ServComprobanteSecuencias_mant,,Blazor,Features/ComprobantesFiscales/ComprobantesFiscalesService.cs
+Procedimiento,dbo,sp_igop_rpt_Combustible,,WF,Pages/IG/ig_rpt_Combustibles.aspx.vb
+Procedimiento,dbo,spIgTiposCuentas_List,,WF,App_Code/ModelosFacturacion.vb
+Procedimiento,dbo,sp_ct_EnviosRec_Est,,SIN USO,
+Tabla,dbo,ServComprobanteTipos,0,Blazor,Features/ComprobantesFiscales/ComprobantesFiscalesService.cs; llamado desde sp_ServComprobanteTipos_mant; llamado desde sp_ServFacturas_POS_FinalizarVenta
+Tabla,dbo,IgTiposEstados,3,WF,Pages/IG/ig_Cuentas.aspx.vb; llamado desde spIgTiposCuentas_Edit; llamado desde spIgTiposDocumentos_List
+Tabla,dbo,Recibos,0,WF+Blazor,App_Code/Class_Consultas.vb; Components/Pages/Account/Login.razor; llamado desde spMax_ID
+Tabla,dbo,ServFacturasDetalle,0,Blazor,llamado desde sp_ServFacturasConsolidacion_Generar; llamado desde sp_ServFacturasDetalle_list2; llamado desde sp_ServFacturasDetalle_insert
+Tabla,dbo,Facturas,0,WF+Blazor,App_Code/Class_Consultas.vb; Components/Pages/Combustible/CombustiblePos.razor; llamado desde spMax_ID
+Tabla,dbo,Partes,14,WF+Blazor,App_Code/Class_Consultas.vb; Features/CombustiblePos/CombustiblePosService.cs; llamado desde spRpt_Facturas
+Tabla,dbo,tmpcontroles,25,SIN USO,
+Tabla,dbo,Usuarios,0,WF+Blazor,App_Code/Class_Consultas.vb; Components/Pages/Admin/Usuarios.razor; llamado desde spIgTiposCuentas_Mant
+Tabla,dbo,IgOperaciones,0,WF,UserControl/IG/uc_IgCargaExcel.ascx.vb; llamado desde spIgOperaciones_Est; llamado desde spIgIngresosAuto
+Tabla,dbo,IgTiposCuentas,2,WF,Pages/IG/ig_TiposCuentas.aspx.vb; llamado desde spIgTiposCuentas_Edit; llamado desde spIgTiposCuentas_Combo
+Tabla,dbo,tmpCombustibles,2,WF,llamado desde spRpt_CuadrePartesRecibos; llamado desde spRpt_CuadreCombustibles; llamado desde spRpt_CuadrePartes
+Tabla,dbo,envEnvios,4,WF,App_Code/ModelosFacturacion.vb; llamado desde sp_envEnvios_Mant; llamado desde sp_envEnvios_edit
+Tabla,dbo,ServRecibosDetalle,0,SIN USO,
+Tabla,dbo,ServFacturas,0,WF+Blazor,llamado desde spMax_ID; llamado desde sp_ServFacturas_Fecha_list; llamado desde sp_ServFacturas_POS_FinalizarVenta
+Tabla,dbo,ComprasCab,5,WF,App_Code/ModelosFacturacion.vb; llamado desde sp_ComprasCab_list; llamado desde sp_ComprasCab_mant
+Tabla,dbo,CM_MovimientosStock,27,WF,llamado desde sp_Kardex_list; llamado desde sp_AjusteInventario_insertar; llamado desde sp_AjusteInventario_list
+Tabla,posversion,AspNetUserClaims,0,Blazor,Infrastructure/Identity/PosVersionIdentityBootstrapper.cs
+Tabla,dbo,CM_RecepcionesDetalle,12,WF,llamado desde sp_Recepciones_confirmar; llamado desde sp_RecepcionesDet_delete; llamado desde sp_RecepcionesDet_insert
+Tabla,dbo,CM_Recepciones,5,WF,Pages/CM/cm_Recepciones.aspx; llamado desde sp_Recepciones_anular; llamado desde sp_Recepciones_confirmar
+Tabla,dbo,Companias,2,WF+Blazor,App_Code/Class_Consultas.vb; llamado desde spIgGrupos_Mant; llamado desde spRpt_CuadreCombustibles
+Tabla,dbo,IgComprobantes,0,WF,llamado desde spIgComprobantes_List; llamado desde spIgComprobantes_Edit; llamado desde spIgComprobantes_Detalle
+Tabla,dbo,CM_VentasProductos,6,WF,llamado desde sp_VentasProductos_anular; llamado desde sp_VentasProductos_confirmar; llamado desde sp_VentasProductos_edit
+Tabla,dbo,ServClientes,0,Blazor,Features/RampaPos/RampaPosService.cs; llamado desde sp_ServFacturas_Fecha_list; llamado desde sp_ServFacturas_rpt
+Tabla,pos,AspNetUserLogins,0,Blazor,Infrastructure/Identity/PosVersionIdentityBootstrapper.cs
+Tabla,dbo,CM_OrdenesCompraDetalle,14,WF,llamado desde sp_OrdenesCompraDet_delete; llamado desde sp_OrdenesCompraDet_insert; llamado desde sp_OrdenesCompraDet_list
+Tabla,dbo,Aplicaciones,5,WF,App_Code/ModelosFacturacion.vb; llamado desde sp_Aplicaciones_edit; llamado desde sp_Aplicaciones_est
+Tabla,dbo,pre_MCodigos,0,SIN USO,
+Tabla,dbo,FacturasTransfDetalle,0,WF,llamado desde sp_Trasferencia_Facturas
+Tabla,dbo,Bombas,2,WF+Blazor,Reports_rdlc/FC/FacturasDia.rdlc; Components/Pages/Combustible/CombustiblePos.razor; llamado desde sp_BombaUltimaLectura
+Tabla,dbo,MCodigos,25,WF+Blazor,App_Code/Class_Consultas.vb; llamado desde spMax_ID; llamado desde sp_Mcodigos_edit
+Tabla,dbo,CM_CategoriasProductos,4,WF,llamado desde sp_StockActual_list; llamado desde sp_CatProductos_edit; llamado desde sp_CatProductos_est
+Tabla,dbo,tmpCombustibles_Dia,11,SIN USO,
+Tabla,dbo,tmpPartes,2,WF,llamado desde spRpt_CuadrePartesRecibos; llamado desde spRpt_CuadreCombustibles; llamado desde spRpt_CuadrePartes
+Tabla,dbo,IgCuentas,3,WF,App_Code/IgCombos.vb; llamado desde spIgTiposCuentas_Est; llamado desde spIgIngresosAuto
+Tabla,dbo,Controles,4,WF,App_Code/Class_Listas.vb
+Tabla,dbo,IgDepositos,0,WF,Pages/IG/ig_Depositos.aspx.vb; llamado desde spIgCajas_Est; llamado desde spIgConciliaciones_SetMarcas
+Tabla,dbo,Fichas,78,WF+Blazor,App_Code/Class_Consultas.vb; Components/Pages/Combustible/CombustiblePos.razor; llamado desde sp_Facturas_Controles
+Tabla,dbo,Mensajes,334,WF+Blazor,Pages/CM/cm_OrdenesCompra.aspx; llamado desde spRpt_CuadrePartesRecibos; llamado desde sp_ServFacturas_POS_FinalizarVenta
+Tabla,dbo,tmpRodajes,0,WF,llamado desde spRpt_CuadreRodajes; llamado desde spRpt_CuadreTiposFacturas
+Tabla,dbo,IgConceptos,0,WF,Pages/IG/ig_Conceptos.aspx.vb; llamado desde sp_igop_rpt_Conceptos; llamado desde spIgConceptos_Combo
+Tabla,dbo,envRecibos,0,WF,App_Code/ModelosFacturacion.vb; llamado desde sp_Rpt_CuadreEnvios; llamado desde sp_env_Facturas_List
+Tabla,dbo,HChoferes,0,SIN USO,
+Tabla,dbo,Codigos,105,WF+Blazor,App_Code/Class_Consultas.vb; llamado desde spMax_Codigo; llamado desde sp_envEnvios_Facturas_Pendientes
+Tabla,posversion,AspNetUserLogins,0,Blazor,Infrastructure/Identity/PosVersionIdentityBootstrapper.cs
+Tabla,dbo,pre_Codigos,0,SIN USO,
+Tabla,posversion,AspNetUsers,10,Blazor,Infrastructure/Identity/PosVersionIdentityBootstrapper.cs; FK/trigger de AspNetUserClaims; FK/trigger de AspNetUserLogins
+Tabla,dbo,IgConciliaciones,0,WF,Pages/IG/ig_Conciliaciones.aspx.vb; llamado desde spIgConciliaciones_Totales; llamado desde spIgConciliaciones_List
+Tabla,pos,AspNetUserRoles,10,Blazor,Infrastructure/Identity/PosVersionIdentityBootstrapper.cs
+Tabla,pos,AspNetUsers,10,Blazor,Infrastructure/Identity/PosVersionIdentityBootstrapper.cs; FK/trigger de AspNetUserClaims; FK/trigger de AspNetUserLogins
+Tabla,dbo,Socios,61,WF+Blazor,App_Code/Class_Consultas.vb; Components/Pages/Combustible/CombustiblePos.razor; llamado desde spMax_ID
+Tabla,dbo,pre_PagosDetalle,0,SIN USO,
+Tabla,dbo,CM_VentasProductosDetalle,13,WF,llamado desde sp_VentasProductos_confirmar; llamado desde sp_VentasProductosDet_delete; llamado desde sp_VentasProductosDet_insert
+Tabla,pos,ServicioIconos,8,Blazor,Features/RampaPos/RampaPosService.cs
+Tabla,dbo,CM_MarcasProductos,4,WF,Pages/CM/cm_MarcasProductos.aspx; llamado desde sp_MarcasProductos_edit; llamado desde sp_MarcasProductos_est
+Tabla,dbo,ServRecibos,0,WF,llamado desde spMax_ID
+Tabla,dbo,RecibosDetalle,0,WF,App_Code/Class_Recibos.vb; llamado desde spRpt_CuadrePartesRecibos; llamado desde spIgIngresosAuto
+Tabla,dbo,pre_PrestamosCuotas,0,SIN USO,
+Tabla,dbo,IgTiposOperaciones,2,WF,Pages/IG/ig_TiposOperaciones.aspx.vb; llamado desde sp_igop_rpt_Conceptos; llamado desde spIgConceptos_Edit
+Tabla,dbo,IgBancos,3,WF,App_Code/IgCombos.vb; llamado desde spIgConciliaciones_List; llamado desde spIgApertura_Pendientes
+Tabla,dbo,ServServicios,0,Blazor,llamado desde sp_ServFacturasDetalle_list2; llamado desde sp_ServServicios_list
+Tabla,dbo,IgGrupos,0,WF,Pages/IG/ig_Grupos.aspx.vb; llamado desde spIgGrupos_Mant; llamado desde sp_igop_rpt_Conceptos
+Tabla,dbo,envEnviosDetalle,7,WF,App_Code/ModelosFacturacion.vb; llamado desde sp_envEnviosDetalle_Mant; llamado desde sp_envEnviosDetalle_list
+Tabla,dbo,tmpPartes_Dia,12,SIN USO,
+Tabla,dbo,ServVehiculos,0,WF+Blazor,Features/RampaPos/RampaPosService.cs; llamado desde sp_ServFacturas_Fecha_list; llamado desde sp_ServFacturas_rpt
+Tabla,dbo,Partes_bck2,0,SIN USO,
+Tabla,dbo,ServFacturasConsolidacion,0,Blazor,llamado desde sp_ServFacturasConsolidacion_ClientesPendientes; llamado desde sp_ServFacturasConsolidacion_ConducesPendientes; llamado desde sp_ServFacturasConsolidacion_Generar
+Tabla,dbo,FacturasDetalle,0,WF+Blazor,App_Code/Class_Consultas.vb; llamado desde sp_igop_rpt_Combustible_Gls_Mes; llamado desde spRpt_Facturas
+Tabla,dbo,igTiposDocumentos,2,WF,Pages/IG/ig_TipoDocumentos.aspx.vb; llamado desde spIgTiposDocumentos_List; llamado desde spIgTiposDocumentos_Edit
+Tabla,dbo,Agencias,2,WF,App_Code/Class_Consultas.vb; llamado desde sp_envEnvios_Facturas_Pendientes; llamado desde sp_envEnvios_edit
+Tabla,dbo,Compras,3,WF,App_Code/Class_Consultas.vb; llamado desde spMax_ID; llamado desde sp_Compras_edit
+Tabla,posversion,AspNetUserTokens,0,Blazor,Infrastructure/Identity/PosVersionIdentityBootstrapper.cs
+Tabla,dbo,FacturasTransf,0,WF,llamado desde sp_Trasferencia_Facturas
+Tabla,dbo,Choferes,3441,WF+Blazor,Pages/FC/fc_Choferes.aspx; Components/Pages/Combustible/CombustiblePos.razor; llamado desde sp_envEnvios_edit
+Tabla,dbo,IgCuentasContables,0,WF,Pages/IG/ig_CuentasContables.aspx.vb; llamado desde spIgCuentasContables_List; llamado desde spIgCuentasContables_Edit
+Tabla,dbo,sysdiagrams,1,Sistema/Membership,llamado desde sp_helpdiagrams; llamado desde sp_helpdiagramdefinition; llamado desde sp_creatediagram
+Tabla,posversion,AspNetUserRoles,10,Blazor,Infrastructure/Identity/PosVersionIdentityBootstrapper.cs
+Tabla,dbo,Autorizadores,5,WF+Blazor,llamado desde spUC_Autoriza; llamado desde sp_Facturas_edit
+Tabla,dbo,UsuariosApp,16,WF,App_Code/ModelosFacturacion.vb
+Tabla,dbo,ComprasDet,6,WF,Pages/FC/fc_Compras_Partes.aspx.vb; llamado desde sp_ComprasDet_list; llamado desde sp_ComprasDet_est
+Tabla,dbo,Clientes,1,Blazor,Components/Pages/Admin/DgiiRnc.razor
+Tabla,dbo,Medidas,0,WF,App_Code/Class_Consultas.vb; llamado desde spMax_ID; llamado desde sp_Medidas_est
+Tabla,dbo,GkCtrl_Backup_Restore,0,SIN USO,
+Tabla,dbo,FacturaSecuenciasMensuales,10,WF+Blazor,llamado desde sp_FacturaSecuenciaMensual_peek; llamado desde sp_FacturaSecuenciaMensual_next
+Tabla,dbo,CM_Productos,10,WF,Pages/CM/cm_Productos.aspx; llamado desde sp_AjusteInventario_insertar; llamado desde sp_AjusteInventario_list
+Tabla,dbo,Estados,83,WF+Blazor,Pages/FC/fc_MEstados.aspx; llamado desde sp_Estados_edit; llamado desde sp_Estados_est
+Tabla,dbo,ServComprobanteSecuencias,0,Blazor,Features/ComprobantesFiscales/ComprobantesFiscalesService.cs; llamado desde sp_ServFacturas_rpt; llamado desde sp_ServComprobanteSecuencias_mant
+Tabla,dbo,MEstados,19,WF,Pages/FC/fc_MEstados.aspx.vb; llamado desde sp_MEstados_edit; llamado desde sp_MEstados_est
+Tabla,dbo,pre_Clientes,0,WF,llamado desde sp_igop_DeudaTotal; FK/trigger de pre_Pagos; FK/trigger de pre_Prestamos
+Tabla,dbo,IgComprobantesDetalle,0,WF,llamado desde spIgCuentasContables_Mant; llamado desde spIgComprobantes_Detalle; llamado desde spIgRpt_LibroDiario
+Tabla,dbo,IgMovimientosBancarios,0,WF,Pages/IG/ig_Movimientos.aspx.vb; llamado desde spIgConciliaciones_Totales; llamado desde spIgConciliaciones_Mant
+Tabla,pos,AspNetRoles,10,Blazor,Infrastructure/Identity/PosVersionIdentityBootstrapper.cs; FK/trigger de AspNetUserRoles; FK/trigger de AspNetRoleClaims
+Tabla,dbo,pre_Pagos,0,WF,llamado desde spMax_ID
+Tabla,dbo,envFacturas,60,WF,App_Code/Class_POSPrint.vb; llamado desde sp_envEnvios_Facturas_Pendientes; llamado desde sp_envEnviosDetalle_Mant
+Tabla,dbo,Paradas,2,WF,llamado desde spUC_Paradas
+Tabla,posversion,AspNetRoleClaims,0,Blazor,Infrastructure/Identity/PosVersionIdentityBootstrapper.cs
+Tabla,dbo,IgCajas,0,WF,Pages/IG/ig_Cajas.aspx.vb; llamado desde spIgCuentasContables_Est; llamado desde spIgCajas_List
+Tabla,pos,AspNetUserClaims,0,Blazor,Infrastructure/Identity/PosVersionIdentityBootstrapper.cs
+Tabla,dbo,pre_Prestamos,0,WF,llamado desde sp_igop_DeudaTotal
+Tabla,dbo,CM_OrdenesCompra,6,WF,Pages/CM/cm_AjusteInventario.aspx; llamado desde sp_OrdenesCompra_anular; llamado desde sp_OrdenesCompra_aprobar
+Tabla,dbo,Suplidores,6,WF,App_Code/ModelosFacturacion.vb; llamado desde spUC_Suplidores; llamado desde sp_Suplidores_edit
+Tabla,dbo,IgMovimientosCaja,0,WF,llamado desde spIgCajas_Mant; llamado desde spIgMovimientosCaja_Anular; llamado desde spIgMovimientosCaja_List
+Tabla,posversion,AspNetRoles,10,Blazor,Infrastructure/Identity/PosVersionIdentityBootstrapper.cs; FK/trigger de AspNetUserRoles; FK/trigger de AspNetRoleClaims
+rdlc,,Reports_rdlc/FC/CobrosDia.rdlc,,usado,
+rdlc,,Reports_rdlc/FC/CombustibleFechas.rdlc,,usado,
+rdlc,,Reports_rdlc/FC/CombustibleMes.rdlc,,usado,
+rdlc,,Reports_rdlc/FC/CuadreCombustibles.rdlc,,usado,
+rdlc,,Reports_rdlc/FC/CuadrePartes.rdlc,,usado,
+rdlc,,Reports_rdlc/FC/CuadrePartesRecibos.rdlc,,usado,
+rdlc,,Reports_rdlc/FC/CuadreRodajes.rdlc,,usado,
+rdlc,,Reports_rdlc/FC/CuadroRodajesMes.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/FC/CueadreCombustibles.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/FC/DeudaPendiente.rdlc,,usado,
+rdlc,,Reports_rdlc/FC/EstadoCuentaFicha - Backup - Backup.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/FC/EstadoCuentaFicha.rdlc,,usado,
+rdlc,,Reports_rdlc/FC/FacturasDeuda2.rdlc,,usado,
+rdlc,,Reports_rdlc/FC/FacturasDia.rdlc,,usado,
+rdlc,,Reports_rdlc/FC/FacturasFechas.rdlc,,usado,
+rdlc,,Reports_rdlc/FC/FacturasPeriodo.rdlc,,usado,
+rdlc,,Reports_rdlc/FC/FacturasPV.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/FC/FacturasPV3.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/FC/fc_RecibosPV.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/FC/fc_RecibosPV3.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/FC/RecibosPeriodo.rdlc,,usado,
+rdlc,,Reports_rdlc/FC/RecibosPV - Backup.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/FC/RecibosPV.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/FC/RecibosPV3.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/FC/ResumenCobro.rdlc,,usado,
+rdlc,,Reports_rdlc/FC/ResumenCobrosDia.rdlc,,usado,
+rdlc,,Reports_rdlc/FC/ResumenDeudaPendiente.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/FC/RodajesDelDia.rdlc,,usado,
+rdlc,,Reports_rdlc/FC/RodajesNoCobrado.rdlc,,usado,
+rdlc,,Reports_rdlc/FC/rptFacturasDeuda.rdlc,,usado,
+rdlc,,Reports_rdlc/FC/rptInformeDeuda.rdlc,,usado,
+rdlc,,Reports_rdlc/IG/igop_Anos.rdlc,,usado,
+rdlc,,Reports_rdlc/IG/igop_ChequesBeneficiarios.rdlc,,usado,
+rdlc,,Reports_rdlc/IG/igop_Combustibles.rdlc,,usado,
+rdlc,,Reports_rdlc/IG/igop_Combustible_Cob_Mes.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/IG/igop_Combustible_Cob_Periodo.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/IG/igop_Combustible_Fac_Periodo.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/IG/igop_Combustible_Gls_Mes.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/IG/igop_Combustible_Gls_Periodo.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/IG/igop_Comb_Ano_Cobro.rdlc,,usado,
+rdlc,,Reports_rdlc/IG/igop_Comb_Ano_Facturado.rdlc,,usado,
+rdlc,,Reports_rdlc/IG/igop_Comb_Ano_Galones.rdlc,,usado,
+rdlc,,Reports_rdlc/IG/igop_Comb_Mes.rdlc,,usado,
+rdlc,,Reports_rdlc/IG/igop_Comb_Mes_Cobro.rdlc,,usado,
+rdlc,,Reports_rdlc/IG/igop_Comb_Mes_Facturado.rdlc,,usado,
+rdlc,,Reports_rdlc/IG/igop_Comb_Mes_Galones.rdlc,,usado,
+rdlc,,Reports_rdlc/IG/igop_Comb_Periodo.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/IG/igop_Conceptos.rdlc,,usado,
+rdlc,,Reports_rdlc/IG/igop_Importe_Mes.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/IG/igop_Importe_Periodo.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/IG/igop_Ingresos_Gastos.rdlc,,usado,
+rdlc,,Reports_rdlc/IG/igop_Periodos.rdlc,,usado,
+rdlc,,Reports_rdlc/IG/igop_Resumen_Ingresos_Gastos.rdlc,,usado,
+rdlc,,Reports_rdlc/IG/ig_CierreCombustibleDiario.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/MV/mv_Recibos.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/MV/mv_rpt_PagosDia.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/PP/rptCobro_Dia.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/PP/rptConsPrestamos.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/PP/rptConsPrestamos3.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/PP/rptFacturasDeuda.rdlc,,usado,
+rdlc,,Reports_rdlc/PP/rptInformeDeuda.rdlc,,usado,
+rdlc,,Reports_rdlc/PP/rptPagoCuotas.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/PP/rptPagoCuotas3.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/PP/rptPagosPrestamosMes.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/PP/rptPrestamos.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/PP/rptPrestamos3.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/PP/rptPrestamosConsumo.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/PP/rptPrestamosEstadoCuenta.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/PP/rptPrestamosPendientes.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/PP/rptPrestamosVencidos.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/PP/rptResumenDeudaPendiente.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/PP/rptVolantePago.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/PP/rptVolantePago3.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/PP/rpt_pre_Cobros.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/RP/FacturasPV3.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/RP/RecibosPV - Backup - Backup.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/RP/RecibosPV - Backup.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/RP/RecibosPV3.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/RP/ServFacturasPV.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/RP/ServFacturasPVbck.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/RP/ServRecibosPV.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/RP/ServRecibosPV2.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/RP/ServRecibosPV_Claude.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/AcuerdosPV.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/AnularDeuda.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/BeneficiosFact.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/DDD.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/Facturas.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/FacturasDeuda.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/FacturasDeuda2.rdlc,,usado,
+rdlc,,Reports_rdlc/zzzrdlc/fc_CobrosDia.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/fc_FacturasPV.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/NewFolder1/AcuerdosPV.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/NewFolder1/AnularDeuda.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/NewFolder1/BeneficiosFact.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/NewFolder1/CT/ct_CobrosDias.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/NewFolder1/CT/ct_CobrosDiass.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/NewFolder1/CT/ct_Cons_Minutos.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/NewFolder1/CT/ct_FacturasDias.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/NewFolder1/CT/ct_FacturasFechas.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/NewFolder1/CT/ct_PagosDias.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/NewFolder1/CT/ct_Recibos.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/NewFolder1/DDD.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/NewFolder1/Facturas.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/NewFolder1/FacturasDeuda.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/NewFolder1/FacturasDeuda2.rdlc,,usado,
+rdlc,,Reports_rdlc/zzzrdlc/NewFolder1/fc_CobrosDia.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/NewFolder1/fc_FacturasPV.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/NewFolder1/Recibos.rdlc,,SIN USO,
+rdlc,,Reports_rdlc/zzzrdlc/Recibos.rdlc,,SIN USO,
+ascx,,Account/OpenAuthProviders.ascx,,usado,
+ascx,,UserControl/CT/uc_Paradas.ascx,,usado,
+ascx,,UserControl/FC/uc_Agencias.ascx,,usado,
+ascx,,UserControl/FC/uc_Autoriza.ascx,,usado,
+ascx,,UserControl/FC/uc_Bancos.ascx,,SIN USO,
+ascx,,UserControl/FC/uc_CatProductos.ascx,,usado,
+ascx,,UserControl/FC/uc_Choferes.ascx,,usado,
+ascx,,UserControl/FC/uc_Companias.ascx,,SIN USO,
+ascx,,UserControl/FC/uc_EstadoEnvio.ascx,,usado,
+ascx,,UserControl/FC/uc_Fichas.ascx,,usado,
+ascx,,UserControl/FC/uc_FichasAll.ascx,,usado,
+ascx,,UserControl/FC/uc_FichasDeuda.ascx,,SIN USO,
+ascx,,UserControl/FC/uc_FichasOtras.ascx,,usado,
+ascx,,UserControl/FC/uc_LicenciaConducir.ascx,,usado,
+ascx,,UserControl/FC/uc_MarcasProductos.ascx,,usado,
+ascx,,UserControl/FC/uc_Partes.ascx,,usado,
+ascx,,UserControl/FC/uc_Productos.ascx,,SIN USO,
+ascx,,UserControl/FC/uc_Sangres.ascx,,usado,
+ascx,,UserControl/FC/uc_Socios.ascx,,usado,
+ascx,,UserControl/FC/uc_SociosId.ascx,,usado,
+ascx,,UserControl/FC/uc_Suplidores.ascx,,usado,
+ascx,,UserControl/FC/uc_tipCombustibles.ascx,,usado,
+ascx,,UserControl/FC/uc_TipFacturas.ascx,,usado,
+ascx,,UserControl/FC/uc_TipFichas.ascx,,usado,
+ascx,,UserControl/IG/uc_Anos.ascx,,SIN USO,
+ascx,,UserControl/IG/uc_Conceptos.ascx,,SIN USO,
+ascx,,UserControl/IG/uc_Cuentas.ascx,,SIN USO,
+ascx,,UserControl/IG/uc_CuentasBCK.ascx,,SIN USO,
+ascx,,UserControl/IG/uc_IgCargaExcel.ascx,,usado,
+ascx,,UserControl/IG/uc_IgOperaciones.ascx,,usado,
+ascx,,UserControl/IG/uc_Origen.ascx,,SIN USO,
+ascx,,UserControl/IG/uc_TipDoc.ascx,,SIN USO,
+ascx,,ViewSwitcher.ascx,,usado,
+DataSet,,App_Code/dsPre_Cierre.xsd,,usado,
+DataSet,,App_Code/dsPre_EstadoCuentaCli.xsd,,usado,
+DataSet,,App_Code/dsPre_Pagos.xsd,,usado,
+DataSet,,App_Code/dsPre_Prestamos.xsd,,usado,
+DataSet,,App_Code/dsPre_Rep_Cuotas.xsd,,usado,
+DataSet,,App_Code/dsPre_rpt_Pagos_Dia.xsd,,usado,
+DataSet,,App_Code/dsRpt_Acuerdos.xsd,,usado,
+DataSet,,App_Code/dsRpt_BeneficioFact.xsd,,usado,
+DataSet,,App_Code/dsRpt_CmbustibleNoComprado.xsd,,usado,
+DataSet,,App_Code/dsRpt_CobrosDia.xsd,,usado,
+DataSet,,App_Code/dsRpt_CombustibleFechas.xsd,,usado,
+DataSet,,App_Code/dsRpt_CombustibleMes.xsd,,usado,
+DataSet,,App_Code/dsRpt_ControlesDia.xsd,,usado,
+DataSet,,App_Code/dsRpt_CuadreCobro.xsd,,usado,
+DataSet,,App_Code/dsRpt_CuadreCombustibles.xsd,,usado,
+DataSet,,App_Code/dsRpt_CuadreControles2.xsd,,usado,
+DataSet,,App_Code/dsRpt_CuadrePartes.xsd,,usado,
+DataSet,,App_Code/dsRpt_CuadreRodaje.xsd,,usado,
+DataSet,,App_Code/dsRpt_CuadroRodajesMes.xsd,,usado,
+DataSet,,App_Code/dsRpt_DeudaPendiente.xsd,,usado,
+DataSet,,App_Code/dsRpt_Facturas.xsd,,usado,
+DataSet,,App_Code/dsRpt_FacturasDia.xsd,,usado,
+DataSet,,App_Code/dsRpt_FacturasFechas.xsd,,usado,
+DataSet,,App_Code/dsRpt_FacturasPeriodo.xsd,,usado,
+DataSet,,App_Code/dsRpt_InformeDeudasSocio.xsd,,usado,
+DataSet,,App_Code/dsRpt_Recibos.xsd,,usado,
+DataSet,,App_Code/dsRpt_RecibosPeriodo.xsd,,usado,
+DataSet,,App_Code/dsRpt_ResumenCobro.xsd,,usado,
+DataSet,,App_Code/dsRpt_ResumenCobrosDia.xsd,,usado,
+DataSet,,App_Code/dsRpt_ResumenCombustibles.xsd,,SIN USO,
+DataSet,,App_Code/dsRpt_ResumenDeudaPendiente.xsd,,usado,
+DataSet,,App_Code/dsRpt_ResumenPartes.xsd,,SIN USO,
+DataSet,,App_Code/dsRpt_Rodajes.xsd,,usado,
+DataSet,,App_Code/dsRpt_RodajesDia.xsd,,usado,
+DataSet,,App_Code/dsRpt_RodajesNoCobrado.xsd,,usado,
+DataSet,,App_Code/dsRpt_RodajesUlt_3_NoCobrado.xsd,,usado,
+DataSet,,App_Code/vvv/dsRpt_EstadoCuentaFicha.xsd,,usado,

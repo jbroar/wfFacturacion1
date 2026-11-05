@@ -1,0 +1,9 @@
+Debes tomar el siguente modelo para el login incicial en 
+C:/Archivos Importantes/html/pages-login.html
+modificar el los programas Main.aspx, Main.aspx.vb, Web.config 
+y el archivo de la base de datos para que se pueda realizar el login correctamente la compania, 
+el usuario y contraseña para ingresar al sistema es admin, admin.
+inicialmene el programa main mostrata el login utlizando el modelo de la pagina html, 
+una vez que se ingrese la compania, el usuario y contraseña correctamente se mostrara el menu principal del sistema, el cual contendra las siguientes opciones:
+para la compania utilizara UC_companias.ascx
+las variables idCompania y IdUsuario se guardara en la variable de sesion para ser utilizada posteriormente en el sistema,

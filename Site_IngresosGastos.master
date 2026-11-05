@@ -1,0 +1,228 @@
+﻿<%@ Master Language="VB" AutoEventWireup="false" CodeBehind="Site_IngresosGastos.master.vb" Inherits="wfFacturacion.Site_IngresosGastos" %>
+
+<!DOCTYPE html>
+<html lang="es-DO">
+<head runat="server">
+    <title>Ingresos y Gastos</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="~/favicon.ico" type="image/x-icon" runat="server" />
+    <link rel="stylesheet" type="text/css" id="theme" href="~/css/theme-default.css" runat="server" />
+</head>
+<body>
+    <form runat="server" id="Form1" class="form-horizontal">
+        <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+
+        <div class="col-md-12" style="font-size: 12px; text-align: left; font-family: calibri;">
+            <div class="col-md-8" style="font-weight: bold">
+                <div class="col-md-12">
+                    <h2>Módulo Ingresos y Gastos</h2>
+                </div>
+            </div>
+            <div class="col-md-4 pull-right">
+                <div class="loginDisplay pull-right">
+                    <h4>
+                        <asp:LoginView ID="HeadLoginView" runat="server" EnableViewState="false">
+                            <AnonymousTemplate>
+                                [ <a href="~/Main.aspx" id="HeadLoginStatus" runat="server">Log In</a> ]
+                            </AnonymousTemplate>
+                            <LoggedInTemplate>
+                                Bienvenido <span class="bold"><asp:LoginName ID="HeadLoginName" runat="server" /></span>!
+                                [ <asp:LoginStatus ID="HeadLoginStatus" runat="server" LogoutAction="Redirect" LogoutText="Log Out" LogoutPageUrl="~/Main.aspx" /> ]
+                            </LoggedInTemplate>
+                        </asp:LoginView>
+                    </h4>
+                </div>
+            </div>
+        </div>
+        <div class="page-container page-navigation-top page-navigation-top-custom">
+            <ul class="x-navigation x-navigation-horizontal">
+                <li class="xn-navigation-control">
+                    <a href="#" class="x-navigation-control"></a>
+                </li>
+                <li class="xn-openable">
+                    <a><span class="xn-text">Registros</span></a>
+                    <ul class="animated zoomIn">
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_Cheques.aspx")%>">Cheques</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_Ingresos.aspx")%>">Ingresos</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_Ingresos_Add.aspx")%>">Otros Ingresos</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_Depositos.aspx")%>">Depositos</a></li>
+                        <%--
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_Movimientos.aspx")%>">Movimientos Bancarios</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_Comprobantes.aspx")%>">Comprobantes Contables</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_Apertura.aspx")%>">Asiento de Apertura</a></li>
+                        --%>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_AnularOp.aspx")%>">Anular</a></li>
+                    </ul>
+                </li>
+                <%--
+                <li class="xn-openable">
+                    <a><span class="xn-text">Carga de Datos</span></a>
+                    <ul class="animated zoomIn">
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_CargarOpXLS.aspx")%>">Cargar Operaciones</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_CargarDep_Ck_XLS.aspx")%>">Cargar Depositos y Cheques</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_CargarChequesXLS.aspx")%>">Cargar Cheques</a></li>
+                    </ul>
+                </li>
+                --%>
+                <li class="xn-openable">
+                    <a><span class="xn-text">Mantenimientos</span></a>
+                    <ul class="animated zoomIn">
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_Grupos.aspx")%>">Grupos</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_Conceptos.aspx")%>">Conceptos</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_TipoDocumentos.aspx")%>">Tipos de Documento</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_TiposOperaciones.aspx")%>">Tipos de Operacion</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_TiposCuentas.aspx")%>">Tipos de Cuenta</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_TiposEstados.aspx")%>">Tipos de Estado</a></li>
+                    </ul>
+                </li>
+                <%--
+                <li class="xn-openable">
+                    <a><span class="xn-text">Bancos</span></a>
+                    <ul class="animated zoomIn">
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_Bancos.aspx")%>">Bancos</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_Cuentas.aspx")%>">Cuentas Bancarias</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_Conciliaciones.aspx")%>">Conciliacion Bancaria</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_Cajas.aspx")%>">Cajas</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_MovimientosCaja.aspx")%>">Movimientos de Caja</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_CuentasContables.aspx")%>">Catalogo Contable</a></li>
+                    </ul>
+                </li>
+                --%>
+                <li class="xn-openable">
+                    <a><span class="xn-text">Consultas</span></a>
+                    <ul class="animated zoomIn">
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_Operaciones.aspx")%>">Operaciones</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_Consultas.aspx")%>">Consultas</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_DeudaTotal.aspx")%>">Deudas</a></li>
+                    </ul>
+                </li>
+                <%--
+                <li class="xn-openable">
+                    <a><span class="xn-text">Informes</span></a>
+                    <ul class="animated zoomIn">
+                        <li class="xn-openable">
+                            <a><span class="xn-text">Combustible Mensual</span></a>
+                            <ul class="animated zoomIn">
+                                <li><a href="<%=ResolveUrl("~/Pages/IG/Ig_rpt_Comb_Mes_Cobro.aspx")%>">Cuadro Cobros</a></li>
+                                <li><a href="<%=ResolveUrl("~/Pages/IG/Ig_rpt_Comb_Mes_Facturado.aspx")%>">Cuadro Facturado</a></li>
+                                <li><a href="<%=ResolveUrl("~/Pages/IG/Ig_rpt_Comb_Mes_Galones.aspx")%>">Cuadro Galones</a></li>
+                            </ul>
+                        </li>
+                        <li class="xn-openable">
+                            <a><span class="xn-text">Combustible Periodo</span></a>
+                            <ul class="animated zoomIn">
+                                <li><a href="<%=ResolveUrl("~/Pages/IG/Ig_rpt_Comb_Ano_Cobro.aspx")%>">Cuadro Cobros</a></li>
+                                <li><a href="<%=ResolveUrl("~/Pages/IG/Ig_rpt_Comb_Ano_Facturado.aspx")%>">Cuadro Facturado</a></li>
+                                <li><a href="<%=ResolveUrl("~/Pages/IG/Ig_rpt_Comb_Ano_Galones.aspx")%>">Cuadro Galones</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_rpt_Combustibles.aspx")%>">Lista Importe Combustibles</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/Ig_rpt_Lista_Ingresos_Gastos.aspx")%>">Lista Ingresos y Gastos</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/Ig_rpt_Resumen_Ingreso_Gastos.aspx")%>">Resumen Ingresos y Gastos</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/Ig_rpt_Beneficiarios.aspx")%>">Beneficiarios</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/Ig_rpt_Cuadro_Anual.aspx")%>">Cuadro Anual</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_rpt_Ingreso_Gastos.aspx")%>">Ingresos y Gastos por Cuenta</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/<a href="Site_IngresosGastos.master">Site_IngresosGastos.master</a>IG/ig_rpt_Mes.aspx")%>">Ingresos y Gastos por Periodo</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_rpt_Diarios.aspx")%>">Ingresos y Gastos por Dia</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_rpt_Conceptos.aspx")%>">Lista de Conceptos</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_rpt_EstadoCuenta.aspx")%>">Estado de Cuenta Bancaria</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_rpt_EstadoCaja.aspx")%>">Estado de Caja</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_rpt_LibroDiario.aspx")%>">Libro Diario</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_rpt_Balanza.aspx")%>">Balanza de Comprobacion</a></li>
+                    </ul>
+                </li>
+                <li class="xn-openable">
+                    <a><span class="xn-text">CIERRES</span></a>
+                    <ul class="animated zoomIn">
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/Ig_rpt_CierreCombusstibleDiario.aspx")%>">Combustible Diario</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/Ig_rpt_CierreCombusstible.aspx")%>">Combustible Mensual</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/Ig_rpt_CierreFactura.aspx")%>">Facturas</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/Ig_rpt_CierreRecibo.aspx")%>">Recibos</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/Ig_rpt_CierrePendiente.aspx")%>">Pendiente</a></li>
+                    </ul>
+                </li>
+                --%>
+                <li class="xn-openable">
+                    <a><span class="xn-text">MODULOS</span></a>
+                    <ul class="animated zoomIn">
+                        <li><a href="<%=ResolveUrl("~/main.aspx")%>">Otro Modulo</a></li>
+                    </ul>
+                </li>
+                <li class="xn-icon-button pull-right last">
+                    <a href="#"><span class="fa fa-power-off"></span></a>
+                    <ul class="xn-drop-left animated zoomIn">
+                        <li><a href="#" class="mb-control" data-box="#mb-signout"><span class="fa fa-sign-out"></span>Sign Out</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="page-content" style="font-family: Arial; font-size: small; color: #000080; background-color: #C0C0C0; min-height: 500px">
+            <div class="page-content-wrap" style="font-size: 12px; font-family: calibri;">
+                <div class="col-md-1"></div>
+                <div class="col-md-10">
+                    <asp:ContentPlaceHolder runat="server" ID="MainContent">
+                    </asp:ContentPlaceHolder>
+                </div>
+                <div class="col-md-1"></div>
+            </div>
+        </div>
+
+        <div class="message-box animated fadeIn" data-sound="alert" id="mb-signout">
+            <div class="mb-container">
+                <div class="mb-middle">
+                    <div class="mb-title"><span class="fa fa-sign-out"></span>Log <strong>Out</strong>?</div>
+                    <div class="mb-content">
+                        <p>¿Seguro que quieres salir?</p>
+                        <p>Pulse <b>NO</b> para continuar. Pulse <b>SI</b> para cerrar sesión.</p>
+                    </div>
+                    <div class="mb-footer">
+                        <div class="pull-right">
+                            <a href="<%=ResolveUrl("~/Main.aspx")%>" class="btn btn-success btn-lg">Si</a>
+                            <button class="btn btn-default btn-lg mb-control-close">No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <audio id="audio-alert" src="<%=ResolveUrl("~/audio/alert.mp3")%>" preload="auto"></audio>
+    <audio id="audio-fail" src="<%=ResolveUrl("~/audio/fail.mp3")%>" preload="auto"></audio>
+
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/plugins/jquery/jquery.min.js")%>"></script>
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/plugins/jquery/jquery-ui.min.js")%>"></script>
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/plugins/bootstrap/bootstrap.min.js")%>"></script>
+    <script type='text/javascript' src='<%=ResolveUrl("~/js/plugins/icheck/icheck.min.js")%>'></script>
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/plugins/mcustomscrollbar/jquery.mCustomScrollbar.min.js")%>"></script>
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/plugins/datatables/jquery.dataTables.min.js")%>"></script>
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/plugins/bootstrap/bootstrap-datepicker.js")%>"></script>
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/plugins/bootstrap/bootstrap-select.js")%>"></script>
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/settings.js")%>"></script>
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/plugins.js")%>"></script>
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/actions.js")%>"></script>
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/rango-fechas.js")%>?v=1"></script>
+
+    <script type="text/javascript">
+        jQuery(function ($) {
+            if ($.datepicker) {
+                $.datepicker.regional['es'] = {
+                    closeText: 'Cerrar', prevText: '<Ant', nextText: 'Sig>',
+                    currentText: 'Hoy',
+                    monthNames: ['Enero','Febrero','Marzo','Abril','Mayo','Junio',
+                                 'Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
+                    monthNamesShort: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],
+                    dayNames: ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],
+                    dayNamesShort: ['Dom','Lun','Mar','Mié','Juv','Vie','Sáb'],
+                    dayNamesMin: ['Do','Lu','Ma','Mi','Ju','Vi','Sá'],
+                    weekHeader: 'Sm', dateFormat: 'dd/mm/yy', firstDay: 1,
+                    isRTL: false, showMonthAfterYear: false, yearSuffix: ''
+                };
+                $.datepicker.setDefaults($.datepicker.regional['es']);
+            }
+        });
+    </script>
+</body>
+</html>

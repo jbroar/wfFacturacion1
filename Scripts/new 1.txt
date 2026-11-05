@@ -1,0 +1,6 @@
+C:\Users\Laptop\source\repos\WebServicios.Blazor
+
+El programa rampa C:\Users\Laptop\source\repos\WebServicios.Blazor\Components\Pages\Rampa\,
+tiene un componente que busca el cliente fiscal por rnc o cedula y lo quiero integrar en el proceso de rampa consolidación
+la idea es que ante de generar la factura de crédito fiscal valide la razon social o rnc. 
+que entendiste? y que preguntas tiene?

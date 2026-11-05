@@ -1,0 +1,179 @@
+﻿<%@ Master Language="VB" AutoEventWireup="false" CodeBehind="Site_Compras.master.vb" Inherits="wfFacturacion.Site_Compras" %>
+
+<!DOCTYPE html>
+<html lang="es-DO">
+<head runat="server">
+    <title>Compras</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="~/favicon.ico" type="image/x-icon" runat="server" />
+    <link rel="stylesheet" type="text/css" id="theme" href="~/css/theme-default.css" runat="server" />
+    <asp:ContentPlaceHolder runat="server" ID="head">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form runat="server" id="Form1" class="form-horizontal">
+        <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+
+        <div class="col-md-12" style="font-size: 10px; text-align: left; font-family: calibri;">
+            <div class="col-md-8" style="font-weight: bold">
+                <div class="col-md-12">
+                    <h2>Módulo Compras</h2>
+                </div>
+            </div>
+            <div class="col-md-4 pull-right">
+                <div class="loginDisplay pull-right">
+                    <h4>
+                        <asp:LoginView ID="HeadLoginView" runat="server" EnableViewState="false">
+                            <AnonymousTemplate>
+                                [ <a href="~/Main.aspx" runat="server">Log In</a> ]
+                            </AnonymousTemplate>
+                            <LoggedInTemplate>
+                                Bienvenido <span class="bold"><asp:LoginName ID="HeadLoginName" runat="server" /></span>!
+                                [ <asp:LoginStatus ID="HeadLoginStatus" runat="server" LogoutAction="Redirect" LogoutText="Log Out" LogoutPageUrl="~/Main.aspx" /> ]
+                            </LoggedInTemplate>
+                        </asp:LoginView>
+                    </h4>
+                </div>
+            </div>
+        </div>
+        <div class="page-container page-navigation-top page-navigation-top-custom">
+            <ul class="x-navigation x-navigation-horizontal">
+                <li class="xn-navigation-control">
+                    <a href="#" class="x-navigation-control"></a>
+                </li>
+
+                <%-- CATÁLOGOS --%>
+                <li class="xn-openable">
+                    <a><span class="xn-text">CATÁLOGOS</span></a>
+                    <ul class="animated zoomIn">0
+                        <li><a href="<%=ResolveUrl("~/Pages/CM/cm_CatProductos.aspx")%>">Categorías de Productos</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/CM/cm_MarcasProductos.aspx")%>">Marcas de Productos</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/CM/cm_Productos.aspx")%>">Productos</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/CM/cm_Suplidores.aspx")%>">Suplidores</a></li>
+                    </ul>
+                </li>
+
+                <%-- COMPRAS --%>
+                <li class="xn-openable">
+                    <a><span class="xn-text">COMPRAS</span></a>
+                    <ul class="animated zoomIn">
+                        <li><a href="<%=ResolveUrl("~/Pages/CM/cm_OrdenesCompra.aspx")%>">Órdenes de Compra</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/CM/cm_Recepciones.aspx")%>">Recepciones de Mercancía</a></li>
+                    </ul>
+                </li>
+
+                <%-- INVENTARIO --%>
+                <li class="xn-openable">
+                    <a><span class="xn-text">INVENTARIO</span></a>
+                    <ul class="animated zoomIn">
+                        <li><a href="<%=ResolveUrl("~/Pages/CM/cm_StockActual.aspx")%>">Stock Actual</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/CM/cm_Kardex.aspx")%>">Kardex</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/CM/cm_AjusteInventario.aspx")%>">Ajuste de Inventario</a></li>
+                    </ul>
+                </li>
+
+                <%-- VENTAS --%>
+                <li class="xn-openable">
+                    <a><span class="xn-text">VENTAS</span></a>
+                    <ul class="animated zoomIn">
+                        <li><a href="<%=ResolveUrl("~/Pages/CM/cm_VentaProductos.aspx")%>">Venta de Productos</a></li>
+                    </ul>
+                </li>
+
+                <%-- REPORTES --%>
+                <li class="xn-openable">
+                    <a><span class="xn-text">REPORTES</span></a>
+                    <ul class="animated zoomIn">
+                        <li><a href="<%=ResolveUrl("~/Pages/CM/cm_rpt_StockMinimo.aspx")%>">Stock Mínimo / Crítico</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/CM/cm_rpt_ComprasSuplidor.aspx")%>">Compras por Suplidor</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/CM/cm_rpt_OrdenesCompra.aspx")%>">Órdenes de Compra</a></li>
+                    </ul>
+                </li>
+
+                <%-- MÓDULOS --%>
+                <li class="xn-openable">
+                    <a><span class="xn-text">MÓDULOS</span></a>
+                    <ul class="animated zoomIn">
+                        <li><a href="<%=ResolveUrl("~/main.aspx")%>">Otro Modulo</a></li>
+                    </ul>
+                </li>
+
+                <li class="xn-icon-button pull-right last">
+                    <a href="#"><span class="fa fa-power-off"></span></a>
+                    <ul class="xn-drop-left animated zoomIn">
+                        <li><a href="#" class="mb-control" data-box="#mb-signout"><span class="fa fa-sign-out"></span>Sign Out</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="page-content" style="font-family: Arial; font-size: 9px; color: #000080; background-color: #C0C0C0; min-height: 500px">
+            <div class="page-content-wrap" style="font-size: 12px; font-family: calibri;">
+                <div class="col-md-1"></div>
+                <div class="col-md-10">
+                    <asp:ContentPlaceHolder runat="server" ID="MainContent">
+                    </asp:ContentPlaceHolder>
+                </div>
+                <div class="col-md-1"></div>
+            </div>
+        </div>
+
+        <div class="message-box animated fadeIn" data-sound="alert" id="mb-signout">
+            <div class="mb-container">
+                <div class="mb-middle">
+                    <div class="mb-title"><span class="fa fa-sign-out"></span>Log <strong>Out</strong>?</div>
+                    <div class="mb-content">
+                        <p>¿Seguro que quieres salir?</p>
+                        <p>Pulse <b>NO</b> para continuar. Pulse <b>SI</b> para cerrar sesión.</p>
+                    </div>
+                    <div class="mb-footer">
+                        <div class="pull-right">
+                            <a href="<%=ResolveUrl("~/Main.aspx")%>" class="btn btn-success btn-lg">Si</a>
+                            <button class="btn btn-default btn-lg mb-control-close">No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <audio id="audio-alert" src="<%=ResolveUrl("~/audio/alert.mp3")%>" preload="auto"></audio>
+    <audio id="audio-fail"  src="<%=ResolveUrl("~/audio/fail.mp3")%>"  preload="auto"></audio>
+
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/plugins/jquery/jquery.min.js")%>"></script>
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/plugins/jquery/jquery-ui.min.js")%>"></script>
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/plugins/bootstrap/bootstrap.min.js")%>"></script>
+    <script type='text/javascript' src='<%=ResolveUrl("~/js/plugins/icheck/icheck.min.js")%>'></script>
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/plugins/mcustomscrollbar/jquery.mCustomScrollbar.min.js")%>"></script>
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/plugins/datatables/jquery.dataTables.min.js")%>"></script>
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/plugins/bootstrap/bootstrap-datepicker.js")%>"></script>
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/plugins/bootstrap/bootstrap-select.js")%>"></script>
+    <script type='text/javascript' src='<%=ResolveUrl("~/js/plugins/maskedinput/jquery.maskedinput.min.js")%>'></script>
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/settings.js")%>"></script>
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/plugins.js")%>"></script>
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/actions.js")%>"></script>
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/rango-fechas.js")%>?v=1"></script>
+
+    <script type="text/javascript">
+        jQuery(function ($) {
+            if ($.datepicker) {
+                $.datepicker.regional['es'] = {
+                    closeText: 'Cerrar', prevText: '<Ant', nextText: 'Sig>',
+                    currentText: 'Hoy',
+                    monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+                        'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+                    monthNamesShort: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+                    dayNames: ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'],
+                    dayNamesShort: ['Dom', 'Lun', 'Mar', 'Mié', 'Juv', 'Vie', 'Sáb'],
+                    dayNamesMin: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá'],
+                    weekHeader: 'Sm', dateFormat: 'dd/mm/yy', firstDay: 1,
+                    isRTL: false, showMonthAfterYear: false, yearSuffix: ''
+                };
+                $.datepicker.setDefaults($.datepicker.regional['es']);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,494 @@
+﻿/* DEFAULTS
+----------------------------------------------------------*/
+body
+{
+    font-size: .80em;
+    font-family: Arial;
+    color: #000080;
+    background: url('../App_Themes/FondosPanpalla/bg_azul_pasta.jpg');
+    width: 1125px;
+    height: 100%;
+    font-size: .80em;
+    font-family: Arial;
+    margin: 0px 0px 0px 83px;
+    padding: 0px;
+    font-weight: 700;
+}
+
+.page {
+	width: auto;
+	height: 650px;
+	font-size: .80em;
+	font-family: Arial;
+	color: #000080;
+	padding: 8px 0px 0px 0px;
+	margin: 0px 0px 0px 1px;
+	font-size: 9pt;
+	font-family: Arial;
+}
+
+.footer {
+	width: auto;
+	padding: 0px 0px 0px 0px;
+	margin: 0px auto;
+	text-align: right;
+	line-height: normal;
+	background-color: silver;
+	font-family: Verdana;
+	font-size: x-small;
+	font-style: italic;
+	color: blue;
+}
+
+.Cabecera {
+	background-color: #ffd300;
+	border: thin outset #ffd300;
+	font-family: Arial;
+	font-size: 9px;
+	font-style: normal;
+	color: #008080;
+	font-weight: bold;
+	text-transform: uppercase;
+	width: 100%;
+}
+
+a:link, a:visited {
+	color: #034af3;
+}
+
+a:hover {
+	color: #1d60ff;
+	text-decoration: none;
+}
+
+a:active {
+	color: #034af3;
+}
+
+p {
+	margin-bottom: 10px;
+	line-height: 1.6em;
+}
+
+/* HEADINGS   
+----------------------------------------------------------*/
+
+h1, h2, h3, h4, h5, h6 {
+	font-size: 1.5em;
+	color: #666666;
+	font-variant: small-caps;
+	text-transform: none;
+	font-weight: 200;
+	margin-bottom: 0px;
+}
+
+h1 {
+	font-size: 1.6em;
+	padding-bottom: 0px;
+	margin-bottom: 0px;
+}
+
+h2 {
+	font-size: 1.5em;
+	font-weight: 600;
+}
+
+h3 {
+	font-size: 1.2em;
+	width: 253px;
+}
+
+h4 {
+	font-size: 1.1em;
+}
+
+h5, h6 {
+	font-size: 1em;
+}
+
+/* this rule styles <h1> and <h2> tags that are the 
+first child of the left and right table columns */
+.rightColumn > h1, .rightColumn > h2, .leftColumn > h1, .leftColumn > h2 {
+	margin-top: 0px;
+}
+
+/* 
+PRIMARY LAYOUT ELEMENTS   
+-----------------------
+*/
+.menu {
+	font-size: small;
+	font-family: Arial;
+}
+
+.header {
+	position: relative;
+	margin: 0px;
+	padding: 0px;
+	background: blue;
+	width: 100%;
+}
+
+	.header h1 {
+		font-weight: 700;
+		margin: 0px;
+		padding: 0px 0px 0px 20px;
+		color: #FFFFFF;
+		border: none;
+		line-height: 2em;
+		font-size: 2em;
+		/*
+    border-style: none;
+    border-color: inherit;
+    border-width: medium;
+    font-weight: 700;
+    margin: 0px;
+    padding: 0px 0px 0px 20px;
+    color: #f9f9f9;
+    line-height: 2em;
+    font-size: 2em;
+    width: 493px;
+*/
+	}
+
+.main {
+	padding: 0px 12px;
+	margin: 12px 8px 8px 8px;
+	min-height: 650px;
+}
+
+.leftCol {
+	padding: 6px 0px;
+	margin: 12px 8px 8px 8px;
+	width: 200px;
+	min-height: 200px;
+}
+/* TAB MENU   
+----------------------------------------------------------*/
+div.hideSkiplink {
+	background-color: #CCCCCC; /*#3a4f63;*/
+	width: 100%;
+	font-family: Calibri;
+	font-size: xx-small;
+}
+
+div.menu {
+	padding: 4px 0px 4px 8px;
+}
+
+	div.menu ul {
+		list-style: none;
+		margin: 0px;
+		padding: 0px;
+		width: auto;
+	}
+
+		div.menu ul li a, div.menu ul li a:visited {
+			background-color: Navy; /*  #465c71;*/
+			border: 0px #4e667d solid;
+			color: /*#dde4ec*/ White;
+			display: block;
+			line-height: 1.35em;
+			padding: 4px 20px;
+			text-decoration: none;
+			white-space: nowrap;
+		}
+			/*
+div.menu ul li a:hover
+{
+    background-color: #bfcbd6;
+    color: #465c71;
+    text-decoration: none;
+}
+
+div.menu ul li a:active
+{
+    background-color: #465c71;
+    color: #cfdbe6;
+    text-decoration: none;
+}
+*/
+
+			div.menu ul li a, div.menu ul li a:visited {
+				background-color: Navy; /*  #465c71;*/
+				border: 0px #4e667d solid;
+				color: /*#dde4ec*/ White;
+				display: block;
+				line-height: 1.35em;
+				padding: 4px 20px;
+				text-decoration: none;
+				white-space: nowrap;
+			}
+
+/* FORM ELEMENTS   
+----------------------------------------------------------*/
+
+fieldset {
+	margin: 1em 0px;
+	padding: 1em;
+	border: 1px solid #0000FF;
+}
+
+	fieldset p {
+		margin: 2px 12px 10px 10px;
+	}
+
+	fieldset.login label, fieldset.register label, fieldset.changePassword label {
+		display: block;
+	}
+
+	fieldset label.inline {
+		display: inline;
+	}
+
+legend {
+	font-size: 1.1em;
+	font-weight: 600;
+	padding: 2px 4px 8px 4px;
+}
+
+input.textEntry {
+	width: 320px;
+	border: 1px solid #ccc;
+}
+
+input.passwordEntry {
+	width: 320px;
+	border: 1px solid #ccc;
+}
+
+div.accountInfo {
+	width: 42%;
+}
+
+/* MISC  
+----------------------------------------------------------*/
+
+.clear {
+	clear: both;
+}
+
+.title {
+	display: block;
+	float: left;
+	font-family: Calibri;
+	text-align: left;
+	width: 593px;
+}
+/* j.roa */
+.boton {
+	display: block;
+	float: left;
+	text-align: left;
+	font-family: Calibri;
+	font-size: x-small;
+	background-color: Silver;
+	color: black;
+	font-weight: bold;
+}
+
+.Lista {
+	background-color: #99CCFF;
+	border: thin outset #99CCFF;
+	font-family: Arial;
+	font-size: x-small;
+	font-style: normal;
+	color: #008080;
+	font-weight: bold;
+	text-align: left;
+	text-transform: uppercase;
+}
+
+.gridv {
+	display: block;
+	float: left;
+	text-align: left;
+	font-family: Calibri;
+	text-transform: uppercase;
+	font-size: 11pt;
+	color: white;
+	margin-left: 0px;
+}
+
+.Mant {
+	color: black;
+	margin: 0px;
+	padding: 0px;
+	background-color: #CCFF99;
+	font-weight: normal;
+	font-size: 11pt;
+	font-family: Calibri;
+	text-align: left;
+	text-transform: uppercase;
+	width: 74%;
+}
+
+.Mant2 {
+	color: black;
+	margin: 0px;
+	padding: 0px;
+	font-weight: normal;
+	font-size: 11pt;
+	font-family: Calibri;
+	text-align: left;
+	text-transform: uppercase;
+	width: 100%;
+}
+
+.tb {
+	color: blue;
+	margin: 0px;
+	padding: 0px;
+	background-color: white;
+	font-weight: normal;
+	font-size: 11pt;
+	font-family: Calibri;
+	text-transform: uppercase;
+	text-align: left;
+}
+
+.tbt {
+	color: blue;
+	margin: 0px;
+	padding: 0px;
+	background-color: white;
+	font-weight: normal;
+	font-size: 11pt;
+	font-family: Calibri;
+	text-transform: uppercase;
+	text-align: left;
+}
+
+.tbn {
+	color: blue;
+	margin: 0px;
+	padding: 0px;
+	background-color: white;
+	font-weight: normal;
+	font-size: 11pt;
+	font-family: Calibri;
+	text-align: right;
+	text-transform: uppercase;
+}
+
+.ascx {
+	color: blue;
+	margin: 0px;
+	padding: 0px;
+	background-color: white;
+	font-weight: normal;
+	font-size: 11pt;
+	font-family: Calibri;
+	text-align: left;
+	text-transform: uppercase;
+}
+
+.tbnLink {
+	color: #000099;
+	font-weight: normal;
+	font-size: 11pt;
+	font-family: Calibri;
+	text-align: left;
+	text-transform: uppercase;
+}
+
+.Mensaje {
+	display: block;
+	float: left;
+	text-align: left;
+	font-family: Arial;
+	color: red;
+	font-weight: bold;
+	font-weight: 700;
+	font-style: normal;
+	font-size: 9px;
+}
+
+.Table {
+	display: block;
+	float: left;
+	text-transform: uppercase;
+	font-weight: normal;
+	color: black;
+	text-align: left;
+	font-family: Calibri;
+	font-size: x-small;
+	width: 100%;
+	margin-bottom: 37px;
+}
+
+.Table_Mant {
+	padding: 0px 12px;
+	margin: 12px 8px 8px 8px;
+	float: left;
+	text-align: left;
+	text-transform: uppercase;
+	font-weight: normal;
+	color: black;
+	font-family: Calibri;
+	font-size: x-small;
+}
+
+.loginDisplay {
+	font-size: 1.1em;
+	display: block;
+	text-align: right;
+	padding: 10px;
+	color: White;
+}
+
+	.loginDisplay a:link {
+		color: white;
+	}
+
+	.loginDisplay a:visited {
+		color: white;
+	}
+
+	.loginDisplay a:hover {
+		color: white;
+	}
+
+.failureNotification {
+	font-size: 1.2em;
+	color: Red;
+}
+
+.bold {
+	font-weight: bold;
+}
+
+.submitButton {
+	text-align: right;
+	padding-right: 10px;
+}
+
+.auto-lista {
+	background-color: White;
+	border: thin outset White;
+	font-family: Arial;
+	font-size: x-small;
+	font-style: normal;
+	color: black;
+	font-weight: bold;
+	text-align: left;
+	text-transform: uppercase;
+	width: 333px;
+}
+
+.auto-centro {
+	width: 1px;
+}
+
+.auto-mant {
+	background-color: White;
+	border: thin outset White;
+	font-family: Arial;
+	font-size: x-small;
+	font-style: normal;
+	color: black;
+	font-weight: bold;
+	text-align: left;
+	text-transform: uppercase;
+	width: 666px;
+}

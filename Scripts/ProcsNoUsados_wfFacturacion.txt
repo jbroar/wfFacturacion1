@@ -1,0 +1,518 @@
+============================================================================
+ Stored procedures de dbAsodumiha3 que NO se encontraron referenciados
+ en el codigo fuente de wfFacturacion (busqueda de "EXEC <proc>" en *.vb)
+============================================================================
+
+Metodo: se listaron los 617 procedures de la base (sys.procedures) y se
+comparidentidad contra todas las llamadas "EXEC procname" encontradas en
+los archivos *.vb del proyecto (Pages, App_Code, UserControl, Helper,
+Main.aspx.vb, etc). No se encontro ningun caso de construccion dinamica
+de nombre de proc (concatenacion de strings), asi que la deteccion de uso
+via "EXEC" deberia ser confiable para este proyecto.
+
+Se excluyeron de este listado los procedures de sistema (sp_*diagram*)
+y los de ASP.NET Membership (_aspnet_Membership_*), que no son de la
+aplicacion.
+
+ADVERTENCIAS / LIMITACIONES:
+- "No usado en wfFacturacion" no significa "seguro de borrar". Puede ser
+  invocado por: otra aplicacion que comparte la misma base (por ejemplo
+  el bloque sp_Serv* / ServFacturas / ServClientes / ServVehiculos parece
+  ser un modulo/app de taller de servicio, separado de wfFacturacion),
+  jobs de SQL Agent, triggers, otros procedures (llamadas anidadas EXEC
+  proc dentro de otro proc), o herramientas externas (Excel, Crystal
+  Reports viejos, integraciones).
+- Varios procedures aqui son claramente utilitarios de desarrollo/una
+  sola vez (prefijo "_", "sp__", "_Crear_SP", "_GenPrograma_*",
+  "_GenRepeater") y probablemente scripts de generacion de codigo, no
+  parte del runtime de la app.
+- El modulo sp_ct_* (Controles), sp_ig_*/sp_igop_* (Ingresos/Gastos) y
+  sp_pre_*/spPre_* (Prestamos) tienen bastantes procs sin uso directo;
+  esto puede indicar pantallas que usan variantes _list_edit/_Mant mas
+  nuevas mientras las viejas _list/_edit/_est/_insert/_update quedaron
+  huerfanas, o modulos completos que ya no se usan desde wfFacturacion.
+- Antes de eliminar cualquier proc, verificar tambien referencias dentro
+  de otros procedures (EXEC anidado) y objetos que dependan de el
+  (sys.dm_sql_referencing_entities / sys.sql_expression_dependencies).
+
+============================================================================
+ VERIFICACION DE LLAMADAS ANIDADAS (EXEC de un proc dentro de otro proc)
+============================================================================
+
+Se verifico, para los 415 procedures de la lista, si alguno es invocado
+por otro procedure de la base (llamada anidada), usando dos metodos:
+
+1) sys.sql_expression_dependencies (mecanismo oficial de SQL Server para
+   rastrear dependencias entre objetos) -> metodo confiable, sin falsos
+   positivos.
+2) Busqueda de texto del nombre (con limite de palabra) dentro de TODOS
+   los procedures de la base (617), para cubrir casos que el motor de
+   dependencias no capture -> cada resultado se reviso manualmente para
+   descartar falsos positivos (comentarios, encabezados "Script Date"
+   de SSMS, mensajes de error con el nombre de otro proc pegado por
+   error de copiar/pegar, etc).
+
+RESULTADO: Solo se encontraron llamadas anidadas REALES para 3 de los
+415 procedures, todas dentro del modulo sp_Serv* (que ya se identifico
+como ajeno a wfFacturacion):
+
+  sp_ServComprobanteConsumir     <- llamado por sp_ServFacturas_POS_FinalizarVenta
+                                     y por sp_ServFacturasConsolidacion_Generar
+  sp_ServFacturas_mant           <- llamado por sp_ServFacturas_POS_FinalizarVenta
+                                     y por sp_ServFacturasConsolidacion_Generar
+  sp_ServFacturasDetalle_insert  <- llamado por sp_ServFacturas_POS_FinalizarVenta
+                                     y por sp_ServFacturasConsolidacion_Generar
+
+  Nota: sp_ServFacturas_POS_FinalizarVenta y sp_ServFacturasConsolidacion_Generar
+  (los que llaman) TAMBIEN estan en la lista de "no usados en wfFacturacion" -
+  es decir, es una cadena interna del modulo Serv* que tampoco es invocada
+  desde wfFacturacion.
+
+Para el resto de la lista (412 procedures) NO se encontro ninguna llamada
+anidada real. Los ~20 "positivos" iniciales de la busqueda de texto fueron
+falsos positivos, en su mayoria:
+  - Comentarios de encabezado tipo "-- 11) sp_FacturasDelete (CRITICO...)"
+    que quedaron con el nombre viejo despues de renombrar el proc
+    (ej. sp_Facturas_Rodaje_Delete y sp_FacturasRodajeDelete conservan un
+    comentario que menciona "sp_FacturasDelete").
+  - Encabezados de SSMS "/****** Object: StoredProcedure [dbo].[NombreViejo]
+    Script Date: ... ******/" que quedan desactualizados tras un rename
+    (ej. dentro de sp_igop_rpt_Combustible_Gls_Mes_New aparece el nombre
+    anterior sp_igop_rpt_Combustible_Galones_Mes; dentro de
+    sp_ServRecibosDetalle_insert2 aparece sp_ServRecibosDetalle_insert).
+  - Mensajes de error (INSERT INTO Mensajes ...) donde se pego el nombre
+    de otro proc por error, ej. dentro de sp_ct_enviosFac_Est aparece el
+    string 'SP_ct_enviosFac_Mant' (y lo mismo en sp_ct_EnviosRec_Est,
+    sp_ct_Facturas_Est, sp_ct_Recibos_Est) - son bugs de logging
+    preexistentes, no llamadas.
+  - Codigo comentado (-- ...) de un intento viejo de crear spUsrLogin /
+    spUsuarioLogin dentro de sp_ActualizarFacturaccion.
+  - spRpt_Facturas y spSelect_FacturasDetalle aparecen mencionados dentro
+    del comentario de encabezado que yo mismo agregue al corregir
+    sp_RecibosDetalle (ver Scripts/db_Facturas_PK_FecFactura_Fix.sql) -
+    es documentacion, no una llamada real.
+
+Conclusion: de los 415 procedures sin uso detectado en wfFacturacion,
+412 tampoco tienen ninguna llamada anidada desde otro proc de la base.
+Los otros 3 solo son llamados por procs de un modulo (Serv*) que en si
+mismo tampoco se usa desde wfFacturacion.
+
+============================================================================
+ LISTA (415 procedures)
+============================================================================
+
+drop procedure _Crear_SP
+_Crear_SP2
+_GenPrograma_Mant_1
+_GenPrograma_Mant_2
+_GenProgramaHTML_MD
+_GenRepeater
+_sp_CamposLlave
+_sp_CamposNoLlave
+_sp_Tablas
+_sp_TablasCampos
+sp__Campos
+sp__CamposLlave
+sp__CamposNoLlave
+sp__Tablas
+sp__TablasCampos
+sp_Act_Detalles
+sp_ActualizarChoferes
+sp_ActualizarChoferesFacturas
+sp_ActualizarChoferesNew
+sp_ActualizarConceptos
+sp_ActualizarConsultas
+sp_ActualizarCuentas
+sp_ActualizarFacturaccion
+sp_ActualizarPrestamos
+sp_Aplicaciones_delete
+sp_Aplicaciones_edit
+sp_Aplicaciones_est
+sp_Aplicaciones_insert
+sp_Aplicaciones_mant
+sp_Aplicaciones_update
+sp_BombaUltimaLectura
+sp_BuscarCampos
+sp_Calc_Balance
+sp_Choferes_insert
+sp_Choferes_update
+sp_codigos_mant
+sp_Companias_est
+sp_Companias_exist
+sp_Companias_insert
+sp_Companias_list
+sp_Companias_Mant
+sp_Companias_update
+sp_Compras_delete
+sp_ComprasCab_insert
+sp_ComprasCab_update
+sp_ComprasDet_edit
+sp_ComprasDet_mant
+sp_ComprasDet_update
+sp_Conv_NumeroLetra
+sp_ct_Consulta_minutos
+sp_ct_Controles_edit
+sp_ct_Controles_est
+sp_ct_Controles_list
+sp_ct_Controles_list_edit
+sp_ct_Controles_Mant
+sp_ct_Del_Detalles
+sp_ct_enviosFac_Est
+sp_ct_enviosFac_List_Edit
+sp_ct_enviosFac_Mant
+sp_ct_EnviosRec_Est
+sp_ct_EnviosRec_List_Edit
+sp_ct_EnviosRec_Mant
+sp_ct_Facturas_Delete
+sp_ct_Facturas_Est
+sp_ct_Facturas_List_Edit
+sp_ct_Facturas_List_Pend
+sp_ct_Facturas_list_SinCobrar
+sp_ct_Facturas_list_SinCobrarChofer
+sp_ct_Facturas_list_SinCobrarFicha
+sp_ct_Facturas_Mant
+sp_ct_FacturasSinCobrarDetalle
+sp_ct_FacturasSinCobrarResumen
+sp_ct_Fichas
+sp_ct_Paradas_Edit
+sp_ct_Paradas_est
+sp_ct_Paradas_List
+sp_ct_Paradas_List_Edit
+sp_ct_Paradas_Mant
+sp_ct_Recibos
+sp_ct_Recibos_Est
+sp_ct_Recibos_List_Edit
+sp_ct_Recibos_Mant
+sp_ct_RecibosDetalle_Datos
+sp_ct_RecibosDetalle_est
+sp_ct_RecibosDetalle_Mant
+sp_ct_rpt_FacturasDia
+sp_ctrpt_CobrosDias
+sp_ctrpt_Multas
+sp_Estados_mant
+sp_Facturas_exit
+sp_Facturas_insert
+sp_Facturas_list
+sp_Facturas_list_desc
+sp_Facturas_Select
+sp_Facturas_update
+sp_FacturasCombustible_POS_anular
+sp_FacturasCombustible_POS_mant
+sp_FacturasDelete
+sp_FacturasDetalle_Del
+sp_FacturasDetalle_est
+sp_FacturasDetalle_exit
+sp_FacturasDetalle_list_edit
+sp_FacturasDetalle_Select
+sp_FacturasDetalle_update
+sp_FacturaSecuenciaMensual_peek
+sp_FacturasPartes_est
+sp_FacturasPartes_Mant
+sp_FacturasPend
+sp_FacturasRodajeDelete
+sp_FacturasTransf_edit
+sp_FacturasTransf_est
+sp_FacturasTransf_exit
+sp_FacturasTransf_insert
+sp_FacturasTransf_list
+sp_FacturasTransf_Mant
+sp_FacturasTransf_update
+sp_FacturasTransfDetalle_edit
+sp_FacturasTransfDetalle_est
+sp_FacturasTransfDetalle_exit
+sp_FacturasTransfDetalle_insert
+sp_FacturasTransfDetalle_list
+sp_FacturasTransfDetalle_Mant
+sp_FacturasTransfDetalle_update
+sp_Fichas_delete
+sp_Fichas_insert
+sp_Fichas_Rodaje
+sp_Fichas_SinRodaje
+sp_Fichas_todas
+sp_Fichas_update
+sp_FichasNoSocios_list
+sp_FichasSocio_list
+sp_ig_conceptos
+sp_ig_conceptos_est
+sp_ig_conceptos_list_edit
+sp_ig_conceptos_Mant
+sp_Ig_Cuentas_List_Edit
+sp_Ig_Cuentas_Mant
+sp_ig_Ingresos
+sp_ig_Ingresos_Dia
+sp_ig_Operaciones_Anu
+sp_ig_Operaciones_est
+sp_ig_Operaciones_ins
+sp_ig_Operaciones_list
+sp_ig_Operaciones_list_Periodo
+sp_ig_Operaciones_Mant
+sp_ig_Operaciones_upd
+sp_ig_rpt_Dias
+sp_ig_rpt_Mes
+sp_ig_rpt_Mes_Comb
+sp_ig_rpt_Mes_Rodaje
+sp_ig_Tipodocumentos_est
+sp_ig_Tipodocumentos_ins
+sp_ig_Tipodocumentos_list_edit
+sp_ig_Tipodocumentos_Mant
+sp_ig_Tipodocumentos_upd
+sp_igop_DeudaTotal
+sp_igop_rpt_Anos
+sp_igop_rpt_Anos_Rodaje
+sp_igop_rpt_ChequesBeneficiarios
+sp_igop_rpt_Comb_Ano_Cobro
+sp_igop_rpt_Comb_Ano_Facturado
+sp_igop_rpt_Comb_Ano_Galones
+sp_igop_rpt_Comb_Mes_Cobro
+sp_igop_rpt_Comb_Mes_Facturado
+sp_igop_rpt_Comb_Mes_Galones
+sp_igop_rpt_Combustible
+sp_igop_rpt_Combustible_Cobro_Mes
+sp_igop_rpt_Combustible_Cobro_Periodo
+sp_igop_rpt_Combustible_Facturado_Mes
+sp_igop_rpt_Combustible_Facturado_Periodo
+sp_igop_rpt_Combustible_Galones_Mes
+sp_igop_rpt_Combustible_Galones_Periodo
+sp_igop_rpt_Combustible_Gls_Mes_New
+sp_igop_rpt_Combustible_Gls_Periodo
+sp_igop_rpt_Combustible_imp_Cuadro
+sp_igop_rpt_Conceptos
+sp_igop_rpt_Dias
+sp_igop_rpt_Gastos
+sp_igop_rpt_IngGas_Anual
+sp_igop_rpt_IngGas_semestral
+sp_igop_rpt_IngGas_trimestral
+sp_igop_rpt_Ingresos
+sp_igop_rpt_Ingresos_Gastos
+sp_igop_rpt_Mes
+sp_igop_rpt_Mes_Comb
+sp_igop_rpt_Mes_Rodaje
+sp_igop_rpt_Operaciones_Mes
+sp_igop_rpt_Periodo
+sp_igop_rpt_Resumen_Ingresos_Gastos
+sp_igop_rpt_Rodaje_imp_Cuadro
+sp_igop_rpt_Semestral
+sp_igop_Tipodocumentos_list_edit
+sp_List_FacturasPendientes
+sp_Medidas_List_Fecha
+sp_MEstados_mant
+sp_Partes_insert
+sp_Partes_update
+sp_pre_Clientes_del
+sp_pre_Clientes_est
+sp_pre_Clientes_ins
+sp_pre_Clientes_list_edit
+sp_pre_Clientes_Mant
+sp_pre_Clientes_upd
+sp_pre_Clientes_Update
+sp_pre_Pagos_est
+sp_pre_Pagos_list_edit
+sp_pre_Pagos_Mant
+sp_pre_PagosDetalle_est
+sp_pre_Prestamos_Cheque
+sp_pre_Prestamos_est
+sp_pre_Prestamos_Update
+sp_pre_PrestamosCuotas_del
+sp_pre_PrestamosCuotas_est
+sp_pre_Rpt_Cuotas
+sp_pre_Rpt_FacturasDeudas
+sp_pre_rpt_FacturasDeudasPrestamo
+sp_pre_Rpt_ResumenDeudaPendiente
+sp_pre_Update_Clientes
+sp_pre_Update_Prestamos
+sp_Recibos_Cabecera
+sp_Recibos_delete
+sp_Recibos_Exist
+sp_Recibos_insert
+sp_Recibos_list
+sp_Recibos_rpt
+sp_Recibos_update
+sp_RecibosDetalle
+sp_RecibosDetalle_edit
+sp_RecibosDetalle_est
+sp_RecibosDetalle_insert
+sp_RecibosDetalle_update
+sp_ServClientes_delete
+sp_ServClientes_edit
+sp_ServClientes_est
+sp_ServClientes_FactPend_list
+sp_ServClientes_FactPendFecha_list
+sp_ServClientes_FactPendVehiculo_list
+sp_ServClientes_insert
+sp_ServClientes_list
+sp_ServClientes_mant
+sp_ServClientes_update
+sp_ServComprobanteConsumir
+sp_ServComprobanteSecuencias_mant
+sp_ServComprobanteTipos_mant
+sp_ServFacturas_ClientesPend_list
+sp_ServFacturas_delete
+sp_ServFacturas_edit
+sp_ServFacturas_est
+sp_ServFacturas_Fecha_list
+sp_ServFacturas_insert
+sp_ServFacturas_list
+sp_ServFacturas_mant
+sp_ServFacturas_POS_FinalizarVenta
+sp_ServFacturas_rpt
+sp_ServFacturas_update
+sp_ServFacturasCliente_edit
+sp_ServFacturasConsolidacion_ClientesPendientes
+sp_ServFacturasConsolidacion_ConducesPendientes
+sp_ServFacturasConsolidacion_Generar
+sp_ServFacturasDetalle_delete
+sp_ServFacturasDetalle_edit
+sp_ServFacturasDetalle_est
+sp_ServFacturasDetalle_insert
+sp_ServFacturasDetalle_list
+sp_ServFacturasDetalle_list2
+sp_ServFacturasDetalle_mant
+sp_ServFacturasDetalle_update
+sp_ServRecibos_edit
+sp_ServRecibos_est
+sp_ServRecibos_exist
+sp_ServRecibos_insert
+sp_ServRecibos_list
+sp_ServRecibos_mant
+sp_ServRecibos_update
+sp_ServRecibosDetalle_edit
+sp_ServRecibosDetalle_est
+sp_ServRecibosDetalle_insert
+sp_ServRecibosDetalle_insert2
+sp_ServRecibosDetalle_list
+sp_ServRecibosDetalle_mant
+sp_ServRecibosDetalle_rpt
+sp_ServRecibosDetalle_update
+sp_ServServicios_delete
+sp_ServServicios_edit
+sp_ServServicios_est
+sp_ServServicios_insert
+sp_ServServicios_list
+sp_ServServicios_mant
+sp_ServServicios_update
+sp_ServVehiculos_delete
+sp_ServVehiculos_edit
+sp_ServVehiculos_est
+sp_ServVehiculos_insert
+sp_ServVehiculos_list
+sp_ServVehiculos_mant
+sp_ServVehiculos_Placa
+sp_ServVehiculos_PlacaEdit
+sp_ServVehiculos_placaInsert
+sp_ServVehiculos_update
+sp_ServVehiculosClientes_list
+sp_Socios_delete
+sp_Socios_insert
+sp_Socios_update
+sp_Suplidores_delete
+sp_Suplidores_insert
+sp_Suplidores_update
+sp_Upd_FacturasDeudas
+sp_Usuarios_insert
+sp_Usuarios_update
+spAct_Detalles
+spAnular_Recibos
+spCalc_TotalDeuda
+spConv_NumeroLetra
+spCT_FacturasSinCobrar_Detalles
+spCT_FacturasSinCobrar_Resumen
+spDel_Detalles
+spDel_Factura
+spIgConceptos
+spIgConceptos_Mant
+spIgCuentas_Est
+spIgCuentas_Insert
+spIgCuentas_Update
+spIgOperaciones_Update
+spIgRpt_CierrePendiente
+spIgTipoDocumentos_Insert
+spIgTipoDocumentos_Update
+spList_FacturasPendientes
+spMant_AnularRecibos
+spMant_Codigos
+spMant_Companias
+spMant_FacfLavado
+spMant_Fichas
+spMant_MCodigos
+spMant_Medidas
+spMant_Recibos
+spMant_RecibosDetalle
+spMant_Socios
+spMax_IDNew
+spMax_Seq
+spPre_Add_Clientes
+spPre_CuotasClientesCgvList
+spPre_Mant_Clientes
+spPre_Mant_Pagos
+spPre_Mant_PagosDetalle
+spPre_Mant_Prestamos
+spPre_Mant_PrestamosCuotas
+spPre_ResCuotasClientesCgvList
+spPre_rpt_Cierre
+spPre_Rpt_Cuotas
+spPre_Rpt_EstadoCuentaCli
+spPre_rpt_Pagos
+spPre_rpt_Pagos_Dia
+spPre_rpt_Prestamos
+spPre_Update_Clientes
+spPre_Update_Cuotas
+spPre_Update_Prestamos
+spPreZ_LimpiarPrestamos
+spRpt_1
+spRpt_AuditoriaBomba_Dia
+spRpt_BeneficiosFact
+spRpt_CierreCombustibleDiario
+spRpt_CierreFactCombustible
+spRpt_CierreFactura
+spRpt_CierrePendiente
+spRpt_CierreRecibo
+spRpt_CombustibleDia
+spRpt_Controles
+spRpt_ControlesNoCobrado
+spRpt_CuadreCobro
+spRpt_CuadreCobro_bck
+spRpt_CuadreCombustibles_Dia
+spRpt_Cuadrecontroles2
+spRpt_CuadrecontrolesMesTotal
+spRpt_CuadrecontrolesQty
+spRpt_CuadrecontrolesTotal
+spRpt_CuadreLavadoTotal
+spRpt_CuadreParqueoTotal
+spRpt_CuadrePartes_Dia
+spRpt_CuadreRodajesMesTotal
+spRpt_CuadreRodajesQty
+spRpt_CuadreRodajesTotal_bck
+spRpt_Deuda
+spRpt_EstadoCuentaFicha
+spRpt_Facturas
+spRpt_FacturasDeudas
+spRpt_FacturasPeriodoTmp
+spRpt_importeFechas
+spRpt_Recibos
+spRpt_ResumenCobroCombustible
+spRpt_ResumenCobroParte
+spRpt_ResumenDeudaPendiente
+spRpt_Rodajes
+spRpt_VentasLavado_Dia
+spSelect_FacturasDetalle
+spSelect_FacturasPendientes
+spSelect_FacturasRodajes
+spSelect_RecibosDetalle
+spSelect_TipFacturasPendientes
+spUC_ChoferesMultas
+spUC_Companias
+spUC_ct_Controles
+spUC_ct_Envios
+spUC_ct_Paradas
+spUC_Estados
+spUC_FichasMultas
+spUC_ig_conceptos
+spUC_Ig_Cuentas
+spUC_Mcodigos
+spUC_MEstados
+spUC_Partes
+spUC_pre_Clientes
+spUC_Socios
+spUpd_FacturasDeudas
+spUsrLogin
+spUsuarioLogin

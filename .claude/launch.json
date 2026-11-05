@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "wfFacturacion-iisexpress",
+      "runtimeExecutable": "C:\\Program Files\\IIS Express\\iisexpress.exe",
+      "runtimeArgs": ["/path:C:\\Users\\Laptop\\source\\repos\\wfFacturacion", "/port:50123"],
+      "port": 50123
+    }
+  ]
+}
