@@ -3,8 +3,10 @@
 Partial Public Class cr_CobroRodajes
     Inherits System.Web.UI.Page
 
-    Dim pPrograma As String = "CobroRodajes.aspx"
-    Dim pTipFactura As Integer = 4
+    Dim pPrograma As String = "cr_CobroRodajes.aspx"
+
+    Dim pTipFactura_R As Integer = 4
+    Dim pTipFactura_L As Integer = 8
     Dim pCompania As Integer
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
@@ -90,11 +92,20 @@ Partial Public Class cr_CobroRodajes
         Return True
     End Function
 
+    ' Descripcion del tipo de factura: "4 - Rodaje" / "8 - Lavado"
+    Protected Function DescTipo(ByVal tip As Object) As String
+        Dim n As Integer = Convert.ToInt32(tip)
+        If n = pTipFactura_R Then Return n & " Rodaje"
+        If n = pTipFactura_L Then Return n & " Lavado"
+        Return n.ToString()
+    End Function
+
     Private Class class_Facturas_Select
         Public Property Sec As Integer
         Public Property IdFactura As Integer
         Public Property FecFactura As Date
         Public Property Chofer As String
+        Public Property TipFactura As Integer
         Public Property Importe As Decimal
         Public Property Cobrado As Decimal
         Public Property Pendiente As Decimal
@@ -118,6 +129,7 @@ Partial Public Class cr_CobroRodajes
                 t.IdFactura = CInt(CType(r.FindControl("lblIdFactura"), Label).Text)
                 t.FecFactura = CDate(CType(r.FindControl("lblFecFactura"), Label).Text)
                 t.Chofer = CType(r.FindControl("lblChofer"), Label).Text
+                t.TipFactura = CInt(CType(r.FindControl("hfTipFactura"), HiddenField).Value)
                 t.Importe = CDec(CType(r.FindControl("lblImporte"), Label).Text.Replace("$", "").Replace(",", ""))
                 t.Cobrado = CDec(CType(r.FindControl("lblCobrado"), Label).Text.Replace("$", "").Replace(",", ""))
                 t.Pendiente = CDec(CType(r.FindControl("lblPendiente"), Label).Text.Replace("$", "").Replace(",", ""))
@@ -184,7 +196,13 @@ Partial Public Class cr_CobroRodajes
         Dim Recibo As Integer = CInt(tbRecibo.Text)
         Dim Fecha As Date = CDate(tbFecha.Text)
         Dim Importe As Double = CDbl(tbImporte.Text)
-        Dim tipPago As Integer = pTipFactura
+        ' TipPago del encabezado: 8 si todas las facturas son de Lavado; 4 (Rodaje) si son rodajes o mezcladas
+        Dim tipPago As Integer = pTipFactura_R
+        Dim soloLavado As Boolean = rpt_FacturaCobro.Items.Count > 0
+        For Each ri As RepeaterItem In rpt_FacturaCobro.Items
+            If CInt(CType(ri.FindControl("hfTipFactura"), HiddenField).Value) <> pTipFactura_L Then soloLavado = False
+        Next
+        If soloLavado Then tipPago = pTipFactura_L
 
         Try
             Using db = DbConnectionFactory.CrearConexion()
@@ -197,7 +215,7 @@ Partial Public Class cr_CobroRodajes
                               .IdRecibo = Recibo,
                               .FecRecibo = Fecha,
                               .IdFicha = tbFicha.Text,
-                              .TipPago = pTipFactura,
+                              .TipPago = tipPago,
                               .Importe = Importe,
                               .Comentario = pComentario,
                               .Estado = "A",
@@ -213,6 +231,7 @@ Partial Public Class cr_CobroRodajes
                     iReg += 1
                     Dim pIdFactura As Integer = CInt(CType(r.FindControl("lblIdFactura"), Label).Text)
                     Dim pFecFactura As Date = CDate(CType(r.FindControl("lblFecFactura"), Label).Text)
+                    Dim pTipFac As Integer = CInt(CType(r.FindControl("hfTipFactura"), HiddenField).Value)
                     Dim pImporte As Decimal = CDec(CType(r.FindControl("lblPendiente"), Label).Text.Replace("$", "").Replace(",", ""))
 
                     db.Execute(
@@ -229,7 +248,7 @@ Partial Public Class cr_CobroRodajes
                                   .FecFactura = pFecFactura,
                                   .Cobrado = pImporte,
                                   .Estado = "A",
-                                  .TipFactura = pTipFactura
+                                  .TipFactura = pTipFac
                                  })
                 Next
             End Using

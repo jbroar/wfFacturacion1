@@ -1259,6 +1259,8 @@ Public Class dtoRptRodajesNoCobrado
     Public Property FecFactura As DateTime?
     Public Property Importe As Decimal
     Public Property Cobrado As Decimal
+    ' No lo devuelve el procedure: lo asigna la pagina que une varios tipos (Rodaje/Lavado). 0 = sin identificar
+    Public Property TipFactura As Integer
 End Class
 
 ' spRpt_FacturasPeriodo

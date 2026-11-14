@@ -254,7 +254,6 @@ Partial Public Class fc_CobroCombustibles
                               .IdAgencia = Class_Seccion.IdAgencia,
                               .IdUsuario = Class_Seccion.IdUsuario})
 
-
                 If iRes <> 0 Then
                     lblMensaje.Text = "Actualizacion no realizada"
                     Return False
@@ -325,10 +324,9 @@ Partial Public Class fc_CobroCombustibles
                                                                         New With {.IdCompania = pComp, .IdFicha = fp.IdFicha})
 
 
-                ' La impresion ESC/POS directa (Class_POSPrint.PrintRecibo) no funciona
-                ' desde Azure: el servidor no tiene acceso a la impresora del usuario.
-                ' En su lugar se abre el mismo ticket, ya generado como HTML, en una
-                ' pestana nueva del navegador para que se imprima desde ahi.
+                ' La impresion ESC/POS directa (Class_POSPrint.PrintRecibo) no funciona desde Azure: el servidor no tiene acceso a
+                ' la impresora del usuario. En su lugar se abre el mismo ticket, ya generado como HTML, en una pestana nueva del
+                ' navegador para que se imprima desde ahi.
                 Dim html = Class_POSPrint.GenerarReciboHtmlDto(c, fp, fic, q, "RECIBOS COMBUSTIBLES", letra:="Original")
                 pHtmlBytes = Class_POSPrint.HtmlToBytes(html)
                 Class_POSPrint.AbrirParaImprimir(Me, html)

@@ -58,6 +58,7 @@
                     <a><span class="xn-text">REPORTES</span></a>
                     <ul class="animated zoomIn">
                         <li><a href="<%=ResolveUrl("~/Pages/CR/cr_rpt_CuadreRodajes.aspx")%>">Cuadre Rodajes</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/CR/cr_rpt_CuadreLavados.aspx")%>">Cuadre Lavados</a></li>
                         <li><a href="<%=ResolveUrl("~/Pages/CR/cr_rpt_RodajesDia.aspx")%>">Rodaje del Dia</a></li>
                         <li><a href="<%=ResolveUrl("~/Pages/CR/cr_rpt_RodajesNoCobrado.aspx")%>">Rodaje No Cobrado</a></li>
                     </ul>

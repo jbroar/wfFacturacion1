@@ -3,9 +3,10 @@
 Partial Public Class cr_rpt_RodajesNoCobrado
     Inherits System.Web.UI.Page
 
-    Dim pPrograma As String = "rpt_RodajesNoCobrado.aspx"
+    Dim pPrograma As String = "cr_rpt_RodajesNoCobrado.aspx"
     Dim pCompania As Integer
     Dim pTipFactura As Integer = 4
+    Dim pTipFactura_L As Integer = 8
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         If (Class_Seccion.Compania > 0 And Class_Seccion.Compania < 9999) And Class_Seccion.IdUsuario > 0 Then
@@ -49,13 +50,22 @@ Partial Public Class cr_rpt_RodajesNoCobrado
                 Dim pTelefono As String = If(emp IsNot Nothing, emp.Telefono, "")
                 Dim pRNC As String = If(emp IsNot Nothing, emp.RNC, "")
 
-                Dim q = db.Query(Of dtoRptRodajesNoCobrado)("EXEC spRpt_RodajesNoCobrado @IdCompania, @FecCorte, @TipFactura",
-                                 New With {.IdCompania = pCompania,
-                                           .FecCorte = pFecCorte,
-                                           .TipFactura = pTipFactura}).ToList()
+                ' Rodajes (4) y Lavados (8) no cobrados, unidos y ordenados por ficha
+                Dim q As New List(Of dtoRptRodajesNoCobrado)
+                For Each tip In {pTipFactura, pTipFactura_L}
+                    Dim parcial = db.Query(Of dtoRptRodajesNoCobrado)("EXEC spRpt_RodajesNoCobrado @IdCompania, @FecCorte, @TipFactura",
+                                     New With {.IdCompania = pCompania,
+                                               .FecCorte = pFecCorte,
+                                               .TipFactura = tip}).ToList()
+                    For Each x In parcial
+                        x.TipFactura = tip
+                    Next
+                    q.AddRange(parcial)
+                Next
+                q = q.OrderBy(Function(x) x.IdFicha).ThenBy(Function(x) x.IdFactura).ToList()
 
                 ' Ticket de 80mm (punto de venta), igual que facturas y recibos: se imprime desde un iframe oculto y la pagina queda en el formulario.
-                Dim html = Class_POSPrint.GenerarNoCobradoHtml(pNombreComp, pDireccion, pTelefono, pRNC, pFecCorte, "RODAJES NO COBRADOS", q)
+                Dim html = Class_POSPrint.GenerarNoCobradoHtml(pNombreComp, pDireccion, pTelefono, pRNC, pFecCorte, "RODAJES Y LAVADOS NO COBRADOS", q)
                 If q.Count = 0 Then
                     lblMensaje.Text = "No hay facturas pendientes de cobro a la fecha de corte."
                 Else

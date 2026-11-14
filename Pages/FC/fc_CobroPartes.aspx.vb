@@ -287,10 +287,9 @@ Partial Public Class fc_CobroPartes
                 Dim q = db.Query(Of dtoRecibosDetalleEdit)("EXEC sp_RecibosDetalle_list @IdCompania, @IdRecibo, @FecRecibo",
                                  New With {.IdCompania = pComp, .IdRecibo = recibo, .FecRecibo = fecha}).ToList()
 
-                ' La impresion ESC/POS directa (Class_POSPrint.PrintRecibo) no funciona
-                ' desde Azure: el servidor no tiene acceso a la impresora del usuario.
-                ' En su lugar se abre el mismo ticket, ya generado como HTML, en una
-                ' pestana nueva del navegador para que se imprima desde ahi.
+                ' La impresion ESC/POS directa (Class_POSPrint.PrintRecibo) no funciona desde Azure: el servidor no tiene acceso
+                ' a la impresora del usuario. En su lugar se abre el mismo ticket, ya generado como HTML, en una pestana nueva
+                ' del navegador para que se imprima desde ahi.
                 Dim html = Class_POSPrint.GenerarReciboHtmlDto(c, fp, fic, q, "RECIBOS PARTES", letra:="Original")
                 pHtmlBytes = Class_POSPrint.HtmlToBytes(html)
                 Class_POSPrint.AbrirParaImprimir(Me, html)

@@ -1,4 +1,4 @@
-<%@ WebHandler Language="VB" Class="Ticket" %>
+0<%@ WebHandler Language="VB" Class="Ticket" %>
 
 Imports System
 Imports System.Web
@@ -16,7 +16,7 @@ Imports System.Web
 ''' ni volver a consultar la base de datos aqui.
 ''' </summary>
 Public Class Ticket
-    Implements IHttpHandler
+    Implements IHttpHandler 
 
     Public ReadOnly Property IsReusable As Boolean Implements IHttpHandler.IsReusable
         Get

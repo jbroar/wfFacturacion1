@@ -727,8 +727,16 @@ Public Class Class_POSPrint
         Public Property Seq As Integer
         Public Property IdFactura As Integer
         Public Property FecFactura As String
+        ' Tipo de factura (Rodaje / Lavado); vacio si el recibo no lo identifica
+        Public Property Tipo As String
         Public Property Cobrado As Decimal
     End Class
+
+    Private Shared Function DescTipoFactura(tip As Integer) As String
+        If tip = 4 Then Return "Rodaje"
+        If tip = 8 Then Return "Lavado"
+        Return ""
+    End Function
 
     Public Shared Sub PrintReciboGeneric(compania As String, direccion As String,
                                           telefono As String, rnc As String,
@@ -823,6 +831,7 @@ Public Class Class_POSPrint
         sb.AppendLine(".col-factura { width: 24%; }")
         sb.AppendLine(".col-fecha   { width: 30%; }")
         sb.AppendLine(".col-cobrado { width: 36%; }")
+        sb.AppendLine(".col-tipo    { width: 16%; }")
 
         sb.AppendLine(".total-box { margin-top: 6px; padding: 5px 4px; border-top: 2px solid #222; border-bottom: 2px solid #222; display: flex; justify-content: space-between; align-items: center; }")
         sb.AppendLine(".total-box .total-lbl { font-size: 12px; font-weight: 700; color: #222; }")
@@ -885,16 +894,19 @@ Public Class Class_POSPrint
 
         sb.AppendLine("<div class='sep'></div>")
 
+        ' La columna Tipo (entre Fecha y Cobrado) solo aparece si alguna linea la trae
+        Dim conTipo As Boolean = detalle.Any(Function(x) Not String.IsNullOrEmpty(x.Tipo))
         sb.AppendLine("<table>")
         sb.AppendLine("  <thead><tr>")
         sb.AppendLine("    <th class='col-seq text-center'>#</th>")
         sb.AppendLine("    <th class='col-factura'>Factura</th>")
         sb.AppendLine("    <th class='col-fecha'>Fecha</th>")
+        If conTipo Then sb.AppendLine("    <th class='col-tipo'>Tipo</th>")
         sb.AppendLine("    <th class='col-cobrado text-right'>Cobrado</th>")
         sb.AppendLine("  </tr></thead>")
         sb.AppendLine("  <tbody>")
         For Each d In detalle
-            sb.AppendLine("    <tr><td class='text-center'>" & d.Seq & "</td><td>" & d.IdFactura.ToString("D6") & "</td><td>" & d.FecFactura & "</td><td class='text-right'>" & d.Cobrado.ToString("N2") & "</td></tr>")
+            sb.AppendLine("    <tr><td class='text-center'>" & d.Seq & "</td><td>" & d.IdFactura.ToString("D6") & "</td><td>" & d.FecFactura & "</td>" & If(conTipo, "<td>" & d.Tipo & "</td>", "") & "<td class='text-right'>" & d.Cobrado.ToString("N2") & "</td></tr>")
         Next
         sb.AppendLine("  </tbody>")
         sb.AppendLine("</table>")
@@ -960,12 +972,15 @@ Public Class Class_POSPrint
         sb.AppendLine("    <th>Ficha</th>")
         sb.AppendLine("    <th>Factura</th>")
         sb.AppendLine("    <th>Fecha</th>")
+        Dim conTipo As Boolean = facturas.Any(Function(x) x.TipFactura <> 0)
+        If conTipo Then sb.AppendLine("    <th>Tipo</th>")
         sb.AppendLine("    <th class='text-right'>Importe</th>")
         sb.AppendLine("  </tr></thead>")
         sb.AppendLine("  <tbody>")
         For Each f In facturas
             sb.AppendLine("    <tr><td>" & enc(f.IdFicha) & "</td><td>" & f.IdFactura.ToString("D6") & "</td><td>" &
-                          If(f.FecFactura.HasValue, f.FecFactura.Value.ToString("dd/MM/yy"), "") & "</td><td class='text-right'>" &
+                          If(f.FecFactura.HasValue, f.FecFactura.Value.ToString("dd/MM/yy"), "") & "</td>" &
+                          If(conTipo, "<td>" & DescTipoFactura(f.TipFactura) & "</td>", "") & "<td class='text-right'>" &
                           f.Importe.ToString("N2") & "</td></tr>")
             total += f.Importe
             cantidad += 1
@@ -993,6 +1008,7 @@ Public Class Class_POSPrint
             dl.Seq = d.Seq
             dl.IdFactura = d.IdFactura
             dl.FecFactura = If(d.FecFactura.HasValue, d.FecFactura.Value.ToString("dd/MM/yy"), "")
+            dl.Tipo = DescTipoFactura(d.TipFactura)
             dl.Cobrado = d.Cobrado
             det.Add(dl)
         Next
@@ -1015,6 +1031,7 @@ Public Class Class_POSPrint
             dl.Seq = d.Seq
             dl.IdFactura = d.IdFactura
             dl.FecFactura = If(d.FecFactura.HasValue, d.FecFactura.Value.ToString("dd/MM/yy"), "")
+            dl.Tipo = DescTipoFactura(d.TipFactura)
             dl.Cobrado = d.Cobrado
             det.Add(dl)
         Next

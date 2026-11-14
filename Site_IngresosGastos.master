@@ -74,6 +74,7 @@
                         <li><a href="<%=ResolveUrl("~/Pages/IG/ig_TipoDocumentos.aspx")%>">Tipos de Documento</a></li>
                         <li><a href="<%=ResolveUrl("~/Pages/IG/ig_TiposOperaciones.aspx")%>">Tipos de Operacion</a></li>
                         <li><a href="<%=ResolveUrl("~/Pages/IG/ig_TiposCuentas.aspx")%>">Tipos de Cuenta</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/IG/ig_Cuentas.aspx")%>">Cuentas Bancarias</a></li>
                         <li><a href="<%=ResolveUrl("~/Pages/IG/ig_TiposEstados.aspx")%>">Tipos de Estado</a></li>
                     </ul>
                 </li>

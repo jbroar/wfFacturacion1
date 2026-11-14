@@ -75,6 +75,24 @@ Partial Public Class fc_rpt_CuadrePartes
                                            .Condicion = pCondicion,
                                            .FecCorte = pFecha}).ToList()
 
+                ' Cierre del dia: deja registrado/actualizado el ingreso del dia en IgOperaciones.
+                ' El importe es el cobrado del dia en AMBAS condiciones (contado y credito), sin importar
+                ' la que se eligio para imprimir; asi el cierre da el mismo resultado en cada ejecucion.
+                Try
+                    Dim pImporteCierre As Decimal = 0D
+                    For Each cond In {1, 2}
+                        Dim rep = db.Query(Of dtoRptCuadrePartes)("EXEC spRpt_CuadrePartes @IdCompania, @Condicion, @FecCorte",
+                                     New With {.IdCompania = pCompania, .Condicion = cond, .FecCorte = pFecha}).ToList()
+                        For Each x In rep
+                            pImporteCierre += If(x.Importe1, 0D) + If(x.Importe2, 0D) + If(x.Importe3, 0D) + If(x.Importe4, 0D) +
+                                              If(x.Importe5, 0D) + If(x.Importe6, 0D) + If(x.Importe7, 0D)
+                        Next
+                    Next
+                    lblMensaje.Text = Class_Consultas.ActualizarCierreDia(db, pCompania, 2, pFecha, pImporteCierre)
+                Catch ex As Exception
+                    lblMensaje.Text = "No se pudo actualizar el cierre en IgOperaciones. (" & ex.Message & ")"
+                End Try
+
                 ReportViewer1.LocalReport.ReportPath = Server.MapPath("~/Reports_rdlc/FC/CuadrePartes.rdlc")
                 ReportViewer1.LocalReport.DataSources.Clear()
                 ReportViewer1.LocalReport.DataSources.Add(New ReportDataSource("DataSet1", q))

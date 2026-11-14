@@ -4,7 +4,7 @@ Imports Microsoft.Reporting.WebForms
 Partial Public Class cr_rpt_CuadreRodajesMes
     Inherits System.Web.UI.Page
 
-    Dim pPrograma As String = "rpt_CuadreRodajesMes.aspx"
+    Dim pPrograma As String = "cr_rpt_CuadreRodajesMes.aspx"
     Dim pCompania As Integer
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load

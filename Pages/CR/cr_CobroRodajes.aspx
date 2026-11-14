@@ -122,6 +122,7 @@
                                         <th style="font-size: 12px; font-family: calibri;text-align: center;">FACTURA</th>
                                         <th style="font-size: 12px; font-family: calibri;text-align: center;">FECHA</th>
                                         <th style="font-size: 12px; font-family: calibri;text-align: left;">CHOFER</th>
+                                        <th style="font-size: 12px; font-family: calibri;text-align: left;">TIPO</th>
                                         <th style="font-size: 12px; font-family: calibri;text-align: right;">IMPORTE</th>
                                         <th style="font-size: 12px; font-family: calibri;text-align: right;">COBRADO</th>
                                         <th style="font-size: 12px; font-family: calibri;text-align: right;">PENDIENTE</th>
@@ -138,6 +139,9 @@
                                                     <asp:Label ID="lblFecFactura" runat="server" Text='<%# Eval("FecFactura", "{0:d}")%>'></asp:Label></td>
                                                 <td style="text-align: left;">
                                                     <asp:Label ID="lblChofer" runat="server" Text='<%# Eval("Chofer")%>'></asp:Label></td>
+                                                <td style="text-align: left;">
+                                                    <asp:Label ID="lblTipo" runat="server" Text='<%# DescTipo(Eval("TipFactura"))%>'></asp:Label>
+                                                    <asp:HiddenField ID="hfTipFactura" runat="server" Value='<%# Eval("TipFactura")%>' /></td>
                                                 <td style="text-align: right;">
                                                     <asp:Label ID="lblImporte" runat="server" Text='<%# Eval("Importe", "{0:c}")%>'></asp:Label></td>
                                                 <td style="text-align: right;">
@@ -165,6 +169,7 @@
                                                 <th style="font-size: 12px; font-family: calibri;text-align: center;">FACTURA</th>
                                                 <th style="font-size: 12px; font-family: calibri;text-align: center;">FECHA</th>
                                                 <th style="font-size: 12px; font-family: calibri;text-align: center;">CHOFER</th>
+                                                <th style="font-size: 12px; font-family: calibri;text-align: left;">TIPO</th>
                                                 <th style="font-size: 12px; font-family: calibri;text-align: right;">PENDIENTE</th>
                                             </tr>
                                         </thead>
@@ -180,6 +185,9 @@
                                                             <asp:Label ID="lblFecFactura" runat="server" Text='<%# Eval("FecFactura", "{0:d}")%>'></asp:Label></td>
                                                         <td style="text-align: center;">
                                                             <asp:Label ID="lblChofer" runat="server" Text='<%# Eval("Chofer")%>'></asp:Label></td>
+                                                        <td style="text-align: left;">
+                                                            <asp:Label ID="lblTipo" runat="server" Text='<%# DescTipo(Eval("TipFactura"))%>'></asp:Label>
+                                                            <asp:HiddenField ID="hfTipFactura" runat="server" Value='<%# Eval("TipFactura")%>' /></td>
                                                         <td style="text-align: right;">
                                                             <asp:Label ID="lblPendiente" runat="server" Text='<%# Eval("Pendiente", "{0:c}")%>'></asp:Label></td>
                                                     </tr>

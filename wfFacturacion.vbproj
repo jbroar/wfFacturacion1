@@ -3156,6 +3156,7 @@
     <Content Include="Pages\CR\cr_CobroRodajes.aspx" />
     <Content Include="Pages\CR\cr_Facturas_Rodajes.aspx" />
     <Content Include="Pages\CR\cr_rpt_CobrosDia.aspx" />
+    <Content Include="Pages\CR\cr_rpt_CuadreLavados.aspx" />
     <Content Include="Pages\CR\cr_rpt_CuadreRodajes.aspx" />
     <Content Include="Pages\CR\cr_rpt_CuadreRodajesMes.aspx" />
     <Content Include="Pages\CR\cr_rpt_ResumenRodajes.aspx" />
@@ -4306,6 +4307,13 @@
     </Compile>
     <Compile Include="Pages\CR\cr_rpt_CobrosDia.aspx.vb">
       <DependentUpon>cr_rpt_CobrosDia.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\CR\cr_rpt_CuadreLavados.aspx.designer.vb">
+      <DependentUpon>cr_rpt_CuadreLavados.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\CR\cr_rpt_CuadreLavados.aspx.vb">
+      <DependentUpon>cr_rpt_CuadreLavados.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Pages\CR\cr_rpt_CuadreRodajes.aspx.designer.vb">

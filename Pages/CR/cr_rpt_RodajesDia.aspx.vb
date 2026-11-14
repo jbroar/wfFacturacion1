@@ -4,7 +4,7 @@ Imports Microsoft.Reporting.WebForms
 Partial Public Class cr_rpt_RodajesDia
     Inherits System.Web.UI.Page
 
-    Dim pPrograma As String = "rpt_RodajesDia.aspx"
+    Dim pPrograma As String = "cr_rpt_RodajesDia.aspx"
     Dim pCompania As Integer
     Dim pTipFactura As Integer = 4
 

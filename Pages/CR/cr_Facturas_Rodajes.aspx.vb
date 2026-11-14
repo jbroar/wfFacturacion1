@@ -4,7 +4,7 @@ Imports System.Globalization
 Partial Public Class cr_Facturas_Rodajes
     Inherits System.Web.UI.Page
 
-    Dim pPrograma As String = "Facturas_Rodajes.aspx"
+    Dim pPrograma As String = "cr_Facturas_Rodajes.aspx"
     Dim pTipFactura As Integer = 4
     Dim pCompania As Integer
     Dim Modulo As String = "COMBUSTIBLE"

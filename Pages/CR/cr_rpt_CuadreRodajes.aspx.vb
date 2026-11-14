@@ -4,8 +4,9 @@ Imports Microsoft.Reporting.WebForms
 Partial Public Class cr_rpt_CuadreRodajes
     Inherits System.Web.UI.Page
 
-    Dim pPrograma As String = "rpt_CuadreRodajes.aspx"
+    Dim pPrograma As String = "cr_rpt_CuadreRodajes.aspx"
     Dim pCompania As Integer
+    Dim pTipFactura As Integer = 4
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         If (Class_Seccion.Compania > 0 And Class_Seccion.Compania < 9999) And Class_Seccion.IdUsuario > 0 Then
@@ -62,7 +63,7 @@ Partial Public Class cr_rpt_CuadreRodajes
 
         Using db = DbConnectionFactory.CrearConexion()
             Dim emp = db.QueryFirstOrDefault(Of dtoCompaniaEdit)("EXEC sp_Companias_edit @IdCompania",
-                                                 New With {.IdCompania = pCompania})
+                                             New With {.IdCompania = pCompania})
             Dim pNombreComp As String = If(emp IsNot Nothing, emp.NombreComp, "")
             Dim pDireccion As String = If(emp IsNot Nothing, emp.Direccion, "")
             Dim pTelefono As String = If(emp IsNot Nothing, emp.Telefono, "")
@@ -70,51 +71,62 @@ Partial Public Class cr_rpt_CuadreRodajes
 
             ' Count of RecibosDetalle for qty param
             Dim qty As Integer = db.ExecuteScalar(Of Integer)(
-                    "SELECT COUNT(*) FROM RecibosDetalle WHERE Estado='A' AND TipFactura=4 AND FecRecibo=@FecRecibo",
-                    New With {.FecRecibo = pFecha})
+                "SELECT COUNT(*) FROM RecibosDetalle WHERE Estado='A' AND TipFactura=@TipFactura AND FecRecibo=@FecRecibo",
+                New With {.FecRecibo = pFecha,
+                          .TipFactura = pTipFactura})
 
             ' Get totals from spRpt_CuadreRodajesTotal
-            Dim totales = db.QueryFirstOrDefault(Of dtoCuadreRodajesTotales)("EXEC spRpt_CuadreRodajesTotal @IdCompania, @FecCorte, @pIdUsuario, @pIdAgencia",
-                                                     New With {.IdCompania = pCompania,
-                                                               .FecCorte = pFecha,
-                                                               .pIdUsuario = pIdUsuario,
-                                                               .pIdAgencia = pIdAgencia})
+            Dim totales = db.QueryFirstOrDefault(Of dtoCuadreRodajesTotales)("EXEC spRpt_CuadreTiposFacturasTotal @IdCompania, @FecCorte, @pIdUsuario, @pIdAgencia, @TipFactura",
+                                                 New With {.IdCompania = pCompania,
+                                                           .FecCorte = pFecha,
+                                                           .pIdUsuario = pIdUsuario,
+                                                           .pIdAgencia = pIdAgencia,
+                                                           .TipFactura = pTipFactura})
+            ' Cierre del dia: deja registrado/actualizado el ingreso del dia en IgOperaciones
+            Try
+                Dim pImporteCierre As Decimal = If(totales IsNot Nothing, totales.Rodaje + totales.Ahorro + totales.Operativo, 0D)
+                lblMensaje.Text = Class_Consultas.ActualizarCierreDia(db, pCompania, pTipFactura, pFecha, pImporteCierre)
+            Catch ex As Exception
+                lblMensaje.Text = "No se pudo actualizar el cierre en IgOperaciones. (" & ex.Message & ")"
+            End Try
+
             Dim pRodaje As String = If(totales IsNot Nothing, CStr(totales.Rodaje), "0")
             Dim pAhorro As String = If(totales IsNot Nothing, CStr(totales.Ahorro), "0")
             Dim pOperativo As String = If(totales IsNot Nothing, CStr(totales.Operativo), "0")
 
-            Dim q = db.Query(Of dtoRptCuadreRodajes)("EXEC spRpt_CuadreRodajes @IdCompania, @FecCorte, @Linea, @pIdUsuario, @pIdAgencia",
-                                 New With {.IdCompania = pCompania,
-                                           .FecCorte = pFecha,
-                                           .Linea = pLinea,
-                                           .pIdUsuario = pIdUsuario,
-                                           .pIdAgencia = pIdAgencia}).ToList()
+            Dim q = db.Query(Of dtoRptCuadreRodajes)("EXEC spRpt_CuadreTiposFacturas @IdCompania, @FecCorte, @Linea, @pIdUsuario, @pIdAgencia, @TipFactura",
+                             New With {.IdCompania = pCompania,
+                                       .FecCorte = pFecha,
+                                       .Linea = pLinea,
+                                       .pIdUsuario = pIdUsuario,
+                                       .pIdAgencia = pIdAgencia,
+                                       .TipFactura = pTipFactura}).ToList()
 
             ReportViewer1.LocalReport.ReportPath = Server.MapPath("~/Reports_rdlc/FC/CuadreRodajes.rdlc")
-                ReportViewer1.LocalReport.DataSources.Clear()
-                ReportViewer1.LocalReport.DataSources.Add(New ReportDataSource("DataSet1", q))
+            ReportViewer1.LocalReport.DataSources.Clear()
+            ReportViewer1.LocalReport.DataSources.Add(New ReportDataSource("DataSet1", q))
 
-                Dim params As New List(Of ReportParameter)
-                params.Add(New ReportParameter("compania", pNombreComp))
-                params.Add(New ReportParameter("direccion", pDireccion))
-                params.Add(New ReportParameter("telefono", pTelefono))
-                params.Add(New ReportParameter("rnc", pRNC))
-                params.Add(New ReportParameter("letrero", pNombreComp))
-                params.Add(New ReportParameter("corte", pFecha.ToString("dd/MM/yyyy")))
-                params.Add(New ReportParameter("diasemana", diaSemana))
-                params.Add(New ReportParameter("dia", pDiaNum))
-                params.Add(New ReportParameter("rodaje", pRodaje))
-                params.Add(New ReportParameter("ahorro", pAhorro))
-                params.Add(New ReportParameter("operativo", pOperativo))
-                params.Add(New ReportParameter("qty", qty.ToString()))
-                ReportViewer1.LocalReport.SetParameters(params)
-                ReportViewer1.LocalReport.Refresh()
-                ReportViewer1.DataBind()
+            Dim params As New List(Of ReportParameter)
+            params.Add(New ReportParameter("compania", pNombreComp))
+            params.Add(New ReportParameter("direccion", pDireccion))
+            params.Add(New ReportParameter("telefono", pTelefono))
+            params.Add(New ReportParameter("rnc", pRNC))
+            params.Add(New ReportParameter("letrero", "CUADRE RODAJE DEL DIA"))
+            params.Add(New ReportParameter("corte", pFecha.ToString("dd/MM/yyyy")))
+            params.Add(New ReportParameter("diasemana", diaSemana))
+            params.Add(New ReportParameter("dia", pDiaNum))
+            params.Add(New ReportParameter("rodaje", pRodaje))
+            params.Add(New ReportParameter("ahorro", pAhorro))
+            params.Add(New ReportParameter("operativo", pOperativo))
+            params.Add(New ReportParameter("qty", qty.ToString()))
+            ReportViewer1.LocalReport.SetParameters(params)
+            ReportViewer1.LocalReport.Refresh()
+            ReportViewer1.DataBind()
 
-            End Using
+        End Using
 
-            divReporte.Visible = True
-            divFormulario.Visible = False
+        divReporte.Visible = True
+        divFormulario.Visible = False
         'Catch ex As Exception
         '    lblMensaje.Text = "Error generando el reporte. (" & ex.Message & ")"
         'End Try

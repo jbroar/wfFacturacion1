@@ -3,7 +3,7 @@
 Partial Public Class cr_rpt_RodajesUlt_3_NoCobrado
     Inherits System.Web.UI.Page
 
-    Dim pPrograma As String = "rpt_RodajesUlt_3_NoCobrado.aspx"
+    Dim pPrograma As String = "cr_rpt_RodajesUlt_3_NoCobrado.aspx"
     Dim pCompania As Integer
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
