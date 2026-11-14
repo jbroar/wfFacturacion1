@@ -35,7 +35,6 @@ Partial Class cm_VentaProductos
     Protected WithEvents lblStockDisp As Global.System.Web.UI.WebControls.Label
     Protected WithEvents btnAdd As Global.System.Web.UI.WebControls.Button
     Protected WithEvents rptDetalle As Global.System.Web.UI.WebControls.Repeater
-    Protected WithEvents thOpc As Global.System.Web.UI.HtmlControls.HtmlTableCell
     Protected WithEvents tbSubTotal As Global.System.Web.UI.WebControls.TextBox
     Protected WithEvents tbTotalITBIS As Global.System.Web.UI.WebControls.TextBox
     Protected WithEvents tbTotal As Global.System.Web.UI.WebControls.TextBox

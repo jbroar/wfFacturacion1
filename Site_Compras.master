@@ -11,6 +11,19 @@
     <link rel="stylesheet" type="text/css" id="theme" href="~/css/theme-default.css" runat="server" />
     <asp:ContentPlaceHolder runat="server" ID="head">
     </asp:ContentPlaceHolder>
+    <style>
+        /* Listas desplegables: mostrar el texto seleccionado completo y en una sola linea */
+        select.form-control,
+        select.form-control.input-sm {
+            height: 34px !important;
+            line-height: 1.5 !important;
+            padding-top: 4px !important;
+            padding-bottom: 4px !important;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
+        }
+    </style>
 </head>
 <body>
     <form runat="server" id="Form1" class="form-horizontal">

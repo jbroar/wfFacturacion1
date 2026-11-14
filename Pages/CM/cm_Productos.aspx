@@ -41,10 +41,10 @@
                         <table class="table datatable">
                             <thead>
                                 <tr>
-                                    <th style="font-size: 12px; font-family: calibri; text-align: center;">ID</th>
-                                    <th style="font-size: 12px; font-family: calibri; text-align: left;">CODIGO</th>
+                                    <th style="font-size: 12px; font-family: calibri; text-align: center; width: 40px;">ID</th>
+                                    <th style="font-size: 12px; font-family: calibri; text-align: left; width: 90px; white-space: nowrap;">CODIGO</th>
                                     <th style="font-size: 12px; font-family: calibri; text-align: left;">DESCRIPCION</th>
-                                    <th style="font-size: 12px; font-family: calibri; text-align: left;">CATEGORIA</th>
+                                    <th style="font-size: 12px; font-family: calibri; text-align: left; width: 170px; white-space: nowrap;">CATEGORIA</th>
                                     <th style="font-size: 12px; font-family: calibri; text-align: left;">MARCA</th>
                                     <th style="font-size: 12px; font-family: calibri; text-align: center;">MEDIDA</th>
                                     <th style="font-size: 12px; font-family: calibri; text-align: right;">P.COMPRA</th>
@@ -58,10 +58,10 @@
                                 <asp:Repeater runat="server" ID="rptProductos">
                                     <ItemTemplate>
                                         <tr style="font-size: 12px; font-family: calibri;">
-                                            <td style="text-align: center;"><%# Eval("IdProducto")%></td>
-                                            <td style="text-align: left;"><%# Eval("Codigo")%></td>
+                                            <td style="text-align: center; width: 40px;"><%# Eval("IdProducto")%></td>
+                                            <td style="text-align: left; white-space: nowrap;"><%# Eval("Codigo")%></td>
                                             <td style="text-align: left;"><%# Eval("Descripcion")%></td>
-                                            <td style="text-align: left;"><%# Eval("DescCategoria")%></td>
+                                            <td style="text-align: left; white-space: nowrap;"><%# Eval("DescCategoria")%></td>
                                             <td style="text-align: left;"><%# Eval("DescMarca")%></td>
                                             <td style="text-align: center;"><%# Eval("TipMedida")%></td>
                                             <td style="text-align: right;"><%# Eval("PrecioCompra", "{0:N2}")%></td>

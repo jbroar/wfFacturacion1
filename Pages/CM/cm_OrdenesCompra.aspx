@@ -200,7 +200,7 @@
                                                 <td style="text-align:right;"><%# Eval("PorcITBIS", "{0:N2}")%></td>
                                                 <td style="text-align:right;"><%# Eval("MontoITBIS", "{0:N2}")%></td>
                                                 <td style="text-align:right;"><b><%# Eval("Subtotal", "{0:N2}")%></b></td>
-                                                <td style="text-align:center;">
+                                                <td runat="server" visible='<%# MostrarOpc %>' style="text-align:center;">
                                                     <asp:LinkButton runat="server" ID="lnkEliminar" CommandName="eliminar" CommandArgument='<%# Eval("IdProducto")%>'
                                                         OnClientClick="return confirm('Â¿Eliminar este producto?');"><i class="btn btn-danger btn-xs">X</i></asp:LinkButton>
                                                 </td>

@@ -21,6 +21,16 @@ Partial Public Class cm_OrdenesCompra
         Public Property Subtotal As Decimal
     End Class
 
+    ' Controla la columna "Opc." (th y td de cada fila)
+    Protected Property MostrarOpc As Boolean
+        Get
+            Return ViewState("MostrarOpc") IsNot Nothing AndAlso CBool(ViewState("MostrarOpc"))
+        End Get
+        Set(value As Boolean)
+            ViewState("MostrarOpc") = value
+        End Set
+    End Property
+
     Private Property ListaDetalle As List(Of OrdenDetalle)
         Get
             If ViewState("ListaOrdenDetalle") Is Nothing Then
@@ -152,6 +162,7 @@ Partial Public Class cm_OrdenesCompra
                             btnAnular.Visible = True
                             divAgregar.Visible = True
                             thOpc.Visible = True
+                            MostrarOpc = True
                         Case "APROBADA"
                             lblEstado.ForeColor = Drawing.Color.Green
                             btnGuardar.Visible = False
@@ -159,6 +170,7 @@ Partial Public Class cm_OrdenesCompra
                             btnAnular.Visible = True
                             divAgregar.Visible = False
                             thOpc.Visible = False
+                            MostrarOpc = False
                         Case Else ' ANULADA
                             lblEstado.ForeColor = Drawing.Color.Red
                             btnGuardar.Visible = False
@@ -166,6 +178,7 @@ Partial Public Class cm_OrdenesCompra
                             btnAnular.Visible = False
                             divAgregar.Visible = False
                             thOpc.Visible = False
+                            MostrarOpc = False
                     End Select
 
                     ' Cargar detalle desde BD al ViewState
@@ -284,7 +297,7 @@ Partial Public Class cm_OrdenesCompra
         drpProductos.SelectedIndex = 0
         tbAddCantidad.Text = "1"
         tbAddPrecio.Text = "0.00"
-        tbAddITBIS.Text = "18.00"
+        tbAddITBIS.Text = Class_Seccion.PorcITBIS.ToString("0.00")
         tbAddSubtotal.Text = "0.00"
     End Sub
 
@@ -472,6 +485,7 @@ Partial Public Class cm_OrdenesCompra
         divFormulario.Visible = True
         divAgregar.Visible = True
         thOpc.Visible = True
+        MostrarOpc = True
 
         tbIdOrden.Text = "0"
         tbFecOrden.Text = Format(Today.Date, "dd/MM/yyyy")
@@ -499,10 +513,11 @@ Partial Public Class cm_OrdenesCompra
         tbTotal.Text = "0.00"
         tbAddCantidad.Text = "1"
         tbAddPrecio.Text = "0.00"
-        tbAddITBIS.Text = "18.00"
+        tbAddITBIS.Text = Class_Seccion.PorcITBIS.ToString("0.00")
         tbAddSubtotal.Text = "0.00"
         divAgregar.Visible = False
         thOpc.Visible = False
+        MostrarOpc = False
     End Sub
 
     Protected Sub Page_PreRender(sender As Object, e As EventArgs) Handles Me.PreRender

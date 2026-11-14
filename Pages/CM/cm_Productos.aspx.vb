@@ -125,7 +125,7 @@ Partial Public Class cm_Productos
         tbTipMedida.Text = Nothing
         tbPrecioCompra.Text = "0.00"
         tbPrecioVenta.Text = "0.00"
-        tbITBIS.Text = "18.00"
+        tbITBIS.Text = Class_Seccion.PorcITBIS.ToString("0.00")
         tbStockMinimo.Text = "0.00"
         tbStockReorden.Text = "0.00"
         tbStockActual.Text = "0.00"

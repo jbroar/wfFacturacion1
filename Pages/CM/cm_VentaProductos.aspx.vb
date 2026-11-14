@@ -19,6 +19,16 @@ Partial Public Class cm_VentaProductos
         Public Property StockActual As Decimal
     End Class
 
+    ' Columna "Opc." del detalle (está dentro del Repeater, no es un campo de la página)
+    Protected Property MostrarOpc As Boolean
+        Get
+            Return ViewState("MostrarOpc") IsNot Nothing AndAlso CBool(ViewState("MostrarOpc"))
+        End Get
+        Set(value As Boolean)
+            ViewState("MostrarOpc") = value
+        End Set
+    End Property
+
     Private Property ListaDetalle As List(Of VentaDetalle)
         Get
             If ViewState("ListaVentaDetalle") Is Nothing Then
@@ -140,21 +150,21 @@ Partial Public Class cm_VentaProductos
                             btnConfirmar.Visible = True
                             btnAnular.Visible = True
                             divAgregar.Visible = True
-                            thOpc.Visible = True
+                            MostrarOpc = True
                         Case "CONFIRMADA"
                             lblEstado.ForeColor = Drawing.Color.Green
                             btnGuardar.Visible = False
                             btnConfirmar.Visible = False
                             btnAnular.Visible = False
                             divAgregar.Visible = False
-                            thOpc.Visible = False
+                            MostrarOpc = False
                         Case Else ' ANULADA
                             lblEstado.ForeColor = Drawing.Color.Red
                             btnGuardar.Visible = False
                             btnConfirmar.Visible = False
                             btnAnular.Visible = False
                             divAgregar.Visible = False
-                            thOpc.Visible = False
+                            MostrarOpc = False
                     End Select
 
                     Dim datd = db.Query(Of dtoVentasProductosDetList)(
@@ -294,7 +304,7 @@ Partial Public Class cm_VentaProductos
         drpProductos.SelectedIndex = 0
         tbAddCantidad.Text = "1"
         tbAddPrecio.Text = "0.00"
-        tbAddITBIS.Text = "18.00"
+        tbAddITBIS.Text = Class_Seccion.PorcITBIS.ToString("0.00")
         tbAddSubtotal.Text = "0.00"
         lblStockDisp.Text = ""
     End Sub
@@ -496,7 +506,7 @@ Partial Public Class cm_VentaProductos
         divListado.Visible = False
         divFormulario.Visible = True
         divAgregar.Visible = True
-        thOpc.Visible = True
+        MostrarOpc = True
 
         tbIdVenta.Text = "0"
         tbFecVenta.Text = Format(Today.Date, "dd/MM/yyyy")
@@ -522,11 +532,11 @@ Partial Public Class cm_VentaProductos
         tbTotal.Text = "0.00"
         tbAddCantidad.Text = "1"
         tbAddPrecio.Text = "0.00"
-        tbAddITBIS.Text = "18.00"
+        tbAddITBIS.Text = Class_Seccion.PorcITBIS.ToString("0.00")
         tbAddSubtotal.Text = "0.00"
         lblStockDisp.Text = ""
         divAgregar.Visible = False
-        thOpc.Visible = False
+        MostrarOpc = False
     End Sub
 
     Protected Sub Page_PreRender(sender As Object, e As EventArgs) Handles Me.PreRender

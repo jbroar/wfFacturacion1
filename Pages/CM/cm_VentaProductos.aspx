@@ -168,7 +168,7 @@
                                 <th class="text-right" style="width:80px">% ITBIS</th>
                                 <th class="text-right" style="width:100px">ITBIS</th>
                                 <th class="text-right" style="width:110px">Subtotal</th>
-                                <th id="thOpc" runat="server" class="text-center" style="width:70px">Opc.</th>
+                                <th runat="server" visible='<%# MostrarOpc %>' class="text-center" style="width:70px">Opc.</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -181,7 +181,7 @@
                         <td class="text-right"><%# CDec(Eval("PorcITBIS")).ToString("N2") %>%</td>
                         <td class="text-right"><%# CDec(Eval("MontoITBIS")).ToString("N2") %></td>
                         <td class="text-right"><%# CDec(Eval("Subtotal")).ToString("N2") %></td>
-                        <td class="text-center">
+                        <td runat="server" visible='<%# MostrarOpc %>' class="text-center">
                             <asp:LinkButton ID="lnkEliminar" runat="server"
                                 CommandName="eliminar"
                                 CommandArgument='<%# Eval("IdProducto") %>'

@@ -58,6 +58,33 @@ Public Class Class_Seccion
         End Set
     End Property
 
+    ' Porcentaje de ITBIS por defecto de la compania (Companias.PorcITBIS). Se guarda en sesion por compania.
+    ' Si no se puede leer de la BD, usa 18.
+    Public Shared ReadOnly Property PorcITBIS As Decimal
+        Get
+            Dim ctx = HttpContext.Current
+            Dim clave As String = "PorcITBIS_" & Compania.ToString
+            If ctx IsNot Nothing AndAlso ctx.Session IsNot Nothing AndAlso ctx.Session(clave) IsNot Nothing Then
+                Return CDec(ctx.Session(clave))
+            End If
+
+            Dim valor As Decimal = 18D
+            Try
+                Using db = DbConnectionFactory.CrearConexion()
+                    Dim r = Dapper.SqlMapper.ExecuteScalar(db,
+                        "SELECT PorcITBIS FROM Companias WHERE IdCompania = @IdCompania",
+                        New With {.IdCompania = Compania})
+                    If r IsNot Nothing AndAlso Not IsDBNull(r) Then valor = CDec(r)
+                End Using
+            Catch ex As Exception
+                valor = 18D
+            End Try
+
+            If ctx IsNot Nothing AndAlso ctx.Session IsNot Nothing Then ctx.Session(clave) = valor
+            Return valor
+        End Get
+    End Property
+
     Public Shared Property Compania_RNC As String
         Get
             If HttpContext.Current IsNot Nothing AndAlso HttpContext.Current.Session IsNot Nothing Then
