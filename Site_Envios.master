@@ -9,6 +9,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="~/favicon.ico" type="image/x-icon" runat="server" />
     <link rel="stylesheet" type="text/css" id="theme" href="~/css/theme-default.css" runat="server" />
+    <style>
+        /* Listados: cada registro en una sola linea */
+        table.datatable th,
+        table.datatable td {
+            white-space: nowrap;
+        }
+    </style>
 </head>
 <body>
     <form runat="server" id="Form1" class="form-horizontal">
@@ -60,6 +67,7 @@
                     <a><span class="xn-text">REPORTES</span></a>
                     <ul class="animated zoomIn">
                         <li><a href="<%=ResolveUrl("~/Pages/EN/en_rpt_CuadreEnvios.aspx")%>">Cuadre Envios</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/EN/rn_rpt_Envios_Periodo.aspx")%>">Envios por Periodo</a></li>
                     </ul>
                 </li>
                 <li class="xn-openable">

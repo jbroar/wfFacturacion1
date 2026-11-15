@@ -3167,6 +3167,7 @@
     <Content Include="Pages\EN\en_envios.aspx" />
     <Content Include="Pages\EN\en_Recepcion.aspx" />
     <Content Include="Pages\EN\en_rpt_CuadreEnvios.aspx" />
+    <Content Include="Pages\EN\rn_rpt_Envios_Periodo.aspx" />
     <Content Include="Pages\EN\en_EnviosRec.aspx" />
     <Content Include="Pages\FC\fc_CobroRodajes.aspx" />
     <Content Include="Pages\FC\fc_AbonoFactura.aspx" />
@@ -4384,6 +4385,13 @@
     </Compile>
     <Compile Include="Pages\EN\en_rpt_CuadreEnvios.aspx.vb">
       <DependentUpon>en_rpt_CuadreEnvios.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\EN\rn_rpt_Envios_Periodo.aspx.designer.vb">
+      <DependentUpon>rn_rpt_Envios_Periodo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\EN\rn_rpt_Envios_Periodo.aspx.vb">
+      <DependentUpon>rn_rpt_Envios_Periodo.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Pages\EN\en_EnviosRec.aspx.designer.vb">
