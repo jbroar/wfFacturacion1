@@ -32,6 +32,15 @@
         <div class="panel panel-primary" style="border: thin solid #008080">
             <div class="panel-body">
                 <div id="divListado" runat="server" class="col-md-12">
+                    <div class="form-group">
+                        <label class="col-md-1 col-xs-12 control-label">MOSTRAR</label>
+                        <div class="col-md-2 col-xs-12">
+                            <asp:DropDownList ID="ddlFiltro" runat="server" CssClass="form-control" AutoPostBack="true">
+                                <asp:ListItem Value="A" Text="Activos" Selected="True"></asp:ListItem>
+                                <asp:ListItem Value="I" Text="Inactivos"></asp:ListItem>
+                            </asp:DropDownList>
+                        </div>
+                    </div>
                     <div class="table-responsive">
                         <table class="table datatable">
                             <thead>
@@ -51,13 +60,13 @@
                                 <asp:Repeater runat="server" ID="rptChoferes">
                                     <ItemTemplate>
                                         <tr style="font-size: 12px; font-family: calibri;">
-                                            <td style="text-align: left;"><%# Eval("Apodo")%></td>
-                                            <td style="text-align: center;"><%# Eval("Cedula")%></td>
-                                            <td style="text-align: left;"><%# Eval("Nombre")%></td>
-                                            <td style="text-align: center;"><%# Eval("Licencia_FE", "{0:d}")%></td>
-                                            <td style="text-align: center;"><%# Eval("Licencia_FV", "{0:d}")%></td>
-                                            <td style="text-align: center;"><%# Eval("Telefono")%></td>
-                                            <td style="text-align: center;"><%# Eval("Celular")%></td>
+                                            <td style="text-align: left;"><%#: Eval("Apodo")%></td>
+                                            <td style="text-align: center;"><%#: wfFacturacion.ClsFunciones.EditarCedula(Convert.ToString(Eval("Cedula")))%></td>
+                                            <td style="text-align: left;"><%#: Eval("Nombre")%></td>
+                                            <td style="text-align: center;"><%# FechaTexto(CDate(Eval("Licencia_FE")))%></td>
+                                            <td style="text-align: center;"><%# FechaTexto(CDate(Eval("Licencia_FV")))%></td>
+                                            <td style="text-align: center;"><%#: Eval("Telefono")%></td>
+                                            <td style="text-align: center;"><%#: Eval("Celular")%></td>
                                             <td style="text-align: center;"><%# Eval("DescEstado")%></td>
                                             <td>
                                                 <asp:LinkButton runat="server" ID="lnkSelect" CommandName="select" CommandArgument='<%# Eval("IdChofer").ToString %>'><i class="btn btn-success btn-sm">Editar</i></asp:LinkButton>
@@ -75,7 +84,7 @@
                             <div class="form-group">
                                 <label class="col-md-2 col-xs-12 control-label">IdChofer</label>
                                 <div class="col-md-4 col-xs-12">
-                                    <asp:TextBox CssClass="form-control" ID="tbIdChofer" runat="server" TabIndex="2" ForeColor="Blue"></asp:TextBox>
+                                    <asp:TextBox CssClass="form-control" ID="tbIdChofer" runat="server" TabIndex="2" ReadOnly="true" ForeColor="Blue"></asp:TextBox>
                                 </div>
                                 <div class="col-md-6">
                                     <b><asp:Label CssClass="form-control" ID="lblEstado" runat="server" TabIndex="1" ForeColor="Blue"></asp:Label></b>
@@ -84,17 +93,17 @@
                             <div class="form-group">
                                 <label class="col-md-2 col-xs-12 control-label">APODO</label>
                                 <div class="col-md-4 col-xs-12">
-                                    <asp:TextBox CssClass="form-control" ID="tbApodo" runat="server"></asp:TextBox>
+                                    <asp:TextBox CssClass="form-control" ID="tbApodo" runat="server" MaxLength="40"></asp:TextBox>
                                 </div>
                                 <label class="col-md-2 col-xs-12 control-label">CEDULA</label>
                                 <div class="col-md-4 col-xs-12">
-                                    <asp:TextBox CssClass="form-control" ID="tbCedula" runat="server"></asp:TextBox>
+                                    <asp:TextBox CssClass="form-control cedula" ID="tbCedula" runat="server" MaxLength="13" placeholder="___-_______-_"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="col-md-2 col-xs-12 control-label">NOMBRE</label>
                                 <div class="col-md-10 col-xs-12">
-                                    <asp:TextBox CssClass="form-control" ID="tbNombre" runat="server"></asp:TextBox>
+                                    <asp:TextBox CssClass="form-control" ID="tbNombre" runat="server" MaxLength="40"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="form-group">
@@ -105,7 +114,7 @@
                                 </div>
                                 <label class="col-md-2 col-xs-12 control-label">FECHA.NAC</label>
                                 <div class="col-md-4 col-xs-12">
-                                    <asp:TextBox CssClass="form-control" ID="tbFecNacimiento" runat="server"></asp:TextBox>
+                                    <asp:TextBox CssClass="form-control" ID="tbFecNacimiento" runat="server" MaxLength="10" placeholder="dd/mm/aaaa"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="form-group">
@@ -121,21 +130,21 @@
                             <div class="form-group">
                                 <label class="col-md-2 col-xs-12 control-label">EMISION</label>
                                 <div class="col-md-4 col-xs-12">
-                                    <asp:TextBox CssClass="form-control" ID="tbLicencia_FE" runat="server"></asp:TextBox>
+                                    <asp:TextBox CssClass="form-control" ID="tbLicencia_FE" runat="server" MaxLength="10" placeholder="dd/mm/aaaa"></asp:TextBox>
                                 </div>
                                 <label class="col-md-2 col-xs-12 control-label">VENC.</label>
                                 <div class="col-md-4 col-xs-12">
-                                    <asp:TextBox CssClass="form-control" ID="tbLicencia_FV" runat="server"></asp:TextBox>
+                                    <asp:TextBox CssClass="form-control" ID="tbLicencia_FV" runat="server" MaxLength="10" placeholder="dd/mm/aaaa"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="col-md-2 col-xs-12 control-label">PE</label>
                                 <div class="col-md-4 col-xs-12">
-                                    <asp:TextBox CssClass="form-control" ID="tbLicencia_PE" runat="server"></asp:TextBox>
+                                    <asp:TextBox CssClass="form-control" ID="tbLicencia_PE" runat="server" MaxLength="10" placeholder="dd/mm/aaaa"></asp:TextBox>
                                 </div>
                                 <label class="col-md-2 col-xs-12 control-label">RE</label>
                                 <div class="col-md-4 col-xs-12">
-                                    <asp:TextBox CssClass="form-control" ID="tbLicencia_RE" runat="server"></asp:TextBox>
+                                    <asp:TextBox CssClass="form-control" ID="tbLicencia_RE" runat="server" MaxLength="50"></asp:TextBox>
                                 </div>
                             </div>
                         </div>
@@ -143,29 +152,29 @@
                             <div class="form-group">
                                 <label class="col-md-2 col-xs-12 control-label">SALUD</label>
                                 <div class="col-md-10 col-xs-12">
-                                    <asp:TextBox CssClass="form-control" ID="tbSalud" runat="server"></asp:TextBox>
+                                    <asp:TextBox CssClass="form-control" ID="tbSalud" runat="server" MaxLength="128"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="col-md-2 col-xs-12 control-label">DIRECCION</label>
                                 <div class="col-md-10 col-xs-12">
-                                    <asp:TextBox CssClass="form-control" ID="tbDireccion" runat="server" TextMode="MultiLine" Height="150px"></asp:TextBox>
+                                    <asp:TextBox CssClass="form-control" ID="tbDireccion" runat="server" MaxLength="80" TextMode="MultiLine" Height="150px"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="col-md-2 col-xs-12 control-label">TELEFONO</label>
                                 <div class="col-md-4 col-xs-12">
-                                    <asp:TextBox CssClass="form-control" ID="tbTelefono" runat="server"></asp:TextBox>
+                                    <asp:TextBox CssClass="form-control" ID="tbTelefono" runat="server" MaxLength="15"></asp:TextBox>
                                 </div>
                                 <label class="col-md-2 col-xs-12 control-label">CELULAR</label>
                                 <div class="col-md-4 col-xs-12">
-                                    <asp:TextBox CssClass="form-control" ID="tbCelular" runat="server"></asp:TextBox>
+                                    <asp:TextBox CssClass="form-control" ID="tbCelular" runat="server" MaxLength="15"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="col-md-2 col-xs-12 control-label">CORREO</label>
                                 <div class="col-md-10 col-xs-12">
-                                    <asp:TextBox CssClass="form-control" ID="tbCorreo" runat="server"></asp:TextBox>
+                                    <asp:TextBox CssClass="form-control" ID="tbCorreo" runat="server" MaxLength="50"></asp:TextBox>
                                 </div>
                             </div>
                         </div>

@@ -223,7 +223,7 @@ Partial Public Class servFacturas
             If Not String.IsNullOrWhiteSpace(f.FiscalDocumentoTipo) AndAlso ddlFiscalTipo.Items.FindByValue(f.FiscalDocumentoTipo.Trim()) IsNot Nothing Then
                 ddlFiscalTipo.SelectedValue = f.FiscalDocumentoTipo.Trim()
             End If
-            tbFiscalDocumento.Text = f.FiscalDocumento
+            tbFiscalDocumento.Text = ClsFunciones.EditarCedula(f.FiscalDocumento)
             tbFiscalNombre.Text = f.FiscalNombre
             lblNcf.Text = If(String.IsNullOrWhiteSpace(f.NCF), "", "NCF: " & f.NCF)
 
@@ -338,7 +338,7 @@ Partial Public Class servFacturas
             Dim c = db.QueryFirstOrDefault(Of dtoLvCliente)("EXEC sp_ServClientes_edit @IdCompania, @IdCliente",
                                                             New With {.IdCompania = pCompania, .IdCliente = CInt(ddlCliente.SelectedValue)})
             If c IsNot Nothing Then
-                tbFiscalDocumento.Text = c.Documento
+                tbFiscalDocumento.Text = ClsFunciones.EditarCedula(c.Documento)
                 tbFiscalNombre.Text = c.NombreComp
             End If
         End Using
@@ -468,7 +468,7 @@ Partial Public Class servFacturas
                 p.Add("@Comentario", If(tbComentario.Text.Trim() = "", "sin comentario", tbComentario.Text.Trim()), DbType.String)
                 p.Add("@SolicitaNcf", chkNcf.Checked)
                 p.Add("@IdTipoComprobante", If(chkNcf.Checked, CType(CInt(ddlTipoComprobante.SelectedValue), Integer?), Nothing), DbType.Int32)
-                p.Add("@FiscalDocumento", If(chkNcf.Checked, tbFiscalDocumento.Text.Trim(), Nothing), DbType.String)
+                p.Add("@FiscalDocumento", If(chkNcf.Checked, ClsFunciones.LimpiarDocumento(tbFiscalDocumento.Text), Nothing), DbType.String)
                 p.Add("@FiscalDocumentoTipo", If(chkNcf.Checked, ddlFiscalTipo.SelectedValue, Nothing), DbType.String)
                 p.Add("@FiscalNombre", If(chkNcf.Checked, tbFiscalNombre.Text.Trim(), Nothing), DbType.String)
                 p.Add("@Usuario", Class_Seccion.Usuario, DbType.String)

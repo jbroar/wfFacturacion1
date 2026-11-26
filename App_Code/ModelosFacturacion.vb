@@ -1752,11 +1752,11 @@ Public Class dtoChoferesEdit
     Public Property Cedula As String
     Public Property Nombre As String
     Public Property IdSangre As Integer
-    Public Property FecNacimiento As String
+    Public Property FecNacimiento As Date?
     Public Property IdCategoria As Integer
-    Public Property Licencia_FE As String
-    Public Property Licencia_FV As String
-    Public Property Licencia_PE As String
+    Public Property Licencia_FE As Date?
+    Public Property Licencia_FV As Date?
+    Public Property Licencia_PE As Date?
     Public Property Licencia_RE As String
     Public Property Salud As String
     Public Property Direccion As String

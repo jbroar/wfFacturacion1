@@ -141,7 +141,7 @@ Public Class Class_Consultas
 	' Cierre del dia: inserta o actualiza el ingreso del dia en IgOperaciones.
 	' Se identifica con UsuarioId + Fecha + IdConcepto (+ compania), asi que el cierre se puede
 	' ejecutar varias veces para la misma fecha: si ya existe solo se actualiza el importe.
-	' pTipFactura define el concepto (IgConceptos.IdTipFactura): 4 = Rodaje, 8 = Lavado.
+	' pTipFactura define el concepto (IgConceptos.IdTipFactura): 3 = Controles, 4 = Rodaje, 5 = Envios, 8 = Lavado.
 	' Devuelve un mensaje para el usuario.
 	Public Shared Function ActualizarCierreDia(ByVal db As IDbConnection, ByVal pCompania As Integer,
 											   ByVal pTipFactura As Integer, ByVal pFecha As Date,

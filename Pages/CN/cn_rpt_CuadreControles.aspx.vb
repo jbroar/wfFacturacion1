@@ -79,6 +79,15 @@ Partial Public Class cn_rpt_CuadreControles
                                                                .pIdUsuario = pIdUsuario,
                                                                .pIdAgencia = pIdAgencia,
                                                                .pTipFactura = pTipFactura})
+                ' Cierre del dia: deja registrado/actualizado el ingreso del dia en IgOperaciones
+                ' (si ya existe para usuario + fecha + concepto solo se actualiza el importe).
+                Try
+                    Dim pImporteCierre As Decimal = If(totales IsNot Nothing, totales.Rodaje + totales.Ahorro + totales.Operativo, 0D)
+                    lblMensaje.Text = Class_Consultas.ActualizarCierreDia(db, pCompania, pTipFactura, pFecha, pImporteCierre)
+                Catch ex As Exception
+                    lblMensaje.Text = "No se pudo actualizar el cierre en IgOperaciones. (" & ex.Message & ")"
+                End Try
+
                 Dim pRodaje As String = If(totales IsNot Nothing, CStr(totales.Rodaje), "0")
                 Dim pAhorro As String = If(totales IsNot Nothing, CStr(totales.Ahorro), "0")
                 Dim pOperativo As String = If(totales IsNot Nothing, CStr(totales.Operativo), "0")

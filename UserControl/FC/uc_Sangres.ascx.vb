@@ -8,10 +8,22 @@ Partial Public Class uc_Sangres
     <ComponentModel.Browsable(True)> <ComponentModel.Bindable(True)> <ComponentModel.Localizable(True)>
     Public Property SelectedValue() As Integer
         Get
-            Return drpSangre.SelectedValue
+            Return If(drpSangre.SelectedValue = "", 0, CInt(drpSangre.SelectedValue))
         End Get
         Set(ByVal value As Integer)
-            drpSangre.SelectedValue = value
+            ' Un codigo que no existe en la lista deja "-- Seleccione --" en vez de dar error
+            drpSangre.ClearSelection()
+            Dim item = drpSangre.Items.FindByValue(value.ToString())
+            If item IsNot Nothing Then item.Selected = True
+        End Set
+    End Property
+
+    Public Property Habilitado() As Boolean
+        Get
+            Return drpSangre.Enabled
+        End Get
+        Set(ByVal value As Boolean)
+            drpSangre.Enabled = value
         End Set
     End Property
 

@@ -83,7 +83,7 @@ Partial Public Class servClientes
 
                 IdClienteActual = pIdCliente
                 tbIdCliente.Text = pIdCliente.ToString()
-                tbDocumento.Text = dat.Documento
+                tbDocumento.Text = ClsFunciones.EditarCedula(dat.Documento)
                 tbNombre.Text = dat.NombreComp
                 tbContacto.Text = dat.Contacto
                 tbTelefono.Text = dat.Telefono
@@ -182,7 +182,7 @@ Partial Public Class servClientes
                     "EXEC sp_ServClientes_mant @IdCliente, @IdCompania, @Documento, @NombreComp, @Direccion, @Contacto, @Telefono, @Celular, @Correo, @Estado",
                     New With {.IdCliente = IdClienteActual,
                               .IdCompania = pCompania,
-                              .Documento = tbDocumento.Text.Trim(),
+                              .Documento = ClsFunciones.LimpiarDocumento(tbDocumento.Text),
                               .NombreComp = tbNombre.Text.Trim(),
                               .Direccion = tbDireccion.Text.Trim(),
                               .Contacto = tbContacto.Text.Trim(),

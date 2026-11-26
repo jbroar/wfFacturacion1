@@ -375,6 +375,12 @@ Partial Public Class fc_Facturas_CombustiblesOtros
     End Sub
 
     Protected Sub btnGuardarChoferNuevo_Click(sender As Object, e As EventArgs) Handles btnGuardarChoferNuevo.Click
+        If String.IsNullOrWhiteSpace(tbNuevoChoferNombre.Text) Then
+            lblMensaje.Text = "Debe indicar el nombre del chofer"
+            pnlAbrirModalChofer.Visible = True
+            Return
+        End If
+
         If String.IsNullOrWhiteSpace(tbNuevoChoferApodo.Text) Then
             lblMensaje.Text = "Debe indicar el apodo del chofer"
             pnlAbrirModalChofer.Visible = True
@@ -383,20 +389,17 @@ Partial Public Class fc_Facturas_CombustiblesOtros
 
         Try
             Using db = DbConnectionFactory.CrearConexion()
+                ' El codigo lo asigna la base de datos; el procedimiento lo devuelve
                 Dim pNuevoId As Integer = db.ExecuteScalar(Of Integer)(
-                    "SELECT ISNULL(MAX(IdChofer), 0) + 1 FROM Choferes WHERE IdCompania = @IdCompania",
-                    New With {.IdCompania = pCompania})
-
-                db.Execute(
                     "EXEC sp_Choferes_Mant @IdChofer, @Apodo, @IdCompania, @Cedula, @Nombre, @IdSangre, @FecNacimiento, @IdCategoria, @Licencia_FE, @Licencia_FV, @Licencia_PE, @Licencia_RE, @Salud, @Direccion, @Telefono, @Celular, @Correo, @Estado",
-                    New With {.IdChofer = pNuevoId,
+                    New With {.IdChofer = 0,
                               .Apodo = tbNuevoChoferApodo.Text.Trim(),
                               .IdCompania = pCompania,
-                              .Cedula = tbNuevoChoferCedula.Text.Trim(),
+                              .Cedula = ClsFunciones.LimpiarDocumento(tbNuevoChoferCedula.Text),
                               .Nombre = tbNuevoChoferNombre.Text.Trim(),
-                              .IdSangre = 0,
+                              .IdSangre = 1,
                               .FecNacimiento = CType(DBNull.Value, Object),
-                              .IdCategoria = 0,
+                              .IdCategoria = 6,
                               .Licencia_FE = CDate(ClsFunciones.fFecNula),
                               .Licencia_FV = CDate(ClsFunciones.fFecNula),
                               .Licencia_PE = CDate(ClsFunciones.fFecNula),

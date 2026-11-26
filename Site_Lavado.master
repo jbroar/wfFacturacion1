@@ -23,15 +23,8 @@
             <div class="col-md-4 pull-right">
                 <div class="loginDisplay pull-right">
                     <h4>
-                        <asp:LoginView ID="HeadLoginView" runat="server" EnableViewState="false">
-                            <AnonymousTemplate>
-                                [ <a href="~/Main.aspx" runat="server">Log In</a> ]
-                            </AnonymousTemplate>
-                            <LoggedInTemplate>
-                                Bienvenido <span class="bold"><asp:LoginName ID="HeadLoginName" runat="server" /></span>!
-                                [ <asp:LoginStatus ID="HeadLoginStatus" runat="server" LogoutAction="Redirect" LogoutText="Log Out" LogoutPageUrl="~/Main.aspx" /> ]
-                            </LoggedInTemplate>
-                        </asp:LoginView>
+                        Usuario: <span class="bold"><%: Class_Seccion.Usuario %></span>
+                        [ <a href="~/Main.aspx" runat="server">Menu</a> ]
                     </h4>
                 </div>
             </div>
@@ -55,6 +48,7 @@
                         <li><a href="<%=ResolveUrl("~/Pages/LV/servServicios.aspx")%>">Servicios</a></li>
                         <li><a href="<%=ResolveUrl("~/Pages/LV/servClientes.aspx")%>">Clientes</a></li>
                         <li><a href="<%=ResolveUrl("~/Pages/LV/servServicioPrecio.aspx")%>">Precios por Cliente</a></li>
+                        <li><a href="<%=ResolveUrl("~/Pages/LV/servLavadores.aspx")%>">Lavadores</a></li>
                     </ul>
                 </li>
                 <li class="xn-openable">
@@ -122,6 +116,7 @@
     <script type='text/javascript' src='<%=ResolveUrl("~/js/plugins/maskedinput/jquery.maskedinput.min.js")%>'></script>
     <script type="text/javascript" src="<%=ResolveUrl("~/js/settings.js")%>"></script>
     <script type="text/javascript" src="<%=ResolveUrl("~/js/plugins.js")%>"></script>
+    <script type="text/javascript" src="<%=ResolveUrl("~/js/cedula.js")%>"></script>
     <script type="text/javascript" src="<%=ResolveUrl("~/js/actions.js")%>"></script>
 
     <script type="text/javascript">

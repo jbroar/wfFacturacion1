@@ -1,4 +1,4 @@
-<%@ Page Title="" Language="VB" MasterPageFile="~/Site_Envios.master" AutoEventWireup="false" Inherits="wfFacturacion.rn_rpt_Envios_Periodo" Codebehind="rn_rpt_Envios_Periodo.aspx.vb" %>
+<%@ Page Title="" Language="VB" MasterPageFile="~/Site_Envios.master" AutoEventWireup="false" Inherits="wfFacturacion.en_rpt_Envios_Periodo" Codebehind="en_rpt_Envios_Periodo.aspx.vb" %>
 <%@ Register Src="~/UserControl/fc/uc_Agencias.ascx" TagPrefix="uc1" TagName="uc_Agencias" %>
 
 <asp:Content runat="server" ContentPlaceHolderID="MainContent" ID="contenidoPagina">

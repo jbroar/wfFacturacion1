@@ -50,7 +50,7 @@
                                             <ItemTemplate>
                                                 <tr style="font-size: 12px; font-family: calibri;">
                                                     <td style="text-align: left;   "><%# Eval("Nombre")%></td>
-                                                    <td style="text-align: center; "><%# Eval("Cedula")%></td>
+                                                    <td style="text-align: center; "><%#: wfFacturacion.ClsFunciones.EditarCedula(Convert.ToString(Eval("Cedula")))%></td>
                                                     <td style="text-align: center; "><%# Eval("Telefono")%></td>
                                                     <td style="text-align: center; "><%# Eval("Celular")%></td>
                                                     <td style="text-align: center; "><%# Eval("DescEstado")%></td>
@@ -88,7 +88,7 @@
                 <div class="form-group">
                     <label style="font-size: 12px; font-family: Calibri;" class="col-md-3 col-xs-12 control-label">CEDULA</label>
                     <div class="col-md-9 col-xs-12">
-                        <asp:TextBox CssClass="form-control" ID="tbCedula" runat="server"></asp:TextBox>
+                        <asp:TextBox CssClass="form-control cedula" ID="tbCedula" runat="server" MaxLength="13" placeholder="___-_______-_"></asp:TextBox>
                     </div>
                 </div>
                 <div class="form-group">

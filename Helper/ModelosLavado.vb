@@ -9,6 +9,21 @@ Public Class dtoLvServicio
     Public Property DescEstado As String
 End Class
 
+Public Class dtoLvLavador
+    Public Property Id As Integer
+    Public Property Nombre As String
+    Public Property Documento As String
+    Public Property Estado As String
+    Public Property DescEstado As String
+
+    ' Cedula para presentar: ___-_______-_  (en la base se guarda sin guiones)
+    Public ReadOnly Property DocumentoEditado As String
+        Get
+            Return ClsFunciones.EditarCedula(Documento)
+        End Get
+    End Property
+End Class
+
 Public Class dtoLvCliente
     Public Property IdCliente As Integer
     Public Property Documento As String

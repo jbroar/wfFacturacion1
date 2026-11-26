@@ -94,7 +94,7 @@ Partial Class en_EnviosRec
             ' Se precargan como sugerencia los datos del receptor anticipado al momento del envio;
             ' quien despacha la entrega puede corregirlos si la persona que retira es otra.
             tbRecibe.Text = dat.QuienRecibe
-            tbCedula.Text = dat.CedulaRecibe
+            tbCedula.Text = ClsFunciones.EditarCedula(dat.CedulaRecibe)
             tbTelRecibe.Text = dat.TelRecibe
             tbDespacha.Text = Nothing
             ' Si el envio no fue pagado al despacharlo, se cobra a la entrega.
@@ -326,7 +326,7 @@ Partial Class en_EnviosRec
                               .IdAgencia = CInt(If(tbIdParada.Text = "", "0", tbIdParada.Text)),
                               .Hora = tbHora.Text,
                               .Recibe = tbRecibe.Text,
-                              .Cedula = tbCedula.Text,
+                              .Cedula = ClsFunciones.LimpiarDocumento(tbCedula.Text),
                               .TelRecibe = tbTelRecibe.Text,
                               .Despacha = tbDespacha.Text,
                               .Cobrado = CDec(If(tbCobrado.Text = "", "0", tbCobrado.Text)),

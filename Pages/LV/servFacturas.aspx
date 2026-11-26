@@ -112,7 +112,7 @@
                                 </asp:DropDownList>
                             </div>
                             <div class="col-md-7 col-xs-12">
-                                <asp:TextBox CssClass="form-control" ID="tbFiscalDocumento" runat="server" MaxLength="20" placeholder="Documento"></asp:TextBox>
+                                <asp:TextBox CssClass="form-control documento" ID="tbFiscalDocumento" runat="server" MaxLength="20" placeholder="Documento"></asp:TextBox>
                             </div>
                         </div>
                         <div class="form-group">

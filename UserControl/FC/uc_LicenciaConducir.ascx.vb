@@ -8,10 +8,22 @@ Partial Public Class uc_LicenciaConducir
     <ComponentModel.Browsable(True)> <ComponentModel.Bindable(True)> <ComponentModel.Localizable(True)>
     Public Property SelectedValue() As Integer
         Get
-            Return drpLicencia.SelectedValue
+            Return If(drpLicencia.SelectedValue = "", 0, CInt(drpLicencia.SelectedValue))
         End Get
         Set(ByVal value As Integer)
-            drpLicencia.SelectedValue = value
+            ' Un codigo que no existe en la lista deja "-- Seleccione --" en vez de dar error
+            drpLicencia.ClearSelection()
+            Dim item = drpLicencia.Items.FindByValue(value.ToString())
+            If item IsNot Nothing Then item.Selected = True
+        End Set
+    End Property
+
+    Public Property Habilitado() As Boolean
+        Get
+            Return drpLicencia.Enabled
+        End Get
+        Set(ByVal value As Boolean)
+            drpLicencia.Enabled = value
         End Set
     End Property
 

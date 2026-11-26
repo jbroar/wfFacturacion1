@@ -52,7 +52,7 @@ Partial Public Class fc_Socios
                                                  New With {.IdCompania = pCompania, .IdSocio = ppSocio})
                 If dat IsNot Nothing Then
                     tbIdSocio.Text = dat.IdSocio
-                    tbCedula.Text = dat.Cedula
+                    tbCedula.Text = ClsFunciones.EditarCedula(dat.Cedula)
                     tbNombre.Text = dat.Nombre
                     tbDireccion.Text = dat.Direccion
                     tbTelefono.Text = dat.Telefono
@@ -163,7 +163,7 @@ Partial Public Class fc_Socios
                               .FechaUdt = Today.Date,
                               .IdCompania = pCompania,
                               .IdSocio = tbIdSocio.Text,
-                              .Cedula = tbCedula.Text,
+                              .Cedula = ClsFunciones.LimpiarDocumento(tbCedula.Text),
                               .Nombre = tbNombre.Text,
                               .Direccion = tbDireccion.Text,
                               .Telefono = tbTelefono.Text,

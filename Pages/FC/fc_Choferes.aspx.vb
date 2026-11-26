@@ -1,9 +1,14 @@
 ﻿Imports Dapper
+Imports System.Globalization
+Imports System.Text.RegularExpressions
 
 Partial Public Class fc_Choferes
     Inherits System.Web.UI.Page
 
-    Dim pPrograma As String = "fc_Choferes.aspx"
+    ' Valores propuestos para un chofer nuevo (dbo.Codigos 60 y 61)
+    Private Const SangrePorDefecto As Integer = 1       ' A+
+    Private Const LicenciaPorDefecto As Integer = 6     ' Licencia profesional de choferes
+
     Dim pCompania As Integer
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
@@ -20,205 +25,235 @@ Partial Public Class fc_Choferes
         End If
     End Sub
 
+    ' La lista muestra un grupo a la vez: activos o inactivos
     Private Sub refrescar()
+        mLimpiarCampos()
+        divListado.Visible = True
+        divFormulario.Visible = False
+        btnCrear.Enabled = True
+        btnListar.Enabled = True
+        btnEditar.Visible = False
+        btnGuardar.Visible = False
+        btnActivar.Visible = False
+        btnInactivar.Visible = False
+
         Try
             Using db = DbConnectionFactory.CrearConexion()
-                Dim Pad = db.Query(Of dtoChoferesList)("EXEC sp_Choferes_list @IdCompania",
-                                   New With {.IdCompania = pCompania}).ToList()
-                rptChoferes.DataSource = Pad
+                rptChoferes.DataSource = db.Query(Of dtoChoferesList)("EXEC sp_Choferes_list @IdCompania",
+                                                  New With {.IdCompania = pCompania}).
+                                            Where(Function(c) If(c.Estado, "").Trim() = ddlFiltro.SelectedValue).
+                                            OrderBy(Function(c) c.Apodo).
+                                            ToList()
                 rptChoferes.DataBind()
             End Using
-
-            mLimpiarCampos()
-            divListado.Visible = True
-            divFormulario.Visible = False
-            pnlMensaje.Visible = False
-            btnCrear.Enabled = True
-            btnListar.Enabled = True
-            btnEditar.Visible = False
-            btnGuardar.Visible = False
-            btnActivar.Visible = False
-            btnInactivar.Visible = False
         Catch ex As Exception
             lblMensaje.Text = "Lista de registros no puede ser presentada. (" & ex.Message & ")"
         End Try
     End Sub
 
-    Function mSelecciona(ByVal pIdChofer As Integer) As Boolean
+    Private Sub mSelecciona(ByVal pIdChofer As Integer)
         Try
-            NoDisponibles()
+            Dim dat As dtoChoferesEdit
             Using db = DbConnectionFactory.CrearConexion()
-                Dim dat = db.QueryFirstOrDefault(Of dtoChoferesEdit)("EXEC sp_Choferes_edit @IdCompania, @IdChofer",
-                                                 New With {.IdCompania = pCompania, .IdChofer = pIdChofer})
-                If dat IsNot Nothing Then
-                    tbIdChofer.Text = pIdChofer
-                    tbApodo.Text = dat.Apodo
-                    tbCedula.Text = dat.Cedula
-                    tbNombre.Text = dat.Nombre
-                    uc_Sangres.SelectedValue = dat.IdSangre
-                    tbFecNacimiento.Text = If(String.IsNullOrWhiteSpace(dat.FecNacimiento), "", ClsFunciones.ParseFecha(dat.FecNacimiento).ToString("dd/MM/yyyy"))
-                    uc_LicenciaConducir.SelectedValue = dat.IdCategoria
-                    tbLicencia_FE.Text = dat.Licencia_FE
-                    tbLicencia_FV.Text = dat.Licencia_FV
-                    tbLicencia_PE.Text = dat.Licencia_PE
-                    tbLicencia_RE.Text = dat.Licencia_RE
-                    tbSalud.Text = dat.Salud
-                    tbDireccion.Text = dat.Direccion
-                    tbTelefono.Text = dat.Telefono
-                    tbCelular.Text = dat.Celular
-                    tbCorreo.Text = dat.Correo
-                    lblEstado.Text = dat.DescEstado
-
-                    If dat.Estado <> "A" Then
-                        lblEstado.ForeColor = Drawing.Color.Red
-                        btnActivar.Visible = True
-                        btnInactivar.Visible = False
-                        NoDisponibles()
-                    Else
-                        lblEstado.ForeColor = Drawing.Color.Blue
-                        btnActivar.Visible = False
-                        btnInactivar.Visible = True
-                        btnEditar.Visible = False
-                        btnGuardar.Visible = True
-                        Disponibles()
-                    End If
-                End If
+                dat = db.QueryFirstOrDefault(Of dtoChoferesEdit)("EXEC sp_Choferes_edit @IdCompania, @IdChofer",
+                                             New With {.IdCompania = pCompania, .IdChofer = pIdChofer})
             End Using
 
+            If dat Is Nothing Then
+                refrescar()
+                lblMensaje.Text = "El chofer indicado no existe."
+                Return
+            End If
+
+            Dim activo As Boolean = (If(dat.Estado, "").Trim() = "A")
+
+            mLimpiarCampos()
+            tbIdChofer.Text = pIdChofer.ToString()
+            tbApodo.Text = dat.Apodo
+            tbCedula.Text = ClsFunciones.EditarCedula(dat.Cedula)
+            tbNombre.Text = dat.Nombre
+            uc_Sangres.SelectedValue = dat.IdSangre
+            tbFecNacimiento.Text = FechaTexto(dat.FecNacimiento)
+            uc_LicenciaConducir.SelectedValue = dat.IdCategoria
+            tbLicencia_FE.Text = FechaTexto(dat.Licencia_FE)
+            tbLicencia_FV.Text = FechaTexto(dat.Licencia_FV)
+            tbLicencia_PE.Text = FechaTexto(dat.Licencia_PE)
+            tbLicencia_RE.Text = dat.Licencia_RE
+            tbSalud.Text = dat.Salud
+            tbDireccion.Text = dat.Direccion
+            tbTelefono.Text = dat.Telefono
+            tbCelular.Text = dat.Celular
+            tbCorreo.Text = dat.Correo
+            lblEstado.Text = dat.DescEstado
+            lblEstado.ForeColor = If(activo, Drawing.Color.Blue, Drawing.Color.Red)
+
+            ' Un chofer inactivo solo se puede activar
+            btnActivar.Visible = Not activo
+            btnInactivar.Visible = activo
+            btnGuardar.Visible = activo
+            btnEditar.Visible = False
+            Bloquear(Not activo)
+
+            divListado.Visible = False
+            divFormulario.Visible = True
         Catch ex As Exception
-            lblMensaje.Text = ex.Message
-            Return False
+            lblMensaje.Text = "El chofer no puede ser presentado. (" & ex.Message & ")"
         End Try
-        Return True
-    End Function
+    End Sub
 
     Protected Sub rptchoferesRegistrados_ItemCommand(ByVal source As Object, ByVal e As RepeaterCommandEventArgs) Handles rptChoferes.ItemCommand
         If e.CommandName = "select" Then
-            Dim pIdChoferes As Integer = ClsFunciones.ValidarNumero(e.CommandArgument)
-            mSelecciona(pIdChoferes)
-            divListado.Visible = False
-            divFormulario.Visible = True
-            btnCrear.Enabled = True
-            btnListar.Enabled = True
-
+            mSelecciona(ClsFunciones.ValidarNumero(e.CommandArgument))
         End If
+    End Sub
+
+    Private Sub ddlFiltro_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ddlFiltro.SelectedIndexChanged
+        refrescar()
+    End Sub
+
+    Private Sub CambiarEstado(ByVal pEstado As String)
+        Try
+            Using db = DbConnectionFactory.CrearConexion()
+                db.Execute("EXEC sp_Choferes_est @IdCompania, @IdChofer, @Estado",
+                           New With {.IdCompania = pCompania, .IdChofer = CInt(tbIdChofer.Text), .Estado = pEstado})
+            End Using
+        Catch ex As Exception
+            lblMensaje.Text = "Error al cambiar el estado. (" & ex.Message & ")"
+            Return
+        End Try
+
+        refrescar()
+        lblMensaje.Text = If(pEstado = "A", "Chofer activado.", "Chofer inactivado.")
     End Sub
 
     Private Sub btnActivar_Click(sender As Object, e As EventArgs) Handles btnActivar.Click
-        Using db = DbConnectionFactory.CrearConexion()
-            db.Execute("EXEC sp_Choferes_est @IdCompania, @IdChofer, @Estado",
-                       New With {.IdCompania = pCompania, .IdChofer = tbIdChofer.Text, .Estado = "A"})
-        End Using
-        refrescar()
+        CambiarEstado("A")
     End Sub
 
     Private Sub btnInactivar_Click(sender As Object, e As EventArgs) Handles btnInactivar.Click
-        Using db = DbConnectionFactory.CrearConexion()
-            db.Execute("EXEC sp_Choferes_est @IdCompania, @IdChofer, @Estado",
-                       New With {.IdCompania = pCompania, .IdChofer = tbIdChofer.Text, .Estado = "I"})
-        End Using
-        refrescar()
+        CambiarEstado("I")
     End Sub
 
-    Private Sub mLimpiarCampos()
-        tbIdChofer.Text = Nothing : tbIdChofer.ForeColor = Drawing.Color.Black
-        tbApodo.Text = Nothing : tbApodo.ForeColor = Drawing.Color.Black
-        tbCedula.Text = Nothing : tbCedula.ForeColor = Drawing.Color.Black
-        tbNombre.Text = Nothing : tbNombre.ForeColor = Drawing.Color.Black
-        tbIdSangre.Text = Nothing
-        tbFecNacimiento.Text = Nothing : tbFecNacimiento.ForeColor = Drawing.Color.Black
-        tbIdCategoria.Text = Nothing
-        tbLicencia_FE.Text = Nothing : tbLicencia_FE.ForeColor = Drawing.Color.Black
-        tbLicencia_FV.Text = Nothing : tbLicencia_FV.ForeColor = Drawing.Color.Black
-        tbLicencia_PE.Text = Nothing : tbLicencia_PE.ForeColor = Drawing.Color.Black
-        tbLicencia_RE.Text = Nothing : tbLicencia_RE.ForeColor = Drawing.Color.Black
-        tbSalud.Text = Nothing : tbSalud.ForeColor = Drawing.Color.Black
-        tbDireccion.Text = Nothing : tbDireccion.ForeColor = Drawing.Color.Black
-        tbTelefono.Text = Nothing : tbTelefono.ForeColor = Drawing.Color.Black
-        tbCelular.Text = Nothing : tbCelular.ForeColor = Drawing.Color.Black
-        tbCorreo.Text = Nothing : tbCorreo.ForeColor = Drawing.Color.Black
-    End Sub
+    ' Las fechas se presentan dd/MM/yyyy. 31/12/2999 significa "sin dato" y se muestra vacia.
+    Protected Function FechaTexto(ByVal pFecha As Date?) As String
+        If Not pFecha.HasValue OrElse pFecha.Value.Year >= 2999 Then Return ""
+        Return pFecha.Value.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)
+    End Function
 
-    Sub Disponibles()
-        tbIdChofer.Enabled = True : tbIdChofer.ForeColor = Drawing.Color.Blue
-        tbApodo.Enabled = True : tbApodo.ForeColor = Drawing.Color.Blue
-        tbCedula.Enabled = True : tbCedula.ForeColor = Drawing.Color.Blue
-        tbNombre.Enabled = True : tbNombre.ForeColor = Drawing.Color.Blue
-        tbFecNacimiento.Enabled = True : tbFecNacimiento.ForeColor = Drawing.Color.Blue
-        tbLicencia_FE.Enabled = True : tbLicencia_FE.ForeColor = Drawing.Color.Blue
-        tbLicencia_FV.Enabled = True : tbLicencia_FV.ForeColor = Drawing.Color.Blue
-        tbLicencia_PE.Enabled = True : tbLicencia_PE.ForeColor = Drawing.Color.Blue
-        tbLicencia_RE.Enabled = True : tbLicencia_RE.ForeColor = Drawing.Color.Blue
-        tbSalud.Enabled = True : tbSalud.ForeColor = Drawing.Color.Blue
-        tbDireccion.Enabled = True : tbDireccion.ForeColor = Drawing.Color.Blue
-        tbTelefono.Enabled = True : tbTelefono.ForeColor = Drawing.Color.Blue
-        tbCelular.Enabled = True : tbCelular.ForeColor = Drawing.Color.Blue
-        tbCorreo.Enabled = True : tbCorreo.ForeColor = Drawing.Color.Blue
-    End Sub
+    ' Vacia = sin fecha. Devuelve False si el texto no es una fecha valida.
+    Private Function LeerFecha(ByVal pTexto As String, ByRef pFecha As Date?) As Boolean
+        pFecha = Nothing
+        If String.IsNullOrWhiteSpace(pTexto) Then Return True
 
-    Sub NoDisponibles()
-        tbIdChofer.Enabled = False : tbIdChofer.ForeColor = Drawing.Color.Red
-        tbApodo.Enabled = False : tbApodo.ForeColor = Drawing.Color.Red
-        tbCedula.Enabled = False : tbCedula.ForeColor = Drawing.Color.Red
-        tbNombre.Enabled = False : tbNombre.ForeColor = Drawing.Color.Red
-        tbFecNacimiento.Enabled = False : tbFecNacimiento.ForeColor = Drawing.Color.Red
-        tbLicencia_FE.Enabled = False : tbLicencia_FE.ForeColor = Drawing.Color.Red
-        tbLicencia_FV.Enabled = False : tbLicencia_FV.ForeColor = Drawing.Color.Red
-        tbLicencia_PE.Enabled = False : tbLicencia_PE.ForeColor = Drawing.Color.Red
-        tbLicencia_RE.Enabled = False : tbLicencia_RE.ForeColor = Drawing.Color.Red
-        tbSalud.Enabled = False : tbSalud.ForeColor = Drawing.Color.Red
-        tbDireccion.Enabled = False : tbDireccion.ForeColor = Drawing.Color.Red
-        tbTelefono.Enabled = False : tbTelefono.ForeColor = Drawing.Color.Red
-        tbCelular.Enabled = False : tbCelular.ForeColor = Drawing.Color.Red
-        tbCorreo.Enabled = False : tbCorreo.ForeColor = Drawing.Color.Red
-    End Sub
+        Dim d As Date
+        If Not Date.TryParseExact(pTexto.Trim(), New String() {"dd/MM/yyyy", "d/M/yyyy"},
+                                  CultureInfo.InvariantCulture, DateTimeStyles.None, d) Then Return False
+        If d.Year < 1900 Then Return False
 
-    Protected Sub btnGuardar_Click(sender As Object, e As EventArgs) Handles btnGuardar.Click
-        If Mantenimiento() Then
-            refrescar()
-            crearRegistro()
-        Else
-            tbIdChofer.Focus()
-            Return
+        pFecha = d
+        Return True
+    End Function
+
+    ' Reglas de captura. sp_Choferes_Mant vuelve a validar en la base de datos.
+    Private Function Mantenimiento() As Boolean
+        Dim nacimiento, emision, vence, fechaPE As Date?
+        Dim cedula As String = ClsFunciones.LimpiarDocumento(tbCedula.Text)
+        Dim mensaje As String = Nothing
+
+        If tbApodo.Text.Trim() = "" Then
+            mensaje = "Debe indicar el apodo del chofer."
+        ElseIf tbNombre.Text.Trim() = "" Then
+            mensaje = "Debe indicar el nombre del chofer."
+        ElseIf uc_Sangres.SelectedValue = 0 Then
+            mensaje = "Debe seleccionar el tipo de sangre."
+        ElseIf uc_LicenciaConducir.SelectedValue = 0 Then
+            mensaje = "Debe seleccionar el tipo de licencia."
+        ElseIf cedula <> "" AndAlso Not Regex.IsMatch(cedula, "^[0-9]{11}$") Then
+            mensaje = "La cedula debe tener 11 digitos."
+        ElseIf Not LeerFecha(tbFecNacimiento.Text, nacimiento) Then
+            mensaje = "La fecha de nacimiento no es valida (dd/mm/aaaa)."
+        ElseIf nacimiento.HasValue AndAlso nacimiento.Value > Date.Today Then
+            mensaje = "La fecha de nacimiento no puede ser futura."
+        ElseIf Not LeerFecha(tbLicencia_FE.Text, emision) Then
+            mensaje = "La fecha de emision no es valida (dd/mm/aaaa)."
+        ElseIf Not LeerFecha(tbLicencia_FV.Text, vence) Then
+            mensaje = "La fecha de vencimiento no es valida (dd/mm/aaaa)."
+        ElseIf Not LeerFecha(tbLicencia_PE.Text, fechaPE) Then
+            mensaje = "La fecha PE no es valida (dd/mm/aaaa)."
+        ElseIf emision.HasValue AndAlso vence.HasValue AndAlso vence.Value < emision.Value Then
+            mensaje = "El vencimiento de la licencia no puede ser anterior a la emision."
         End If
 
-    End Sub
+        If mensaje IsNot Nothing Then
+            lblMensaje.Text = mensaje
+            Return False
+        End If
 
-    ' Las fechas se escriben dd/MM/yyyy; el procedimiento recibe tipo date, asi que se envia como Date (o nulo si esta vacia).
-    Private Function FechaODbNull(texto As String) As Date?
-        If String.IsNullOrWhiteSpace(texto) Then Return Nothing
-        Return CDate(texto)
-    End Function
-    Function Mantenimiento() As Boolean
         Try
             Using db = DbConnectionFactory.CrearConexion()
                 db.Execute(
                     "EXEC sp_Choferes_Mant @IdChofer, @Apodo, @IdCompania, @Cedula, @Nombre, @IdSangre, @FecNacimiento, @IdCategoria, @Licencia_FE, @Licencia_FV, @Licencia_PE, @Licencia_RE, @Salud, @Direccion, @Telefono, @Celular, @Correo, @Estado",
-                    New With {.IdChofer = tbIdChofer.Text,
-                              .Apodo = tbApodo.Text,
+                    New With {.IdChofer = CInt(tbIdChofer.Text),
+                              .Apodo = tbApodo.Text.Trim(),
                               .IdCompania = pCompania,
-                              .Cedula = tbCedula.Text,
-                              .Nombre = tbNombre.Text,
+                              .Cedula = cedula,
+                              .Nombre = tbNombre.Text.Trim(),
                               .IdSangre = uc_Sangres.SelectedValue,
-                              .FecNacimiento = FechaODbNull(tbFecNacimiento.Text),
+                              .FecNacimiento = nacimiento,
                               .IdCategoria = uc_LicenciaConducir.SelectedValue,
-                              .Licencia_FE = FechaODbNull(tbLicencia_FE.Text),
-                              .Licencia_FV = FechaODbNull(tbLicencia_FV.Text),
-                              .Licencia_PE = FechaODbNull(tbLicencia_PE.Text),
-                              .Licencia_RE = tbLicencia_RE.Text,
-                              .Salud = tbSalud.Text,
-                              .Direccion = tbDireccion.Text,
-                              .Telefono = tbTelefono.Text,
-                              .Celular = tbCelular.Text,
-                              .Correo = tbCorreo.Text,
+                              .Licencia_FE = emision,
+                              .Licencia_FV = vence,
+                              .Licencia_PE = fechaPE,
+                              .Licencia_RE = tbLicencia_RE.Text.Trim(),
+                              .Salud = tbSalud.Text.Trim(),
+                              .Direccion = tbDireccion.Text.Trim(),
+                              .Telefono = tbTelefono.Text.Trim(),
+                              .Celular = tbCelular.Text.Trim(),
+                              .Correo = tbCorreo.Text.Trim(),
                               .Estado = "A"})
             End Using
         Catch ex As Exception
-            lblMensaje.Text = "Error al insertar registro. (" & ex.Message & ")"
+            lblMensaje.Text = "Error al guardar el chofer. (" & ex.Message & ")"
             Return False
         End Try
         Return True
     End Function
+
+    Protected Sub btnGuardar_Click(sender As Object, e As EventArgs) Handles btnGuardar.Click
+        Dim esNuevo As Boolean = (tbIdChofer.Text = "0")
+        If Not Mantenimiento() Then Return
+
+        ' Un chofer nuevo queda activo
+        If esNuevo Then ddlFiltro.SelectedValue = "A"
+        refrescar()
+        lblMensaje.Text = If(esNuevo, "Chofer registrado.", "Chofer actualizado.")
+    End Sub
+
+    Private Sub mLimpiarCampos()
+        For Each tb In Campos()
+            tb.Text = Nothing
+        Next
+        tbIdChofer.Text = Nothing
+        uc_Sangres.SelectedValue = 0
+        uc_LicenciaConducir.SelectedValue = 0
+    End Sub
+
+    ' Campos que el usuario puede modificar (el IdChofer lo asigna la base de datos)
+    Private Function Campos() As TextBox()
+        Return New TextBox() {tbApodo, tbCedula, tbNombre, tbFecNacimiento, tbLicencia_FE, tbLicencia_FV,
+                              tbLicencia_PE, tbLicencia_RE, tbSalud, tbDireccion, tbTelefono, tbCelular, tbCorreo}
+    End Function
+
+    Private Sub Bloquear(ByVal pBloquear As Boolean)
+        Dim color As Drawing.Color = If(pBloquear, Drawing.Color.Red, Drawing.Color.Blue)
+        For Each tb In Campos()
+            tb.Enabled = Not pBloquear
+            tb.ForeColor = color
+        Next
+        tbIdChofer.ForeColor = color
+        uc_Sangres.Habilitado = Not pBloquear
+        uc_LicenciaConducir.Habilitado = Not pBloquear
+    End Sub
 
     Protected Sub btnListar_Click(sender As Object, e As EventArgs) Handles btnListar.Click
         refrescar()
@@ -229,19 +264,19 @@ Partial Public Class fc_Choferes
     End Sub
 
     Protected Sub btnEditar_Click(sender As Object, e As EventArgs) Handles btnEditar.Click
-        pnlMensaje.Visible = False
-        btnCrear.Enabled = True
-        btnListar.Enabled = True
         btnEditar.Visible = False
         btnGuardar.Visible = True
-        Disponibles()
+        Bloquear(False)
     End Sub
 
-    Sub crearRegistro()
-        Disponibles()
+    Private Sub crearRegistro()
+        mLimpiarCampos()
+        Bloquear(False)
         divListado.Visible = False
         divFormulario.Visible = True
-        tbIdChofer.Text = 0
+        tbIdChofer.Text = "0"
+        uc_Sangres.SelectedValue = SangrePorDefecto
+        uc_LicenciaConducir.SelectedValue = LicenciaPorDefecto
         lblEstado.Text = "(NUEVO)"
         lblEstado.ForeColor = Drawing.Color.Blue
         lblEstado.Font.Bold = True
@@ -249,6 +284,8 @@ Partial Public Class fc_Choferes
         btnListar.Enabled = True
         btnEditar.Visible = False
         btnGuardar.Visible = True
+        btnActivar.Visible = False
+        btnInactivar.Visible = False
     End Sub
 
     Protected Sub Page_PreRender(sender As Object, e As EventArgs) Handles Me.PreRender

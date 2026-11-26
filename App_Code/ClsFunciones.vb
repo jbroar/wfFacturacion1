@@ -89,6 +89,18 @@ Public Class ClsFunciones
         Return Mid(pNumero, 1, 3) & "-" & Mid(pNumero, 4, 7) & "-" & Mid(pNumero, 11, 1)
     End Function
 
+    ' Cedula / documento tal como se guarda: sin guiones, espacios ni otros caracteres especiales
+    Public Shared Function LimpiarDocumento(ByVal pDocumento As String) As String
+        Return System.Text.RegularExpressions.Regex.Replace(If(pDocumento, ""), "[^0-9A-Za-z]", "")
+    End Function
+
+    ' Para presentar: ___-_______-_ cuando son 11 digitos. Otro valor (RNC, pasaporte) se deja igual.
+    Public Shared Function EditarCedula(ByVal pDocumento As String) As String
+        Dim limpio As String = LimpiarDocumento(pDocumento)
+        If System.Text.RegularExpressions.Regex.IsMatch(limpio, "^[0-9]{11}$") Then Return MaskCedula(limpio)
+        Return If(pDocumento, "").Trim()
+    End Function
+
     Public Shared Function CrearCarpeta(ByVal pCarpeta As String) As Integer
         Try
             If System.IO.Directory.Exists(pCarpeta) = False Then

@@ -1,9 +1,9 @@
 Imports Dapper
 
-Partial Public Class rn_rpt_Envios_Periodo
+Partial Public Class en_rpt_Envios_Periodo
     Inherits System.Web.UI.Page
 
-    Dim pPrograma As String = "rn_rpt_Envios_Periodo.aspx"
+    Dim pPrograma As String = "en_rpt_Envios_Periodo.aspx"
     Dim pCompania As Integer
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load

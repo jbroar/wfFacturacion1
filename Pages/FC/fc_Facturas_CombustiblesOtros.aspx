@@ -181,7 +181,7 @@
                         <div class="form-group">
                             <label style="font-size: 12px; font-family: Calibri;" class="col-md-3 col-xs-12 control-label">CEDULA</label>
                             <div class="col-md-9 col-xs-12">
-                                <asp:TextBox CssClass="form-control" ID="tbNuevoChoferCedula" runat="server" MaxLength="15"></asp:TextBox>
+                                <asp:TextBox CssClass="form-control cedula" ID="tbNuevoChoferCedula" runat="server" MaxLength="13" placeholder="___-_______-_"></asp:TextBox>
                             </div>
                         </div>
                     </div>

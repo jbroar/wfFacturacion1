@@ -69,7 +69,7 @@ Partial Public Class servServicioPrecio
                 If c Is Nothing Then Return
 
                 tbNombre.Text = c.NombreComp
-                tbDocumento.Text = c.Documento
+                tbDocumento.Text = ClsFunciones.EditarCedula(c.Documento)
                 tbContacto.Text = c.Contacto
                 tbTelefono.Text = c.Telefono
                 tbCelular.Text = c.Celular

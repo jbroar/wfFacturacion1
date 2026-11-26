@@ -56,7 +56,7 @@ Public Class Class_LavadoPrint
             Fila(sb, "NCF", f.NCF)
             Fila(sb, "Tipo", (f.TipoComprobanteCodigo & " " & f.TipoComprobanteDescripcion).Trim())
             If Not String.IsNullOrWhiteSpace(f.FiscalDocumento) Then
-                Fila(sb, "Fiscal", (f.FiscalDocumentoTipo & " " & f.FiscalDocumento).Trim())
+                Fila(sb, "Fiscal", (f.FiscalDocumentoTipo & " " & ClsFunciones.EditarCedula(f.FiscalDocumento)).Trim())
                 If Not String.IsNullOrWhiteSpace(f.FiscalNombre) Then Fila(sb, "Nombre", f.FiscalNombre)
             End If
             If f.ComprobanteFechaVencimiento.HasValue Then Fila(sb, "Vence", f.ComprobanteFechaVencimiento.Value.ToString("dd/MM/yyyy"))

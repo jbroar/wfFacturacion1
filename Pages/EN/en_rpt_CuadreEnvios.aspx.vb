@@ -65,6 +65,14 @@ Partial Public Class en_rpt_CuadreEnvios
                 lblTotalCobrado.Text = q.Sum(Function(x) x.Cobrado).ToString("n2")
                 lblTotalPendiente.Text = q.Sum(Function(x) x.Pendiente).ToString("n2")
                 lblCabecera.Text = "CUADRE DE ENVIOS " & pFecha.ToString("dd/MM/yyyy")
+
+                ' Cierre del dia: deja registrado/actualizado el ingreso del dia en IgOperaciones
+                ' (si ya existe para usuario + fecha + concepto solo se actualiza el importe).
+                Try
+                    lblMensaje.Text = Class_Consultas.ActualizarCierreDia(db, pCompania, 5, pFecha, q.Sum(Function(x) x.Cobrado))
+                Catch ex As Exception
+                    lblMensaje.Text = "No se pudo actualizar el cierre en IgOperaciones. (" & ex.Message & ")"
+                End Try
             End Using
 
             divReporte.Visible = True

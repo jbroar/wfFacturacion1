@@ -42,7 +42,7 @@
                                 <asp:Repeater runat="server" ID="rptClientes">
                                     <ItemTemplate>
                                         <tr style="font-size: 12px; font-family: calibri;">
-                                            <td style="text-align: center;"><%# Eval("Documento")%></td>
+                                            <td style="text-align: center;"><%#: wfFacturacion.ClsFunciones.EditarCedula(Convert.ToString(Eval("Documento")))%></td>
                                             <td style="text-align: left;"><%# Eval("NombreComp")%></td>
                                             <td style="text-align: left;"><%# Eval("Contacto")%></td>
                                             <td style="text-align: center;"><%# Eval("Telefono")%></td>

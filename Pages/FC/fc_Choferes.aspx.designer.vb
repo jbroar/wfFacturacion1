@@ -25,6 +25,7 @@ Partial Class fc_Choferes
     Protected WithEvents tbIdChofer As Global.System.Web.UI.WebControls.TextBox
     Protected WithEvents lblEstado As Global.System.Web.UI.WebControls.Label
     Protected WithEvents tbApodo As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents ddlFiltro As Global.System.Web.UI.WebControls.DropDownList
     Protected WithEvents tbCedula As Global.System.Web.UI.WebControls.TextBox
     Protected WithEvents tbNombre As Global.System.Web.UI.WebControls.TextBox
     Protected WithEvents uc_Sangres As uc_Sangres

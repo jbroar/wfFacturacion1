@@ -90,10 +90,10 @@ Partial Class en_EnviosFac
             tbIdAgenciaDestino.Text = dat.IdAgenciaDestino
             tbQuienEnvia.Text = dat.QuienEnvia
             tbTelEnvia.Text = dat.TelEnvia
-            tbCedula.Text = dat.Cedula
+            tbCedula.Text = ClsFunciones.EditarCedula(dat.Cedula)
             chkPagado.Checked = dat.Pagado
             tbQuienRecibe.Text = dat.QuienRecibe
-            tbCedulaRecibe.Text = dat.CedulaRecibe
+            tbCedulaRecibe.Text = ClsFunciones.EditarCedula(dat.CedulaRecibe)
             tbTelRecibe.Text = dat.TelRecibe
             lblEstado.Font.Size = 10
             lblEstado.Text = dat.DescEstado
@@ -280,11 +280,11 @@ Partial Class en_EnviosFac
                               .IdAgencia = uc_Agencias.SelectedValue,
                               .IdAgenciaDestino = uc_AgenciaDestino.SelectedValue,
                               .QuienEnvia = tbQuienEnvia.Text,
-                              .Cedula = tbCedula.Text,
+                              .Cedula = ClsFunciones.LimpiarDocumento(tbCedula.Text),
                               .TelEnvia = tbTelEnvia.Text,
                               .QuienRecibe = tbQuienRecibe.Text,
                               .TelRecibe = tbTelRecibe.Text,
-                              .CedulaRecibe = tbCedulaRecibe.Text,
+                              .CedulaRecibe = ClsFunciones.LimpiarDocumento(tbCedulaRecibe.Text),
                               .Pagado = chkPagado.Checked,
                               .Comentario = tbComentario.Text,
                               .Estado = "A",

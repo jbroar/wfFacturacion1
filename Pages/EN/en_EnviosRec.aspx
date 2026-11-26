@@ -129,7 +129,7 @@
                             <div class="form-group">
                                 <label class="col-md-3 col-xs-12 control-label">CEDULA</label>
                                 <div class="col-md-9 col-xs-12">
-                                    <asp:TextBox CssClass="form-control" ID="tbCedula" runat="server"></asp:TextBox>
+                                    <asp:TextBox CssClass="form-control cedula" ID="tbCedula" runat="server" MaxLength="13" placeholder="___-_______-_"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="form-group">
