@@ -24,7 +24,7 @@ Partial Public Class fc_rpt_CombustibleNoComprado
         divFormulario.Visible = True
         divReporte.Visible = False
         btnProcesar.Visible = True
-        tbFecCorte.Text = Today.Date.ToString("dd/MM/yyyy")
+        tbFecCorte.Text = Today.Date.ToString("yyyy-MM-dd")
         tbFecCorte.Focus()
     End Sub
 

@@ -22,7 +22,7 @@ Partial Public Class en_rpt_CuadreEnvios
     Private Sub refrescar()
         divFormulario.Visible = True
         divReporte.Visible = False
-        tbFecha.Text = Today.Date.ToString("dd/MM/yyyy")
+        tbFecha.Text = Today.Date.ToString("yyyy-MM-dd")
         tbFecha.Focus()
     End Sub
 

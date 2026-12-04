@@ -18,7 +18,7 @@ Partial Public Class cn_Facturas_Controles
         End If
 
         If Not Page.IsPostBack Then
-            tbFecha.Text = Today.Date.ToString("dd/MM/yyyy")
+            tbFecha.Text = Today.Date.ToString("yyyy-MM-dd")
             refrescar()
         End If
         lblMensaje.Text = Nothing
@@ -66,8 +66,9 @@ Partial Public Class cn_Facturas_Controles
         Dim pFicha As String = e.CommandArgument
 
         Using db = DbConnectionFactory.CrearConexion()
-
-            Dim pIdFactura As Integer = CInt(Class_Consultas.Secuencia(pCompania, "COMBUSTIBLE", Today.Date, Class_Seccion.Usuario).ToString())
+        Using tran = db.BeginTransaction()
+            ' Numero y factura en una sola transaccion: si falla, no se salta la secuencia
+            Dim pIdFactura As Integer = Class_Consultas.Secuencia(db, tran, pCompania, "COMBUSTIBLE", Today.Date, Class_Seccion.Usuario)
 
             Dim iRes As Integer = db.ExecuteScalar(Of Integer)(
                 "EXEC sp_Facturas_Controles @Usuario, @Programa, @IdCompania, @FecFactura, @IdFicha, @IdFactura, @TipFactura, @Festivo, @Lavado",
@@ -79,14 +80,17 @@ Partial Public Class cn_Facturas_Controles
                           .IdFactura = pIdFactura,
                           .TipFactura = pTipFactura,
                           .Festivo = tbPrecio.Text,
-                          .Lavado = "N"})
+                          .Lavado = "N"}, tran)
 
             If iRes < 0 Then
+                tran.Rollback()
                 lblMensaje.Text = "Datos no fueron transferido. Verifica e intentalo otra vez."
                 tbFecha.Focus()
                 Return
             End If
 
+            tran.Commit()
+        End Using
         End Using
         CargarTablas()
     End Sub
@@ -122,12 +126,14 @@ Partial Public Class cn_Facturas_Controles
         Dim pFactura As Integer = 0
 
         Using db = DbConnectionFactory.CrearConexion()
+        Using tran = db.BeginTransaction()
+            ' Todo el lote en una transaccion: si algo falla, se revierten facturas y numeros
             For Each r As System.Web.UI.WebControls.RepeaterItem In rpt_FichasSocio.Items
                 Dim IdFicha As String = CType(r.FindControl("lblIdFicha"), System.Web.UI.WebControls.Label).Text
 
                 Dim fecha As Date = CDate(tbFecha.Text)
 
-                pFactura = CInt(Class_Consultas.Secuencia(pCompania, "COMBUSTIBLE", Today.Date, Class_Seccion.Usuario).ToString())
+                pFactura = Class_Consultas.Secuencia(db, tran, pCompania, "COMBUSTIBLE", Today.Date, Class_Seccion.Usuario)
 
                 db.Execute("EXEC sp_Facturas_Controles @usuario, @Programa, @IdCompania, @FecFactura, @IdFicha, @IdFactura, @TipFactura, @Festivo, @Lavado",
                 New With {.usuario = Class_Seccion.Usuario,
@@ -138,8 +144,10 @@ Partial Public Class cn_Facturas_Controles
                           .IdFactura = pFactura,
                           .TipFactura = pTipFactura,
                           .Festivo = tbPrecio.Text,
-                          .Lavado = "N"})
+                          .Lavado = "N"}, tran)
             Next
+            tran.Commit()
+        End Using
         End Using
         CargarTablas()
     End Sub

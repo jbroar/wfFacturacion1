@@ -49,7 +49,7 @@
                                     <ItemTemplate>
                                         <tr style="font-size: 12px; font-family: calibri;">
                                             <td style="text-align: center;"><%# Eval("NumFactura")%></td>
-                                            <td style="text-align: center;"><%# Eval("FecFactura", "{0:d}")%></td>
+                                            <td style="text-align: center;"><%# Eval("FecFactura", "{0:dd/MM/yyyy}")%></td>
                                             <td style="text-align: left;"><%# Eval("NombreComp")%></td>
                                             <td style="text-align: center;"><%# Eval("Placa")%></td>
                                             <td style="text-align: left;"><%# Eval("Chofer")%></td>
@@ -126,7 +126,7 @@
                                             <tr style="font-size: 12px; font-family: calibri;">
                                                 <td style="text-align: center;"><%# Container.ItemIndex + 1%></td>
                                                 <td style="text-align: center;"><%# Eval("NumFactura")%></td>
-                                                <td style="text-align: center;"><%# Eval("FecFactura", "{0:d}")%></td>
+                                                <td style="text-align: center;"><%# Eval("FecFactura", "{0:dd/MM/yyyy}")%></td>
                                                 <td style="text-align: center;"><%# Eval("Placa")%></td>
                                                 <td style="text-align: left;"><%# Eval("Chofer")%></td>
                                                 <td style="text-align: right;"><%# Eval("Pendiente", "{0:N2}")%></td>

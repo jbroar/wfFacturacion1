@@ -145,7 +145,7 @@ Partial Public Class fc_Compras_Partes_old
                 If dat IsNot Nothing Then
                     tbId.Text = dat.Id.ToString()
                     tbNumCompra.Text = dat.NumCompra.ToString()
-                    tbFecCompra.Text = ClsFunciones.ParseFecha(dat.FecCompra).ToString("dd/MM/yyyy")
+                    tbFecCompra.Text = ClsFunciones.ParseFecha(dat.FecCompra).ToString("yyyy-MM-dd")
                     tbImporte.Text = CDbl(dat.Importe).ToString("n")
                     ' ComprasCab no tiene FK a Suplidores (guarda el nombre como texto), asi que no se
                     ' puede reseleccionar el suplidor en el dropdown por Id; se muestra su nombre/dir/tel tal cual quedo guardado.
@@ -349,7 +349,7 @@ Partial Public Class fc_Compras_Partes_old
     Sub crearRegistro()
         Disponibles()
         Dim Modulo As String = "COMPRA"
-        tbFecCompra.Text = Format(Today.Date, "dd/MM/yyyy")
+        tbFecCompra.Text = Format(Today.Date, "yyyy-MM-dd")
         Dim fecha As Date = CDate(tbFecCompra.Text)
 
         tbId.Text = ""

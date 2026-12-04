@@ -23,7 +23,7 @@ Partial Public Class cn_rpt_ControlesUlt_3_NoCobrado
     Private Sub refrescar()
         divFormulario.Visible = True
         btnProcesar.Visible = True
-        tbFecCorte.Text = Today.Date.ToString("dd/MM/yyyy")
+        tbFecCorte.Text = Today.Date.ToString("yyyy-MM-dd")
         tbFecCorte.Focus()
     End Sub
 

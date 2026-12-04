@@ -47,7 +47,7 @@
                 <ItemTemplate>
                     <tr>
                         <td><%# Eval("NumVenta") %></td>
-                        <td><%# Eval("FecVenta") %></td>
+                        <td><%# Eval("FecVenta", "{0:dd/MM/yyyy}")%></td>
                         <td><%# Eval("Cliente") %></td>
                         <td class="text-right"><%# CDec(Eval("Total")).ToString("N2") %></td>
                         <td class="text-center">
@@ -101,7 +101,7 @@
                 </div>
                 <div class="col-xs-3">
                     <label>Fecha <span style="color:red">*</span></label>
-                    <asp:TextBox ID="tbFecVenta" runat="server" CssClass="form-control input-sm"
+                    <asp:TextBox ID="tbFecVenta" runat="server" TextMode="Date" CssClass="form-control input-sm"
                         placeholder="dd/MM/yyyy" MaxLength="10" />
                 </div>
             </div>

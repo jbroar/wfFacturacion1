@@ -82,7 +82,7 @@
                                     <ItemTemplate>
                                         <tr style="font-size: 12px; font-family: calibri;">
                                             <td style="text-align: center;"><%# Eval("IdMovimiento")%></td>
-                                            <td style="text-align: center;"><%# Eval("FechaMovimiento")%></td>
+                                            <td style="text-align: center;"><%# Eval("FechaMovimiento", "{0:dd/MM/yyyy}")%></td>
                                             <td style="text-align: left;"><%# Eval("NombreBanco")%> - <%# Eval("DescCuenta")%> (<%# Eval("NumCuenta")%>)</td>
                                             <td style="text-align: center;"><%# Eval("DescTipo")%></td>
                                             <td style="text-align: center;"><%# Eval("NumeroReferencia")%></td>

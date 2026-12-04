@@ -70,7 +70,7 @@
                                         <tr style="font-size: 12px; font-family: calibri;">
                                             <td style="text-align: center;"><%# Eval("IdConciliacion")%></td>
                                             <td style="text-align: left;"><%# Eval("NombreBanco")%> - <%# Eval("DescCuenta")%> (<%# Eval("NumCuenta")%>) <%# Eval("Moneda")%></td>
-                                            <td style="text-align: center;"><%# Eval("FechaCorte")%></td>
+                                            <td style="text-align: center;"><%# Eval("FechaCorte", "{0:dd/MM/yyyy}")%></td>
                                             <td style="text-align: right;"><%# Eval("SaldoEstadoBancario", "{0:N2}")%></td>
                                             <td style="text-align: right;"><%# Eval("SaldoLibros", "{0:N2}")%></td>
                                             <td style="text-align: right;"><%# Eval("Diferencia", "{0:N2}")%></td>
@@ -163,7 +163,7 @@
                                                     <asp:HiddenField runat="server" ID="hidMov" Value='<%# Eval("IdMovimiento") %>' />
                                                     <asp:CheckBox ID="chkMarca" runat="server" Checked='<%# CBool(Eval("Marcado")) %>' />
                                                 </td>
-                                                <td style="text-align: center;"><%# Eval("FechaMovimiento")%></td>
+                                                <td style="text-align: center;"><%# Eval("FechaMovimiento", "{0:dd/MM/yyyy}")%></td>
                                                 <td style="text-align: center;"><%# Eval("DescTipo")%></td>
                                                 <td style="text-align: center;"><%# Eval("NumeroReferencia")%></td>
                                                 <td style="text-align: left;"><%# Eval("Concepto")%></td>

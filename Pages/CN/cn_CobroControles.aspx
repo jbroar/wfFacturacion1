@@ -1,4 +1,4 @@
-﻿    <%@ Page Title="" Language="VB" MasterPageFile="~/Site_Controles.master" AutoEventWireup="false" CodeBehind="cn_CobroControles.aspx.vb" Inherits="wfFacturacion.cn_CobroControles" %>
+﻿<%@ Page Title="" Language="VB" MasterPageFile="~/Site_Controles.master" AutoEventWireup="false" CodeBehind="cn_CobroControles.aspx.vb" Inherits="wfFacturacion.cn_CobroControles" %>
 
 <%@ Register Assembly="Microsoft.ReportViewer.WebForms, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" Namespace="Microsoft.Reporting.WebForms" TagPrefix="rsweb" %>
 
@@ -135,7 +135,7 @@
                                                 <td style="text-align: center;">
                                                     <asp:Label ID="lblIdFactura" runat="server" Text='<%# Eval("IdFactura", "{0:D6}")%>'></asp:Label></td>
                                                 <td style="text-align: center;">
-                                                    <asp:Label ID="lblFecFactura" runat="server" Text='<%# Eval("FecFactura", "{0:d}")%>'></asp:Label></td>
+                                                    <asp:Label ID="lblFecFactura" runat="server" Text='<%# Eval("FecFactura", "{0:dd/MM/yyyy}")%>'></asp:Label></td>
                                                 <td style="text-align: left;">
                                                     <asp:Label ID="lblChofer" runat="server" Text='<%# Eval("Chofer")%>'></asp:Label></td>
                                                 <td style="text-align: right;">
@@ -177,7 +177,7 @@
                                                         <td style="text-align: center;">
                                                             <asp:Label ID="lblIdFactura" runat="server" Text='<%# Eval("IdFactura", "{0:D6}")%>'></asp:Label></td>
                                                         <td style="text-align: center;">
-                                                            <asp:Label ID="lblFecFactura" runat="server" Text='<%# Eval("FecFactura", "{0:d}")%>'></asp:Label></td>
+                                                            <asp:Label ID="lblFecFactura" runat="server" Text='<%# Eval("FecFactura", "{0:dd/MM/yyyy}")%>'></asp:Label></td>
                                                         <td style="text-align: center;">
                                                             <asp:Label ID="lblChofer" runat="server" Text='<%# Eval("Chofer")%>'></asp:Label></td>
                                                         <td style="text-align: right;">

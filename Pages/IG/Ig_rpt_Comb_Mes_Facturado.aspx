@@ -26,9 +26,9 @@
                 </div>
                 <div class="form-group">
                     <label style="font-size:11px; font-family:Calibri;" class="col-md-2 col-xs-12 control-label">PERIODO DEL</label>
-                    <div class="col-md-3 col-xs-12"><asp:TextBox CssClass="form-control" ID="tbFecDesde" runat="server"></asp:TextBox></div>
+                    <div class="col-md-3 col-xs-12"><asp:TextBox CssClass="form-control" ID="tbFecDesde" TextMode="Date" runat="server"></asp:TextBox></div>
                     <label style="font-size:11px; font-family:Calibri;" class="col-md-1 col-xs-12 control-label">AL</label>
-                    <div class="col-md-3 col-xs-12"><asp:TextBox CssClass="form-control" ID="tbFecHasta" runat="server"></asp:TextBox></div>
+                    <div class="col-md-3 col-xs-12"><asp:TextBox CssClass="form-control" ID="tbFecHasta" TextMode="Date" runat="server"></asp:TextBox></div>
                 </div>
             </div>
             <div id="divReporte" runat="server" class="col-md-12" visible="false">

@@ -13,8 +13,8 @@ Partial Public Class fc_rpt_ComprasSuplidor
         End If
 
         If Not Page.IsPostBack Then
-            tbFecDesde.Text = Format(New Date(Today.Year, Today.Month, 1), "dd/MM/yyyy")
-            tbFecHasta.Text = Format(Today.Date, "dd/MM/yyyy")
+            tbFecDesde.Text = Format(New Date(Today.Year, Today.Month, 1), "yyyy-MM-dd")
+            tbFecHasta.Text = Format(Today.Date, "yyyy-MM-dd")
         End If
         lblMensaje.Text = Nothing
     End Sub
@@ -47,7 +47,7 @@ Partial Public Class fc_rpt_ComprasSuplidor
                 rptResultados.DataSource = lista
                 rptResultados.DataBind()
 
-                lblPeriodo.Text = tbFecDesde.Text & " al " & tbFecHasta.Text
+                lblPeriodo.Text = ClsFunciones.FechaDMA(tbFecDesde.Text) & " al " & ClsFunciones.FechaDMA(tbFecHasta.Text)
                 lblTotalSup.Text = lista.Count.ToString
 
                 ' Grand total

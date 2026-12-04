@@ -64,7 +64,7 @@
                                 <asp:Repeater runat="server" ID="rptLibro">
                                     <ItemTemplate>
                                         <tr style="font-size: 12px; font-family: calibri;<%# If(Eval("Estado").ToString().Trim() = "X", " color: #999; text-decoration: line-through;", "") %>">
-                                            <td style="text-align: center;"><%# Eval("Fecha")%></td>
+                                            <td style="text-align: center;"><%# Eval("Fecha", "{0:dd/MM/yyyy}")%></td>
                                             <td style="text-align: center;"><%# Eval("Numero")%></td>
                                             <td style="text-align: left;"><%# Eval("Concepto")%></td>
                                             <td style="text-align: center;"><%# Eval("Codigo")%></td>

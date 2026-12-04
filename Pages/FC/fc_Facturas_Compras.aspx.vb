@@ -103,7 +103,7 @@ Partial Public Class fc_Facturas_Compras
 
                 If dat IsNot Nothing Then
                     tbIdCompra.Text = dat.IdCompra
-                    tbFecCompra.Text = ClsFunciones.ParseFecha(dat.FecCompra).ToString("dd/MM/yyyy")
+                    tbFecCompra.Text = ClsFunciones.ParseFecha(dat.FecCompra).ToString("yyyy-MM-dd")
                     uc_FichasAll.SelectedValue = dat.IdFicha
                     tbIdFicha.Text = dat.IdFicha
                     uc_Choferes.SelectedValue = dat.IdChofer
@@ -349,7 +349,7 @@ Partial Public Class fc_Facturas_Compras
         divListado.Visible = False
         divFormulario.Visible = True
 
-        tbFecCompra.Text = Format(Today.Date, "dd/MM/yyyy")
+        tbFecCompra.Text = Format(Today.Date, "yyyy-MM-dd")
         Dim Modulo As String = "COMPRA"
         Dim fecha As Date = CDate(tbFecCompra.Text)
         tbIdCompra.Text = Class_Consultas.Secuencia(pCompania, Modulo, fecha, Class_Seccion.Usuario).ToString()

@@ -137,7 +137,7 @@ Partial Public Class fc_Compras_Partes
                 If dat IsNot Nothing Then
                     tbId.Text = dat.Id.ToString()
                     tbNumCompra.Text = dat.NumCompra.ToString()
-                    tbFecCompra.Text = ClsFunciones.ParseFecha(dat.FecCompra).ToString("dd/MM/yyyy")
+                    tbFecCompra.Text = ClsFunciones.ParseFecha(dat.FecCompra).ToString("yyyy-MM-dd")
                     tbImporte.Text = CDbl(dat.Importe).ToString("n")
                     ' divFormulario esta invisible en este punto del postback (se hace visible
                     ' despues, en rpt_ComprasCab_ItemCommand), y ASP.NET no dispara el Load de
@@ -286,10 +286,17 @@ Partial Public Class fc_Compras_Partes
             Dim pImporte As Decimal = ListaDetalle.Sum(Function(x) x.Importe)
 
             Using db = DbConnectionFactory.CrearConexion()
+            Using tran = db.BeginTransaction()
+                ' Numero definitivo: se genera aqui, en la misma transaccion, para no saltar la secuencia
+                If pId = 0 Then
+                    pNumCompra = Class_Consultas.Secuencia(db, tran, pCompania, "COMPRA", pFecCompra, Class_Seccion.Usuario)
+                    tbNumCompra.Text = pNumCompra.ToString()
+                End If
+
                 ' ComprasCab no tiene FK a Suplidores: guarda nombre/direccion/telefono como texto
                 ' (snapshot al momento de la compra), tal como lo espera sp_ComprasCab_mant.
                 Dim sup = db.QueryFirstOrDefault(Of dtoSuplidoresEdit)("EXEC sp_Suplidores_edit @Id",
-                                                 New With {.Id = pIdSuplidor})
+                                                 New With {.Id = pIdSuplidor}, tran)
 
                 db.Execute("EXEC sp_ComprasCab_mant @Id, @NumCompra, @FecCompra, @IdCompania, @Suplidor, @SuplidorDir, @SuplidorTel, @Importe, @Estado",
                            New With {.Id = pId,
@@ -300,34 +307,36 @@ Partial Public Class fc_Compras_Partes
                                      .SuplidorDir = If(sup IsNot Nothing, sup.direccion, ""),
                                      .SuplidorTel = If(sup IsNot Nothing, sup.Telefono, ""),
                                      .Importe = pImporte,
-                                     .Estado = "A"})
+                                     .Estado = "A"}, tran)
 
                 Dim newId As Integer = pId
                 If newId = 0 Then
                     newId = db.ExecuteScalar(Of Integer)(
                         "SELECT ISNULL(MAX(Id), 0) FROM ComprasCab WHERE IdCompania = @IdCompania AND NumCompra = @NumCompra",
-                        New With {.IdCompania = pCompania, .NumCompra = pNumCompra})
+                        New With {.IdCompania = pCompania, .NumCompra = pNumCompra}, tran)
                 End If
 
                 For Each old In ListaDetalleOriginal
                     db.Execute("EXEC sp_ComprasDet_est @IdCompania, @Id, @Estado",
-                               New With {.IdCompania = pCompania, .Id = old.Id, .Estado = "I"})
+                               New With {.IdCompania = pCompania, .Id = old.Id, .Estado = "I"}, tran)
                     db.Execute(
                         "UPDATE Partes SET CantExistente = ISNULL(CantExistente, 0) - @Cantidad WHERE IdCompania = @IdCompania AND IdParte = @IdParte",
-                        New With {.Cantidad = old.Cantidad, .IdCompania = pCompania, .IdParte = old.IdParte})
+                        New With {.Cantidad = old.Cantidad, .IdCompania = pCompania, .IdParte = old.IdParte}, tran)
                 Next
 
                 For Each item In ListaDetalle
                     db.Execute(
                         "EXEC sp_ComprasDet_insert @Id, @IdCompra, @IdParte, @Cantidad, @PrecioUnit, @Importe, @Estado",
                         New With {.Id = 0, .IdCompra = newId, .IdParte = item.IdParte, .Cantidad = item.Cantidad,
-                                  .PrecioUnit = item.Precio, .Importe = item.Importe, .Estado = "A"})
+                                  .PrecioUnit = item.Precio, .Importe = item.Importe, .Estado = "A"}, tran)
                     db.Execute(
                         "UPDATE Partes SET CantExistente = ISNULL(CantExistente, 0) + @Cantidad WHERE IdCompania = @IdCompania AND IdParte = @IdParte",
-                        New With {.Cantidad = item.Cantidad, .IdCompania = pCompania, .IdParte = item.IdParte})
+                        New With {.Cantidad = item.Cantidad, .IdCompania = pCompania, .IdParte = item.IdParte}, tran)
                 Next
 
+                tran.Commit()
                 tbId.Text = newId.ToString()
+            End Using
             End Using
 
             lblMensaje.Text = "Compra guardada correctamente"
@@ -354,11 +363,12 @@ Partial Public Class fc_Compras_Partes
     Sub crearRegistro()
         Disponibles()
         Dim Modulo As String = "COMPRA"
-        tbFecCompra.Text = Format(Today.Date, "dd/MM/yyyy")
+        tbFecCompra.Text = Format(Today.Date, "yyyy-MM-dd")
         Dim fecha As Date = CDate(tbFecCompra.Text)
 
         tbId.Text = ""
-        tbNumCompra.Text = Class_Consultas.Secuencia(pCompania, Modulo, fecha, Class_Seccion.Usuario).ToString()
+        ' Solo muestra el proximo numero; el definitivo se asigna al guardar (dentro de la transaccion)
+        tbNumCompra.Text = Class_Consultas.SecuenciaPeek(pCompania, Modulo, fecha).ToString()
 
         ListaDetalle = New List(Of CompraDetalle)
         ListaDetalleOriginal = New List(Of CompraDetalle)

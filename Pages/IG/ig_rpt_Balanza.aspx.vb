@@ -52,7 +52,7 @@ Partial Public Class ig_rpt_Balanza
         End If
         rptBalanza.DataSource = filas
         rptBalanza.DataBind()
-        lblTitulo.Text = "Del " & tbDesde.Text & " al " & tbHasta.Text
+        lblTitulo.Text = "Del " & ClsFunciones.FechaDMA(tbDesde.Text) & " al " & ClsFunciones.FechaDMA(tbHasta.Text)
         Dim deb As Decimal = filas.Sum(Function(f) f.Debitos)
         Dim cred As Decimal = filas.Sum(Function(f) f.Creditos)
         lblDebitos.Text = deb.ToString("N2")

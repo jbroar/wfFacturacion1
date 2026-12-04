@@ -19,12 +19,12 @@
             <div class="row">
                 <div class="col-xs-3">
                     <label>Desde <span style="color:red">*</span></label>
-                    <asp:TextBox ID="tbFecDesde" runat="server" CssClass="form-control input-sm"
+                    <asp:TextBox ID="tbFecDesde" TextMode="Date" runat="server" CssClass="form-control input-sm"
                         placeholder="dd/MM/yyyy" MaxLength="10" />
                 </div>
                 <div class="col-xs-3">
                     <label>Hasta <span style="color:red">*</span></label>
-                    <asp:TextBox ID="tbFecHasta" runat="server" CssClass="form-control input-sm"
+                    <asp:TextBox ID="tbFecHasta" runat="server" TextMode="Date" CssClass="form-control input-sm"
                         placeholder="dd/MM/yyyy" MaxLength="10" />
                 </div>
                 <div class="col-xs-4">

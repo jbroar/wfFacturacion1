@@ -16,7 +16,7 @@
                 <div class="form-group">
                     <label style="font-size: 12px; font-family: Calibri;" class="col-md-3 col-xs-12 control-label">FECHA</label>
                     <div class="col-md-9 col-xs-12">
-                        <asp:TextBox CssClass="form-control" ID="tbFecFactura" runat="server" AutoPostBack="true"></asp:TextBox>
+                        <asp:TextBox CssClass="form-control" TextMode="Date" ID="tbFecFactura" runat="server" AutoPostBack="true"></asp:TextBox>
                     </div>
                 </div>
             </div>
@@ -136,7 +136,7 @@
                                                     <asp:LinkButton runat="server" ID="lnkSelect" CommandName="select" CommandArgument='<%# Eval("idFactura").ToString + "," + Eval("FecFactura").ToString + "," + Eval("IdFicha").ToString %>'><i class="btn btn-success btn-sm">Editar</i></asp:LinkButton>
                                                 </td>
                                                 <td style="text-align: center;"><%# Eval("IdFactura")%></td>
-                                                <td style="text-align: center;"><%# Eval("FecFactura", "{0:d}")%></td>
+                                                <td style="text-align: center;"><%# Eval("FecFactura", "{0:dd/MM/yyyy}")%></td>
                                                 <td style="text-align: center;"><%# Eval("IdFicha")%></td>
                                                 <td style="text-align: left;"><%# Eval("Apodo")%></td>
                                                 <td style="text-align: right;"><%# Eval("Importe", "{0:c}")%></td>

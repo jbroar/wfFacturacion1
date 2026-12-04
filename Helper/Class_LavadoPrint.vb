@@ -108,7 +108,7 @@ Public Class Class_LavadoPrint
         Dim seq As Integer = 0
         For Each l In lineas
             seq += 1
-            sb.AppendLine("    <tr><td class='text-center'>" & seq & "</td><td>" & l.NumFactura & "</td><td>" & l.FecFactura.ToString("dd/MM/yy") &
+            sb.AppendLine("    <tr><td class='text-center'>" & seq & "</td><td>" & l.NumFactura & "</td><td>" & l.FecFactura.ToString("dd/MM/yyyy") &
                           "</td><td>" & H(l.Placa) & "</td><td class='text-right'>" & l.Cobrado.ToString("N2") & "</td></tr>")
         Next
         sb.AppendLine("  </tbody>")

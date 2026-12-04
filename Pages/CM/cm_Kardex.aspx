@@ -24,12 +24,12 @@
                 </div>
                 <div class="col-xs-2">
                     <label>Desde</label>
-                    <asp:TextBox ID="tbFecDesde" runat="server" CssClass="form-control input-sm"
+                    <asp:TextBox ID="tbFecDesde" TextMode="Date" runat="server" CssClass="form-control input-sm"
                         placeholder="dd/MM/yyyy" MaxLength="10" />
                 </div>
                 <div class="col-xs-2">
                     <label>Hasta</label>
-                    <asp:TextBox ID="tbFecHasta" runat="server" CssClass="form-control input-sm"
+                    <asp:TextBox ID="tbFecHasta" TextMode="Date" runat="server" CssClass="form-control input-sm"
                         placeholder="dd/MM/yyyy" MaxLength="10" />
                 </div>
                 <div class="col-xs-3">
@@ -88,7 +88,7 @@
                 </HeaderTemplate>
                 <ItemTemplate>
                     <tr>
-                        <td><%# Eval("FecMovimiento") %></td>
+                        <td><%# Eval("FecMovimiento", "{0:dd/MM/yyyy}")%></td>
                         <td>
                             <%# If(Eval("Tipo").ToString="ENTRADA",
                                 "<span class=""label label-success"">ENTRADA</span>",

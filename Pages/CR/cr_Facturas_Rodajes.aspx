@@ -57,7 +57,7 @@
                     </div>
                     <label style="font-size:11px; font-family:Calibri;" class="col-md-2 col-xs-12 control-label">FECHA</label>
                     <div class="col-md-3 col-xs-12">
-                        <asp:TextBox CssClass="form-control" ID="tbFecha" runat="server"></asp:TextBox>
+                        <asp:TextBox CssClass="form-control" ID="tbFecha" TextMode="Date" runat="server"></asp:TextBox>
                     </div>
                     <asp:Button ID="btnCrear" runat="server" CssClass="btn btn-success col-md-2" Text="Crear" Visible="true" />
                 </div>
@@ -118,7 +118,7 @@
                                         <td style="text-align: center;">
                                             <asp:Label ID="lblIdFactura" runat="server" Text='<%# Eval("IdFactura", "{0:D6}")%>'></asp:Label></td>
                                         <td style="text-align: center;">
-                                            <asp:Label ID="lblFecFactura" runat="server" Text='<%# Eval("FecFactura", "{0:d}")%>'></asp:Label></td>
+                                            <asp:Label ID="lblFecFactura" runat="server" Text='<%# Eval("FecFactura", "{0:dd/MM/yyyy}")%>'></asp:Label></td>
                                         <td style="text-align: left;">
                                             <asp:Label ID="lblFicha" runat="server" Text='<%# Eval("IdFicha")%>'></asp:Label></td>
                                         <td style="text-align: right;">

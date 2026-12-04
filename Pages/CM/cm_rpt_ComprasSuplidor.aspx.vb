@@ -47,7 +47,7 @@ Partial Public Class cm_rpt_ComprasSuplidor
                 rptResultados.DataSource = lista
                 rptResultados.DataBind()
 
-                lblPeriodo.Text = tbFecDesde.Text & " al " & tbFecHasta.Text
+                lblPeriodo.Text = ClsFunciones.FechaDMA(tbFecDesde.Text) & " al " & ClsFunciones.FechaDMA(tbFecHasta.Text)
                 lblTotalSup.Text = lista.Count.ToString
 
                 ' Grand total

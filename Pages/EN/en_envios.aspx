@@ -66,7 +66,7 @@
                                                             <asp:Label ID="lblIdFactura" runat="server" Text='<%# Eval("IdFactura")%>' Visible="false"></asp:Label>
                                                             <asp:Label ID="lblNumFactura" runat="server" Text='<%# Eval("NumFactura", "{0:D6}")%>'></asp:Label></td>
                                                         <td style="text-align: center;">
-                                                            <asp:Label ID="lblFecFactura" runat="server" Text='<%# Eval("FecFactura", "{0:d}")%>'></asp:Label></td>
+                                                            <asp:Label ID="lblFecFactura" runat="server" Text='<%# Eval("FecFactura", "{0:dd/MM/yyyy}")%>'></asp:Label></td>
                                                         <td style="text-align: left;">
                                                             <asp:Label ID="lblQuienEnvia" runat="server" Text='<%# Eval("QuienEnvia")%>'></asp:Label></td>
                                                         <td style="text-align: left;">
@@ -108,7 +108,7 @@
                                                 <ItemTemplate>
                                                     <tr style="font-size: 12px; font-family: calibri;">
                                                         <td style="text-align: center;"><%# Eval("NumFactura", "{0:D6}")%></td>
-                                                        <td style="text-align: center;"><%# Eval("FecFactura", "{0:d}")%></td>
+                                                        <td style="text-align: center;"><%# Eval("FecFactura", "{0:dd/MM/yyyy}")%></td>
                                                         <td style="text-align: left;"><%# Eval("QuienEnvia")%></td>
                                                         <td style="text-align: left;"><%# Eval("QuienRecibe")%></td>
                                                         <td style="text-align: left;"><%# Eval("DescParadaDestino")%></td>

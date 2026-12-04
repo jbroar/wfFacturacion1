@@ -8,6 +8,17 @@ Partial Public Class fc_Facturas_Combustibles
     Dim pParte As String = "1001"
     Dim pCompania As Integer
 
+    ' True mientras el documento es nuevo: el numero mostrado es tentativo (peek)
+    ' y el definitivo se genera al guardar, dentro de la transaccion.
+    Private Property EsNuevo As Boolean
+        Get
+            Return CBool(If(ViewState("EsNuevo"), False))
+        End Get
+        Set(value As Boolean)
+            ViewState("EsNuevo") = value
+        End Set
+    End Property
+
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         If (Class_Seccion.Compania > 0 And Class_Seccion.Compania < 9999) And Class_Seccion.IdUsuario > 0 Then
             pCompania = Class_Seccion.Compania
@@ -26,7 +37,7 @@ Partial Public Class fc_Facturas_Combustibles
     Private Sub refrescar()
         Try
             If tbFecFactura.Text = Nothing Or tbFecFactura.Text = " " Then
-                tbFecFactura.Text = Today.ToString("dd/MM/yyyy")
+                tbFecFactura.Text = Today.ToString("yyyy-MM-dd")
             End If
 
             Dim fecha As Date = CDate(tbFecFactura.Text) '.ToString("dd/MM/yyyy")
@@ -87,8 +98,10 @@ Partial Public Class fc_Facturas_Combustibles
                                                             .IdParte = pParte})
 
                 If dat IsNot Nothing Then
+                    EsNuevo = False
+                    tbidFactura.ReadOnly = False
                     tbidFactura.Text = dat.IdFactura
-                    tbFecFactura.Text = (pFecFactura).ToString("dd/MM/yyyy")
+                    tbFecFactura.Text = (pFecFactura).ToString("yyyy-MM-dd")
                     uc_FichasAll.SelectedValue = dat.IdFicha
                     uc_Choferes.SelectedValue = dat.IdChofer
                     tbImporte.Text = dat.Importe
@@ -151,6 +164,8 @@ Partial Public Class fc_Facturas_Combustibles
     End Sub
 
     Private Sub mLimpiarCampos()
+        EsNuevo = False
+        tbidFactura.ReadOnly = False
         tbidFactura.Text = Nothing
         tbCantidad.Text = Nothing
         tbPrecio.Text = Nothing
@@ -181,16 +196,13 @@ Partial Public Class fc_Facturas_Combustibles
     End Sub
 
     Protected Sub btnGuardar_Click(sender As Object, e As EventArgs) Handles btnGuardar.Click
-        If tbidFactura.Text = Nothing Then
-            tbidFactura.Text = "0"
-        End If
-        If tbidFactura.Text = "" Then
-            tbidFactura.Text = "0"
-        End If
-        If CInt(tbidFactura.Text) <= "0" Then
-            lblMensaje.Text = "numero de factura debe ser mayor que 0"
-            tbidFactura.Focus()
-            Return
+        If Not EsNuevo Then
+            Dim nroTmp As Integer
+            If Not Integer.TryParse(tbidFactura.Text, nroTmp) OrElse nroTmp <= 0 Then
+                lblMensaje.Text = "numero de factura debe ser mayor que 0"
+                tbidFactura.Focus()
+                Return
+            End If
         End If
         If tbFecFactura.Text = "" Or tbFecFactura.Text = Nothing Then
             lblMensaje.Text = "Fecha incorrecta"
@@ -234,6 +246,12 @@ Partial Public Class fc_Facturas_Combustibles
             Dim fecha As Date = CDate(tbFecFactura.Text)
 
             Using db = DbConnectionFactory.CrearConexion()
+            Using tran = db.BeginTransaction()
+                ' Numero definitivo: se genera aqui, en la misma transaccion, para no saltar la secuencia
+                If EsNuevo Then
+                    tbidFactura.Text = Class_Consultas.Secuencia(db, tran, pCompania, "COMBUSTIBLE", fecha, Class_Seccion.Usuario).ToString()
+                End If
+
                 Dim iRes As Integer = db.ExecuteScalar(Of Integer)(
                         "EXEC sp_Facturas_Mant @Usuario, @Programa, @FechaUdt, @IdCompania, @IdFactura, @FecFactura, @IdFicha, @IdChofer, @Chofer, @IdFichaOrigen, @TipFactura, @FecPago, @Condicion, @Importe, @mora, @cobrado, @Comentario, @Estado, @placa, @lavado, @IdSocioResponsable, @IdBomba, @LecturaBomba",
                         New With {.usuario = Class_Seccion.Usuario,
@@ -259,7 +277,7 @@ Partial Public Class fc_Facturas_Combustibles
                                   .IdSocioResponsable = If(uc_Autoriza.SelectedValue = 0, 0, CInt(uc_Autoriza.SelectedValue)),
                                   .IdBomba = 1,
                                   .LecturaBomba = If(tbLecturaBomba.Text = Nothing OrElse tbLecturaBomba.Text.Trim() = "", CType(DBNull.Value, Object), CDbl(tbLecturaBomba.Text))
-                                 }
+                                 }, tran
                             )
                 '                              .IdSocioResponsable = If(uc_Autoriza.SelectedValue = 0, CType(DBNull.Value, Object), CInt(uc_Autoriza.SelectedValue)),
 
@@ -278,11 +296,12 @@ Partial Public Class fc_Facturas_Combustibles
                                   .Precio = CDbl(tbPrecio.Text),
                                   .Importe = CDbl(tbImporte.Text),
                                   .Estado = "A"
-                                 }
+                                 }, tran
                         )
                 End If
 
                 If iRes <> 0 Then
+                    tran.Rollback()
                     lblMensaje.Text = "Actualizacion factura no realizada"
                     Return False
                 End If
@@ -294,7 +313,7 @@ Partial Public Class fc_Facturas_Combustibles
                     'pRecibo = pRec
                     'End Using
 
-                    Dim pRecibo As Integer = Class_Consultas.Secuencia(pCompania, "RECIBO", fecha, Class_Seccion.Usuario).ToString()
+                    Dim pRecibo As Integer = Class_Consultas.Secuencia(db, tran, pCompania, "RECIBO", fecha, Class_Seccion.Usuario)
 
                     Dim pRes As Integer = db.ExecuteScalar(Of Integer)(
                     "EXEC sp_Recibos_Mant @Usuario, @Programa, @FechaUdt, @IdCompania, @IdRecibo, @FecRecibo, @IdFicha, @TipPago, @Importe, @Comentario, @Estado, @IdAgencia, @IdUsuario",
@@ -310,10 +329,11 @@ Partial Public Class fc_Facturas_Combustibles
                               .Comentario = "Cobro mediane compra al contado",
                               .Estado = "A",
                               .IdAgencia = Class_Seccion.IdAgencia,
-                              .IdUsuario = Class_Seccion.IdUsuario})
+                              .IdUsuario = Class_Seccion.IdUsuario}, tran)
 
 
                     If pRes <> 0 Then
+                        tran.Rollback()
                         lblMensaje.Text = "Actualizacion de recibo no realizada"
                         Return False
                     End If
@@ -334,11 +354,13 @@ Partial Public Class fc_Facturas_Combustibles
                                           .FecFactura = fecha,
                                           .Cobrado = CDbl(tbImporte.Text),
                                           .Estado = "A",
-                                          .TipFactura = pTipFactura})
+                                          .TipFactura = pTipFactura}, tran)
 
                     End If
                 End If
 
+                tran.Commit()
+            End Using
             End Using
 
             Dim htmlBytes As Byte() = Nothing
@@ -430,7 +452,10 @@ Partial Public Class fc_Facturas_Combustibles
         Dim Modulo As String = "COMBUSTIBLE"
         Dim fecha As Date = CDate(tbFecFactura.Text)
 
-        tbidFactura.Text = Class_Consultas.Secuencia(pCompania, "COMBUSTIBLE", fecha, Class_Seccion.Usuario).ToString()
+        ' Solo muestra el proximo numero; el definitivo se asigna al guardar
+        tbidFactura.Text = Class_Consultas.SecuenciaPeek(pCompania, Modulo, fecha).ToString()
+        tbidFactura.ReadOnly = True
+        EsNuevo = True
 
         lblEstado.Text = "(NUEVO)"
         lblEstado.ForeColor = Drawing.Color.Blue

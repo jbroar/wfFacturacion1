@@ -12,7 +12,7 @@
             <div class="form-group">
                 <label style="font-size:11px; font-family:Calibri;" class="col-md-2 col-xs-12 control-label">FECHA</label>
                 <div class="col-md-3 col-xs-12">
-                    <asp:TextBox ID="tbFecha" runat="server" CssClass="form-control"></asp:TextBox>
+                    <asp:TextBox ID="tbFecha" TextMode="Date" runat="server" CssClass="form-control"></asp:TextBox>
                 </div>
             </div>
             <div class="form-group">

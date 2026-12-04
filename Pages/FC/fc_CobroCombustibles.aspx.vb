@@ -7,6 +7,17 @@ Partial Public Class fc_CobroCombustibles
     Dim pTipFactura As Integer = 1
     Dim pCompania As Integer
 
+    ' True mientras el recibo es nuevo: el numero mostrado es tentativo (peek)
+    ' y el definitivo se genera al guardar, dentro de la transaccion.
+    Private Property EsNuevo As Boolean
+        Get
+            Return CBool(If(ViewState("EsNuevo"), False))
+        End Get
+        Set(value As Boolean)
+            ViewState("EsNuevo") = value
+        End Set
+    End Property
+
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         If (Class_Seccion.Compania > 0 And Class_Seccion.Compania < 9999) And Class_Seccion.IdUsuario > 0 Then
             pCompania = Class_Seccion.Compania
@@ -73,7 +84,9 @@ Partial Public Class fc_CobroCombustibles
 
                 Dim Modulo As String = "RECIBO"
                 Dim fecha As Date = CDate(tbFecha.Text)
-                tbRecibo.Text = Class_Consultas.Secuencia(pCompania, "RECIBO", fecha, Class_Seccion.Usuario).ToString()
+                tbRecibo.Text = Class_Consultas.SecuenciaPeek(pCompania, "RECIBO", fecha).ToString()
+                tbRecibo.ReadOnly = True
+                EsNuevo = True
 
                 Dim Pad = db.Query(Of dtoFactFichasEdit)("EXEC sp_FactFichas_list @IdCompania, @IdFicha, @TipFactura",
                                    New With {.IdCompania = pCompania, .IdFicha = pFicha.Trim(), .TipFactura = pTipFactura}).ToList()
@@ -238,6 +251,11 @@ Partial Public Class fc_CobroCombustibles
 
         Try
             Using db = DbConnectionFactory.CrearConexion()
+            Using tran = db.BeginTransaction()
+                If EsNuevo Then
+                    tbRecibo.Text = Class_Consultas.Secuencia(db, tran, pCompania, "RECIBO", Fecha, Class_Seccion.Usuario).ToString()
+                    Recibo = CInt(tbRecibo.Text)
+                End If
                 Dim iRes As Integer = db.ExecuteScalar(Of Integer)(
                     "EXEC sp_Recibos_Mant @Usuario=@usuario, @Programa=@Programa, @FechaUdt=@FechaUdt, @IdCompania=@IdCompania, @idRecibo=@IdRecibo, @FecRecibo=@FecRecibo, @IdFicha=@IdFicha, @TipPago=@TipPago, @Importe=@Importe, @Comentario=@Comentario, @Estado=@Estado, @IdAgencia=@IdAgencia, @IdUsuario=@IdUsuario",
                     New With {.Usuario = Class_Seccion.Usuario,
@@ -252,10 +270,11 @@ Partial Public Class fc_CobroCombustibles
                               .TipPago = pTipFactura,
                               .Estado = "A",
                               .IdAgencia = Class_Seccion.IdAgencia,
-                              .IdUsuario = Class_Seccion.IdUsuario})
+                              .IdUsuario = Class_Seccion.IdUsuario}, tran)
 
                 If iRes <> 0 Then
                     lblMensaje.Text = "Actualizacion no realizada"
+                    tran.Rollback()
                     Return False
                 End If
 
@@ -279,8 +298,10 @@ Partial Public Class fc_CobroCombustibles
                                   .Cobrado = pImporte,
                                   .Estado = "A",
                                   .TipFactura = pTipFactura
-                                  })
+                                  }, tran)
                 Next
+                tran.Commit()
+            End Using
             End Using
         Catch ex As Exception
             lblMensaje.Text = pPrograma & "/Mantenimiento. Error: " & ex.Message & " " & tbRecibo.Text

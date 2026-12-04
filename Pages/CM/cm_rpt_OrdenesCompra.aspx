@@ -24,7 +24,7 @@
                 </div>
                 <div class="col-xs-2">
                     <label>Hasta <span style="color:red">*</span></label>
-                    <asp:TextBox ID="tbFecHasta" runat="server" CssClass="form-control input-sm"
+                    <asp:TextBox ID="tbFecHasta" TextMode="Date" runat="server" CssClass="form-control input-sm"
                         placeholder="dd/MM/yyyy" MaxLength="10" />
                 </div>
                 <div class="col-xs-3">
@@ -75,8 +75,8 @@
                 <ItemTemplate>
                     <tr>
                         <td><%# Eval("NumOrden") %></td>
-                        <td><%# Eval("FecOrden") %></td>
-                        <td><%# Eval("FecVencimiento") %></td>
+                        <td><%# Eval("FecOrden", "{0:dd/MM/yyyy}")%></td>
+                        <td><%# Eval("FecVencimiento", "{0:dd/MM/yyyy}")%></td>
                         <td><%# Eval("Suplidor") %></td>
                         <td class="text-right"><%# CDec(Eval("SubTotal")).ToString("N2") %></td>
                         <td class="text-right"><%# CDec(Eval("TotalITBIS")).ToString("N2") %></td>

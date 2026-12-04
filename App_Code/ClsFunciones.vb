@@ -9,6 +9,18 @@ Public Class ClsFunciones
     Public Const fFecNula As String = "2999-12-31"
     Public Const fFecCambCesantia As String = "1992-06-17"
 
+    ' Presenta al usuario el texto de un <input type=date> (yyyy-MM-dd) como dd/MM/yyyy.
+    ' Acepta tambien dd/MM/yyyy. Si no es una fecha reconocible, devuelve el texto tal cual.
+    Public Shared Function FechaDMA(s As String) As String
+        If String.IsNullOrWhiteSpace(s) Then Return ""
+        Dim d As Date
+        Dim ci = System.Globalization.CultureInfo.InvariantCulture
+        If Date.TryParseExact(s.Trim(), New String() {"yyyy-MM-dd", "dd/MM/yyyy"}, ci, System.Globalization.DateTimeStyles.None, d) Then
+            Return d.ToString("dd/MM/yyyy", ci)
+        End If
+        Return s
+    End Function
+
     ' El sitio corre con culture="es-DO" (dd/MM/yyyy), pero las fechas que
     ' llegan de la base de datos vienen como cadena en formato invariante
     ' (MM/dd/yyyy). Parsear esas cadenas con CDate/Format directo falla o

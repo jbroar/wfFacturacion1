@@ -392,7 +392,7 @@ Public Class Class_POSPrint
         Dim total As Decimal = 0
         For Each d In detalle
             Dim fec As String = ""
-            If d.FecFactura.HasValue Then fec = d.FecFactura.Value.ToString("dd/MM/yy")
+            If d.FecFactura.HasValue Then fec = d.FecFactura.Value.ToString("dd/MM/yyyy")
             l.Add(d.Seq.ToString().PadLeft(3) & " " &
                   d.IdFactura.ToString("D6") & "   " &
                   fec.PadRight(10) & "    " &
@@ -979,7 +979,7 @@ Public Class Class_POSPrint
         sb.AppendLine("  <tbody>")
         For Each f In facturas
             sb.AppendLine("    <tr><td>" & enc(f.IdFicha) & "</td><td>" & f.IdFactura.ToString("D6") & "</td><td>" &
-                          If(f.FecFactura.HasValue, f.FecFactura.Value.ToString("dd/MM/yy"), "") & "</td>" &
+                          If(f.FecFactura.HasValue, f.FecFactura.Value.ToString("dd/MM/yyyy"), "") & "</td>" &
                           If(conTipo, "<td>" & DescTipoFactura(f.TipFactura) & "</td>", "") & "<td class='text-right'>" &
                           f.Importe.ToString("N2") & "</td></tr>")
             total += f.Importe
@@ -1007,7 +1007,7 @@ Public Class Class_POSPrint
             Dim dl As New ReciboDetLine()
             dl.Seq = d.Seq
             dl.IdFactura = d.IdFactura
-            dl.FecFactura = If(d.FecFactura.HasValue, d.FecFactura.Value.ToString("dd/MM/yy"), "")
+            dl.FecFactura = If(d.FecFactura.HasValue, d.FecFactura.Value.ToString("dd/MM/yyyy"), "")
             dl.Tipo = DescTipoFactura(d.TipFactura)
             dl.Cobrado = d.Cobrado
             det.Add(dl)
@@ -1030,7 +1030,7 @@ Public Class Class_POSPrint
             Dim dl As New ReciboDetLine()
             dl.Seq = d.Seq
             dl.IdFactura = d.IdFactura
-            dl.FecFactura = If(d.FecFactura.HasValue, d.FecFactura.Value.ToString("dd/MM/yy"), "")
+            dl.FecFactura = If(d.FecFactura.HasValue, d.FecFactura.Value.ToString("dd/MM/yyyy"), "")
             dl.Tipo = DescTipoFactura(d.TipFactura)
             dl.Cobrado = d.Cobrado
             det.Add(dl)

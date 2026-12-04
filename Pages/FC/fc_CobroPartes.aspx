@@ -138,7 +138,7 @@
                                                 <td style="text-align: center;">
                                                     <asp:Label ID="lblIdFactura" runat="server" Text='<%# Eval("IdFactura", "{0:D6}")%>'></asp:Label></td>
                                                 <td style="text-align: center;">
-                                                    <asp:Label ID="lblFecFactura" runat="server" Text='<%# Eval("FecFactura", "{0:d}")%>'></asp:Label></td>
+                                                    <asp:Label ID="lblFecFactura" runat="server" Text='<%# Eval("FecFactura", "{0:dd/MM/yyyy}")%>'></asp:Label></td>
                                                 <td style="text-align: left;">
                                                     <asp:Label ID="lblChofer" runat="server" Text='<%# Eval("Chofer")%>'></asp:Label></td>
                                                 <td style="text-align: right;">
@@ -181,7 +181,7 @@
                                                         <td style="text-align: center;">
                                                             <asp:Label ID="lblIdFactura" runat="server" Text='<%# Eval("IdFactura", "{0:D6}")%>'></asp:Label></td>
                                                         <td style="text-align: center;">
-                                                            <asp:Label ID="lblFecFactura" runat="server" Text='<%# Eval("FecFactura", "{0:d}")%>'></asp:Label></td>
+                                                            <asp:Label ID="lblFecFactura" runat="server" Text='<%# Eval("FecFactura", "{0:dd/MM/yyyy}")%>'></asp:Label></td>
                                                         <td style="text-align: center;">
                                                             <asp:Label ID="lblChofer" runat="server" Text='<%# Eval("Chofer")%>'></asp:Label></td>
                                                         <td style="text-align: right;">

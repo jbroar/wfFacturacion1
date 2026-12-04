@@ -58,7 +58,7 @@ Partial Public Class fc_Medidas
                     tbNoTanque.Text = dat.NoTanque
                     tbMedidaTanque.Text = dat.MedidaTanque
                     uc_TipCombustibles.SelectedValue = dat.TipCombustible
-                    tbFecMedida.Text = ClsFunciones.ParseFecha(dat.FecMedida).ToString("dd/MM/yyyy")
+                    tbFecMedida.Text = ClsFunciones.ParseFecha(dat.FecMedida).ToString("yyyy-MM-dd")
                     tbBombaIni.Text = dat.BombaIni
                     tbBombaFin.Text = dat.BombaFin
                     tbTanqueIni.Text = dat.TanqueIni

@@ -23,7 +23,7 @@ Partial Public Class fc_rpt_InformeDeuda
     Private Sub refrescar()
         divFormulario.Visible = True
         divReporte.Visible = False
-        tbFecha.Text = Today.Date.ToString("dd/MM/yyyy")
+        tbFecha.Text = Today.Date.ToString("yyyy-MM-dd")
         uc_SociosId.Focus()
     End Sub
 

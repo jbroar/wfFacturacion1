@@ -24,7 +24,7 @@ Partial Public Class cr_rpt_CobrosDia
         divFormulario.Visible = True
         divReporte.Visible = False
         btnProcesar.Visible = True
-        tbFecRecibo.Text = Today.Date.ToString("dd/MM/yyyy")
+        tbFecRecibo.Text = Today.Date.ToString("yyyy-MM-dd")
         tbFecRecibo.Focus()
     End Sub
 

@@ -42,7 +42,7 @@ Partial Class en_EnviosFac
             End Using
 
             mLimpiarCampos()
-            tbFecFactura.Text = Format(Today.Date, "dd/MM/yyyy")
+            tbFecFactura.Text = Format(Today.Date, "yyyy-MM-dd")
             tbTipFactura.Text = TipFactura
 
             divListado.Visible = True
@@ -83,7 +83,7 @@ Partial Class en_EnviosFac
 
             tbIdEnvioFac.Text = dat.IdFactura
             tbNumFactura.Text = dat.NumFactura
-            tbFecFactura.Text = Format(dat.FecFactura, "dd/MM/yyyy")
+            tbFecFactura.Text = Format(dat.FecFactura, "yyyy-MM-dd")
 
             tbImporte.Text = dat.Importe
             tbIdAgencia.Text = dat.IdAgencia
@@ -175,10 +175,11 @@ Partial Class en_EnviosFac
     Private Sub mLimpiarCampos()
 
         Dim Modulo As String = "ENVIOFAC"
-        tbFecFactura.Text = Format(Today.Date, "dd/MM/yyyy")
+        tbFecFactura.Text = Format(Today.Date, "yyyy-MM-dd")
         Dim fecha As Date = tbFecFactura.Text
 
-        tbNumFactura.Text = Class_Consultas.Secuencia(pCompania, Modulo, fecha, Class_Seccion.Usuario).ToString()
+        ' Solo muestra el proximo numero; el definitivo se asigna al guardar (dentro de la transaccion)
+        tbNumFactura.Text = Class_Consultas.SecuenciaPeek(pCompania, Modulo, fecha).ToString()
 
         tbIdEnvioFac.Text = Nothing
         tbFecFactura.ReadOnly = False
@@ -269,6 +270,12 @@ Partial Class en_EnviosFac
         Try
             Dim pIdFactura As Integer
             Using db = DbConnectionFactory.CrearConexion()
+            Using tran = db.BeginTransaction()
+                ' Numero definitivo: se genera aqui, en la misma transaccion, para no saltar la secuencia
+                If pEsNuevo Then
+                    tbNumFactura.Text = Class_Consultas.Secuencia(db, tran, pCompania, "ENVIOFAC", CDate(tbFecFactura.Text), Class_Seccion.Usuario).ToString()
+                End If
+
                 pIdFactura = db.ExecuteScalar(Of Integer)(
                     "EXEC sp_env_Facturas_Mant @IdFactura, @NumFactura, @FecFactura, @IdCompania, @TipFactura, @Importe, @IdAgencia, @IdAgenciaDestino, @QuienEnvia, @Cedula, @TelEnvia, @QuienRecibe, @TelRecibe, @CedulaRecibe, @Pagado, @Comentario, @Estado, @EstadoEnvio, @IdUsuario",
                     New With {.IdFactura = CInt(If(tbIdEnvioFac.Text = "", "0", tbIdEnvioFac.Text)),
@@ -289,7 +296,9 @@ Partial Class en_EnviosFac
                               .Comentario = tbComentario.Text,
                               .Estado = "A",
                               .EstadoEnvio = uc_EstadoEnvio.SelectedValue,
-                              .IdUsuario = Class_Seccion.IdUsuario})
+                              .IdUsuario = Class_Seccion.IdUsuario}, tran)
+                tran.Commit()
+            End Using
             End Using
 
             If pEsNuevo Then

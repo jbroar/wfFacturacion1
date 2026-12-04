@@ -14,7 +14,7 @@ Partial Public Class cm_rpt_OrdenesCompra
 
         If Not Page.IsPostBack Then
             tbFecDesde.Text = Format(New Date(Today.Year, Today.Month, 1), "dd/MM/yyyy")
-            tbFecHasta.Text = Format(Today.Date, "dd/MM/yyyy")
+            tbFecHasta.Text = Format(Today.Date, "yyyy-MM-dd")
         End If
         lblMensaje.Text = Nothing
     End Sub
@@ -48,7 +48,7 @@ Partial Public Class cm_rpt_OrdenesCompra
                 rptResultados.DataSource = lista
                 rptResultados.DataBind()
 
-                lblPeriodo.Text = tbFecDesde.Text & " al " & tbFecHasta.Text
+                lblPeriodo.Text = ClsFunciones.FechaDMA(tbFecDesde.Text) & " al " & ClsFunciones.FechaDMA(tbFecHasta.Text)
                 lblTotalOrdenes.Text = lista.Count.ToString
 
                 Dim grandTotal = lista.Sum(Function(x) x.Total)

@@ -13,102 +13,102 @@ Option Explicit On
 
 Partial Public Class fc_rpt_InformeDeuda
 
-    '''<summary>
-    '''divFormulario control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents divFormulario As Global.System.Web.UI.HtmlControls.HtmlGenericControl
+	'''<summary>
+	'''divFormulario control.
+	'''</summary>
+	'''<remarks>
+	'''Auto-generated field.
+	'''To modify move field declaration from designer file to code-behind file.
+	'''</remarks>
+	Protected WithEvents divFormulario As Global.System.Web.UI.HtmlControls.HtmlGenericControl
 
-    '''<summary>
-    '''uc_SociosId control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents uc_SociosId As uc_SociosId
+	'''<summary>
+	'''uc_SociosId control.
+	'''</summary>
+	'''<remarks>
+	'''Auto-generated field.
+	'''To modify move field declaration from designer file to code-behind file.
+	'''</remarks>
+	Protected WithEvents uc_SociosId As Global.wfFacturacion.uc_SociosId
 
-    '''<summary>
-    '''uc_SociosId1 control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents uc_SociosId1 As uc_SociosId
+	'''<summary>
+	'''uc_SociosId1 control.
+	'''</summary>
+	'''<remarks>
+	'''Auto-generated field.
+	'''To modify move field declaration from designer file to code-behind file.
+	'''</remarks>
+	Protected WithEvents uc_SociosId1 As Global.wfFacturacion.uc_SociosId
 
-    '''<summary>
-    '''tbFecha control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents tbFecha As Global.System.Web.UI.WebControls.TextBox
+	'''<summary>
+	'''tbFecha control.
+	'''</summary>
+	'''<remarks>
+	'''Auto-generated field.
+	'''To modify move field declaration from designer file to code-behind file.
+	'''</remarks>
+	Protected WithEvents tbFecha As Global.System.Web.UI.WebControls.TextBox
 
-    '''<summary>
-    '''btnListar control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents btnListar As Global.System.Web.UI.WebControls.Button
+	'''<summary>
+	'''btnListar control.
+	'''</summary>
+	'''<remarks>
+	'''Auto-generated field.
+	'''To modify move field declaration from designer file to code-behind file.
+	'''</remarks>
+	Protected WithEvents btnListar As Global.System.Web.UI.WebControls.Button
 
-    '''<summary>
-    '''btnSalir control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents btnSalir As Global.System.Web.UI.WebControls.Button
+	'''<summary>
+	'''btnSalir control.
+	'''</summary>
+	'''<remarks>
+	'''Auto-generated field.
+	'''To modify move field declaration from designer file to code-behind file.
+	'''</remarks>
+	Protected WithEvents btnSalir As Global.System.Web.UI.WebControls.Button
 
-    '''<summary>
-    '''divReporte control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents divReporte As Global.System.Web.UI.HtmlControls.HtmlGenericControl
+	'''<summary>
+	'''divReporte control.
+	'''</summary>
+	'''<remarks>
+	'''Auto-generated field.
+	'''To modify move field declaration from designer file to code-behind file.
+	'''</remarks>
+	Protected WithEvents divReporte As Global.System.Web.UI.HtmlControls.HtmlGenericControl
 
-    '''<summary>
-    '''ReportViewer1 control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ReportViewer1 As Global.Microsoft.Reporting.WebForms.ReportViewer
+	'''<summary>
+	'''ReportViewer1 control.
+	'''</summary>
+	'''<remarks>
+	'''Auto-generated field.
+	'''To modify move field declaration from designer file to code-behind file.
+	'''</remarks>
+	Protected WithEvents ReportViewer1 As Global.Microsoft.Reporting.WebForms.ReportViewer
 
-    '''<summary>
-    '''btnRegresar control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents btnRegresar As Global.System.Web.UI.WebControls.Button
+	'''<summary>
+	'''btnRegresar control.
+	'''</summary>
+	'''<remarks>
+	'''Auto-generated field.
+	'''To modify move field declaration from designer file to code-behind file.
+	'''</remarks>
+	Protected WithEvents btnRegresar As Global.System.Web.UI.WebControls.Button
 
-    '''<summary>
-    '''pnlMensaje control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents pnlMensaje As Global.System.Web.UI.WebControls.Panel
+	'''<summary>
+	'''pnlMensaje control.
+	'''</summary>
+	'''<remarks>
+	'''Auto-generated field.
+	'''To modify move field declaration from designer file to code-behind file.
+	'''</remarks>
+	Protected WithEvents pnlMensaje As Global.System.Web.UI.WebControls.Panel
 
-    '''<summary>
-    '''lblMensaje control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents lblMensaje As Global.System.Web.UI.WebControls.Label
+	'''<summary>
+	'''lblMensaje control.
+	'''</summary>
+	'''<remarks>
+	'''Auto-generated field.
+	'''To modify move field declaration from designer file to code-behind file.
+	'''</remarks>
+	Protected WithEvents lblMensaje As Global.System.Web.UI.WebControls.Label
 End Class

@@ -139,7 +139,7 @@ Partial Public Class cm_VentaProductos
                     tbIdVenta.Text = dat.IdVenta
                     tbNumVenta.Text = dat.NumVenta
                     tbCliente.Text = dat.Cliente
-                    tbFecVenta.Text = If(dat.FecVenta <> "", CDate(dat.FecVenta).ToString("dd/MM/yyyy"), "")
+                    tbFecVenta.Text = If(dat.FecVenta <> "", CDate(dat.FecVenta).ToString("yyyy-MM-dd"), "")
                     tbObservacion.Text = dat.Observacion
                     lblEstado.Text = dat.Estado
 
@@ -509,7 +509,7 @@ Partial Public Class cm_VentaProductos
         MostrarOpc = True
 
         tbIdVenta.Text = "0"
-        tbFecVenta.Text = Format(Today.Date, "dd/MM/yyyy")
+        tbFecVenta.Text = Format(Today.Date, "yyyy-MM-dd")
         lblEstado.Text = "(NUEVA)"
         lblEstado.ForeColor = Drawing.Color.DarkOrange
         lblEstado.Font.Bold = True

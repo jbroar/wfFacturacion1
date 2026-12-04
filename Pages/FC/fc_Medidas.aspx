@@ -58,7 +58,7 @@
                                         <td style="text-align: center;"><%# Eval("IdMedida")%></td>
                                         <td style="text-align: center;"><%# Eval("NoTanque")%></td>
                                         <td style="text-align: center;"><%# Eval("MedidaTanque")%></td>
-                                        <td style="text-align: center;"><%# Eval("FecMedida")%></td>
+                                        <td style="text-align: center;"><%# Eval("FecMedida", "{0:dd/MM/yyyy}")%></td>
                                         <td style="text-align: center;"><%# Eval("Combustible")%></td>
                                         <td style="text-align: center;"><%# Eval("BombaIni")%></td>
                                         <td style="text-align: center;"><%# Eval("BombaFin")%></td>
@@ -109,7 +109,7 @@
                         <div class="form-group">
                             <label style="font-size: 12px; font-family: Calibri;" class="col-md-3 col-xs-12 control-label">FECHA MEDIDA</label>
                             <div class="col-md-9 col-xs-12">
-                                <asp:TextBox CssClass="form-control" ID="tbFecMedida" runat="server"></asp:TextBox>
+                                <asp:TextBox CssClass="form-control" TextMode="Date" ID="tbFecMedida" runat="server"></asp:TextBox>
                             </div>
                         </div>
                         <div class="form-group">

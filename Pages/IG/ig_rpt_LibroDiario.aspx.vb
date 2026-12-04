@@ -52,7 +52,7 @@ Partial Public Class ig_rpt_LibroDiario
         End If
         rptLibro.DataSource = filas
         rptLibro.DataBind()
-        lblTitulo.Text = "Del " & tbDesde.Text & " al " & tbHasta.Text
+        lblTitulo.Text = "Del " & ClsFunciones.FechaDMA(tbDesde.Text) & " al " & ClsFunciones.FechaDMA(tbHasta.Text)
         Dim vigentes = filas.Where(Function(f) f.Estado.Trim() <> "X")
         lblDebito.Text = vigentes.Sum(Function(f) f.Debito).ToString("N2")
         lblCredito.Text = vigentes.Sum(Function(f) f.Credito).ToString("N2")

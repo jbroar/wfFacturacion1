@@ -104,7 +104,8 @@ Partial Public Class en_envios
     Private Sub mLimpiarCampos()
         tbFecha.Text = Format(Today.Date, "dd/MM/yyyy")
         Dim fecha As Date = tbFecha.Text
-        tbNumEnvio.Text = Class_Consultas.Secuencia(pCompania, "ENVIO", fecha, Class_Seccion.Usuario).ToString()
+        ' Solo muestra el proximo numero; el definitivo se asigna al guardar (dentro de la transaccion)
+        tbNumEnvio.Text = Class_Consultas.SecuenciaPeek(pCompania, "ENVIO", fecha).ToString()
 
         tbImporte.Text = Nothing
         tbPagoChofer.Text = Nothing
@@ -144,6 +145,10 @@ Partial Public Class en_envios
 
         Try
             Using db = DbConnectionFactory.CrearConexion()
+            Using tran = db.BeginTransaction()
+                ' Numero definitivo: se genera aqui, en la misma transaccion, para no saltar la secuencia
+                tbNumEnvio.Text = Class_Consultas.Secuencia(db, tran, pCompania, "ENVIO", Today.Date, Class_Seccion.Usuario).ToString()
+
                 pIdEnvio = db.ExecuteScalar(Of Integer)(
                     "EXEC sp_envEnvios_Mant @IdEnvio, @NumEnvio, @Fecha, @IdCompania, @IdFicha, @IdChofer, @Importe, @PagoChofer, @IdAgencia, @Estado",
                     New With {.IdEnvio = 0,
@@ -155,13 +160,16 @@ Partial Public Class en_envios
                               .Importe = CDec(tbImporte.Text),
                               .PagoChofer = pPagoChofer,
                               .IdAgencia = Class_Seccion.IdAgencia,
-                              .Estado = "A"})
+                              .Estado = "A"}, tran)
 
                 For Each r As RepeaterItem In rpt_EnviosSel.Items
                     Dim pIdFactura As Integer = CType(r.FindControl("lblIdFactura"), Label).Text
                     db.Execute("EXEC sp_envEnviosDetalle_Mant @IdEnvio, @IdFactura, @Estado",
-                               New With {.IdEnvio = pIdEnvio, .IdFactura = pIdFactura, .Estado = "A"})
+                               New With {.IdEnvio = pIdEnvio, .IdFactura = pIdFactura, .Estado = "A"}, tran)
                 Next
+
+                tran.Commit()
+            End Using
             End Using
 
         Catch ex As Exception

@@ -6,6 +6,17 @@ Partial Public Class fc_Compras
     Dim pPrograma As String = "fc_Compras.aspx"
     Dim pCompania As Integer
 
+    ' True mientras el documento es nuevo: el numero mostrado es tentativo (peek)
+    ' y el definitivo se genera al guardar, dentro de la transaccion.
+    Private Property EsNuevo As Boolean
+        Get
+            Return CBool(If(ViewState("EsNuevo"), False))
+        End Get
+        Set(value As Boolean)
+            ViewState("EsNuevo") = value
+        End Set
+    End Property
+
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         If (Class_Seccion.Compania > 0 And Class_Seccion.Compania < 9999) And Class_Seccion.IdUsuario > 0 Then
             pCompania = Class_Seccion.Compania
@@ -53,10 +64,12 @@ Partial Public Class fc_Compras
                 Dim dat = db.QueryFirstOrDefault(Of dtoComprasEdit)("EXEC sp_Compras_edit @IdCompania, @IdCompra, @FecCompra",
                                                  New With {.IdCompania = pCompania, .IdCompra = pIdCompra, .FecCompra = ClsFunciones.ParseFecha(pFecCompra)})
                 If dat IsNot Nothing Then
+                    EsNuevo = False
+                    tbIdCompra.ReadOnly = False
                     tbIdCompra.Text = dat.IdCompra
-                    tbFecCompra.Text = ClsFunciones.ParseFecha(dat.FecCompra).ToString("dd/MM/yyyy")
+                    tbFecCompra.Text = ClsFunciones.ParseFecha(dat.FecCompra).ToString("yyyy-MM-dd")
                     tbIdFactura.Text = dat.IdFactura
-                    tbFecFactura.Text = ClsFunciones.ParseFecha(dat.FecFactura).ToString("dd/MM/yyyy")
+                    tbFecFactura.Text = ClsFunciones.ParseFecha(dat.FecFactura).ToString("yyyy-MM-dd")
                     tbSuplidor.Text = dat.Suplidor
                     uc_Partes.SelectedValue = dat.IdParte
                     tbCantidad.Text = dat.Cantidad
@@ -120,6 +133,8 @@ Partial Public Class fc_Compras
     End Sub
 
     Private Sub mLimpiarCampos()
+        EsNuevo = False
+        tbIdCompra.ReadOnly = False
         tbIdCompra.Text = Nothing
         tbFecCompra.Text = Nothing
         tbIdFactura.Text = Nothing
@@ -161,9 +176,15 @@ Partial Public Class fc_Compras
             Dim fecCompra As Date = CDate(tbFecCompra.Text)
             Dim fecFactura As Date = CDate(tbFecFactura.Text)
             Using db = DbConnectionFactory.CrearConexion()
+            Using tran = db.BeginTransaction()
+                ' Numero definitivo: se genera aqui, en la misma transaccion, para no saltar la secuencia
+                If EsNuevo Then
+                    tbIdCompra.Text = Class_Consultas.Secuencia(db, tran, pCompania, "COMPRA", fecCompra, Class_Seccion.Usuario).ToString()
+                End If
+
                 Dim existe As Integer = db.ExecuteScalar(Of Integer)(
                     "EXEC sp_Compras_exist @IdCompania, @IdCompra, @FecCompra",
-                    New With {.IdCompania = pCompania, .IdCompra = tbIdCompra.Text, .FecCompra = fecCompra})
+                    New With {.IdCompania = pCompania, .IdCompra = tbIdCompra.Text, .FecCompra = fecCompra}, tran)
 
                 Dim iRes As Integer
                 If existe = 0 Then
@@ -173,7 +194,7 @@ Partial Public Class fc_Compras
                                   .FecCompra = fecCompra, .IdFactura = tbIdFactura.Text,
                                   .FecFactura = fecFactura, .Suplidor = tbSuplidor.Text,
                                   .IdParte = uc_Partes.SelectedValue, .Cantidad = tbCantidad.Text,
-                                  .PrecioCompra = tbPrecioCompra.Text, .Estado = "A"})
+                                  .PrecioCompra = tbPrecioCompra.Text, .Estado = "A"}, tran)
                 Else
                     iRes = db.ExecuteScalar(Of Integer)(
                         "EXEC sp_Compras_update @IdCompania, @IdCompra, @FecCompra, @IdFactura, @FecFactura, @Suplidor, @IdParte, @Cantidad, @PrecioCompra, @Estado",
@@ -181,13 +202,17 @@ Partial Public Class fc_Compras
                                   .FecCompra = fecCompra, .IdFactura = tbIdFactura.Text,
                                   .FecFactura = fecFactura, .Suplidor = tbSuplidor.Text,
                                   .IdParte = uc_Partes.SelectedValue, .Cantidad = tbCantidad.Text,
-                                  .PrecioCompra = tbPrecioCompra.Text, .Estado = "A"})
+                                  .PrecioCompra = tbPrecioCompra.Text, .Estado = "A"}, tran)
                 End If
 
                 If iRes <> 0 Then
+                    tran.Rollback()
                     lblMensaje.Text = "Actualizacion no realizada"
                     Return False
                 End If
+
+                tran.Commit()
+            End Using
             End Using
             refrescar()
             crearRegistro()
@@ -221,9 +246,12 @@ Partial Public Class fc_Compras
         divListado.Visible = False
         divFormulario.Visible = True
 
-        tbFecCompra.Text = Format(Today.Date, "dd/MM/yyyy")
+        tbFecCompra.Text = Format(Today.Date, "yyyy-MM-dd")
         Dim fecha As Date = CDate(tbFecCompra.Text)
-        tbIdCompra.Text = Class_Consultas.Secuencia(pCompania, "COMPRA", fecha, Class_Seccion.Usuario).ToString()
+        ' Solo muestra el proximo numero; el definitivo se asigna al guardar
+        tbIdCompra.Text = Class_Consultas.SecuenciaPeek(pCompania, "COMPRA", fecha).ToString()
+        tbIdCompra.ReadOnly = True
+        EsNuevo = True
 
         lblEstado.Text = "(NUEVO)"
         lblEstado.ForeColor = Drawing.Color.Blue

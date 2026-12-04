@@ -76,7 +76,7 @@
                                     <ItemTemplate>
                                         <tr style="font-size: 12px; font-family: calibri;">
                                             <td style="text-align: center;"><%# Eval("IdDeposito")%></td>
-                                            <td style="text-align: center;"><%# Eval("FechaDeposito")%></td>
+                                            <td style="text-align: center;"><%# Eval("FechaDeposito", "{0:dd/MM/yyyy}")%></td>
                                             <td style="text-align: left;"><%# Eval("NombreBanco")%> - <%# Eval("DescCuenta")%> (<%# Eval("NumCuenta")%>)</td>
                                             <td style="text-align: center;"><%# Eval("TipoDeposito")%></td>
                                             <td style="text-align: center;"><%# Eval("NumeroReferencia")%></td>

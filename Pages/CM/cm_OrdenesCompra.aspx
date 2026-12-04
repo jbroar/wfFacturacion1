@@ -57,7 +57,7 @@
                                     <ItemTemplate>
                                         <tr style="font-size: 11px; font-family: calibri;">
                                             <td style="text-align: center;"><%# Eval("NumOrden")%></td>
-                                            <td style="text-align: center;"><%# Eval("FecOrden", "{0:d}")%></td>
+                                            <td style="text-align: center;"><%# Eval("FecOrden", "{0:dd/MM/yyyy}")%></td>
                                             <td style="text-align: left;"><%# Eval("Suplidor")%></td>
                                             <td style="text-align: center;"><%# If(Eval("FecVencimiento") Is Nothing OrElse Eval("FecVencimiento").ToString = "", "-", CDate(Eval("FecVencimiento")).ToString("dd/MM/yyyy"))%></td>
                                             <td style="text-align: right;"><%# Eval("SubTotal", "{0:N2}")%></td>

@@ -47,7 +47,7 @@
                                             <td style="text-align: left;"><%# Eval("Nombre")%></td>
                                             <td style="text-align: center;"><%# Eval("IdFicha")%></td>
                                             <td style="text-align: center;"><%# Eval("IdRecibo")%></td>
-                                            <td style="text-align: center;"><%# Eval("FecRecibo", "{0:d}")%></td>
+                                            <td style="text-align: center;"><%# Eval("FecRecibo", "{0:dd/MM/yyyy}")%></td>
                                             <td style="text-align: right;"><%# Eval("Importe", "{0:c}")%></td>
                                             <td style="text-align: center;"><%# Eval("DescEstado")%></td>
                                             <td>
@@ -114,7 +114,7 @@
                                                         <tr style="font-size: 12px; font-family: calibri;">
                                                             <td style="text-align: center;"><%# Eval("Seq")%></td>
                                                             <td style="text-align: center;"><%# Eval("IdFactura")%></td>
-                                                            <td style="text-align: center;"><%# Eval("FecFactura", "{0:d}")%></td>
+                                                            <td style="text-align: center;"><%# Eval("FecFactura", "{0:dd/MM/yyyy}")%></td>
                                                             <td style="text-align: center;"><%# Eval("Descripcion")%></td>
                                                             <td style="text-align: center;"><%# Eval("Cobrado", "{0:c}")%></td>
                                                         </tr>

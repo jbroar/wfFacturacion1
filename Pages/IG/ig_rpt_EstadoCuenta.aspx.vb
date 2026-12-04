@@ -62,7 +62,7 @@ Partial Public Class ig_rpt_EstadoCuenta
         End If
         rptMov.DataSource = filas
         rptMov.DataBind()
-        lblTitulo.Text = ddlCuenta.SelectedItem.Text & "  |  " & tbDesde.Text & " al " & tbHasta.Text
+        lblTitulo.Text = ddlCuenta.SelectedItem.Text & "  |  " & ClsFunciones.FechaDMA(tbDesde.Text) & " al " & ClsFunciones.FechaDMA(tbHasta.Text)
         lblEntradas.Text = filas.Sum(Function(f) f.Entrada).ToString("N2")
         lblSalidas.Text = filas.Sum(Function(f) f.Salida).ToString("N2")
         lblSaldoFinal.Text = filas.Last().Saldo.ToString("N2")

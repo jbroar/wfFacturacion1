@@ -26,7 +26,7 @@ Partial Public Class cr_rpt_CuadreRodajes
         divFormulario.Visible = True
         divReporte.Visible = False
         btnProcesar.Visible = True
-        tbFecha.Text = Today.Date.ToString("dd/MM/yyyy")
+        tbFecha.Text = Today.Date.ToString("yyyy-MM-dd")
         tbLinea.Text = "25"
         tbFecha.Focus()
     End Sub

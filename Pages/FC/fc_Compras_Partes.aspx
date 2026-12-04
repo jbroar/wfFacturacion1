@@ -50,7 +50,7 @@
                                         <ItemTemplate>
                                             <tr style="font-size: 12px; font-family: calibri;">
                                                 <td style="text-align: center;"><%# Eval("NumCompra")%></td>
-                                                <td style="text-align: center;"><%# Eval("FecCompra", "{0:d}")%></td>
+                                                <td style="text-align: center;"><%# Eval("FecCompra", "{0:dd/MM/yyyy}")%></td>
                                                 <td style="text-align: left;"><%# Eval("Suplidor")%></td>
                                                 <td style="text-align: center;"><%# Eval("SuplidorTel")%></td>
                                                 <td style="text-align: right;"><%# Eval("Importe", "{0:n}")%></td>
@@ -105,7 +105,7 @@
                             <div class="form-group">
                                 <label class="col-md-2 col-xs-12 control-label">FECHA</label>
                                 <div class="col-md-4 col-xs-12">
-                                    <asp:TextBox CssClass="form-control" ID="tbFecCompra" runat="server"></asp:TextBox>
+                                    <asp:TextBox CssClass="form-control" ID="tbFecCompra" TextMode="Date" runat="server"></asp:TextBox>
                                 </div>
                             </div>
                         </div>

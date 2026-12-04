@@ -56,9 +56,9 @@
                                     <ItemTemplate>
                                         <tr style="font-size: 12px; font-family: calibri;">
                                             <td style="text-align: center;"><%# Eval("IdCompra")%></td>
-                                            <td style="text-align: center;"><%# Eval("FecCompra", "{0:d}")%></td>
+                                            <td style="text-align: center;"><%# Eval("FecCompra", "{0:dd/MM/yyyy}")%></td>
                                             <td style="text-align: center;"><%# Eval("IdFactura")%></td>
-                                            <td style="text-align: center;"><%# Eval("FecFactura", "{0:d}")%></td>
+                                            <td style="text-align: center;"><%# Eval("FecFactura", "{0:dd/MM/yyyy}")%></td>
                                             <td style="text-align: center;"><%# Eval("Suplidor")%></td>
                                             <td style="text-align: center;"><%# Eval("Descripcion")%></td>
                                             <td style="text-align: center;"><%# Eval("Cantidad")%></td>
@@ -91,7 +91,7 @@
                         <div class="form-group">
                             <label class="col-md-3 col-xs-12 control-label">FECHA</label>
                             <div class="col-md-9 col-xs-12">
-                                <asp:TextBox CssClass="form-control" ID="tbFecCompra" runat="server"></asp:TextBox>
+                                <asp:TextBox CssClass="form-control" ID="tbFecCompra" TextMode="Date" runat="server"></asp:TextBox>
                             </div>
                         </div>
                         <div class="form-group">
@@ -103,7 +103,7 @@
                         <div class="form-group">
                             <label class="col-md-3 col-xs-12 control-label">FECHA FACT</label>
                             <div class="col-md-9 col-xs-12">
-                                <asp:TextBox CssClass="form-control" ID="tbFecFactura" runat="server"></asp:TextBox>
+                                <asp:TextBox CssClass="form-control" ID="tbFecFactura" TextMode="Date" runat="server"></asp:TextBox>
                             </div>
                         </div>
                         <div class="form-group">

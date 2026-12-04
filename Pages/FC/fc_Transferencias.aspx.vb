@@ -15,7 +15,7 @@ Partial Public Class fc_Transferencias
         End If
 
         If Not Page.IsPostBack Then
-            tbFecha.Text = Today.Date.ToString("dd/MM/yyyy")
+            tbFecha.Text = Today.Date.ToString("yyyy-MM-dd")
             refrescar()
         End If
         lblMensaje.Text = Nothing
@@ -25,7 +25,7 @@ Partial Public Class fc_Transferencias
         Try
             divListado.Visible = True
             pnlMensaje.Visible = False
-            tbFecha.Text = Today.Date.ToString("dd/MM/yyyy")
+            tbFecha.Text = Today.Date.ToString("yyyy-MM-dd")
         Catch ex As Exception
             lblMensaje.Text = "Lista de registos no puede ser presentada. (" & ex.Message & ")"
         End Try

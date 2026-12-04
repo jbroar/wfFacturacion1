@@ -24,7 +24,7 @@ Partial Public Class fc_rpt_ResumenCobrosDia
         divFormulario.Visible = True
         divReporte.Visible = False
         btnProcesar.Visible = True
-        tbFecha.Text = Today.Date.ToString("dd/MM/yyyy")
+        tbFecha.Text = Today.Date.ToString("yyyy-MM-dd")
         tbFecha.Focus()
     End Sub
 

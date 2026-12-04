@@ -19,7 +19,7 @@
             <div class="form-group">
                 <label style="font-size: 11px; font-family: Calibri;" class="col-md-2 col-xs-12 control-label">FECHA</label>
                 <div class="col-md-3 col-xs-12">
-                    <asp:TextBox ID="tbFecha" runat="server" CssClass="form-control"></asp:TextBox>
+                    <asp:TextBox ID="tbFecha" TextMode="Date" runat="server" CssClass="form-control"></asp:TextBox>
                 </div>
             </div>
             <div class="form-group">
@@ -54,7 +54,7 @@
                                 <ItemTemplate>
                                     <tr style="font-size: 12px; font-family: calibri;">
                                         <td style="text-align: center;"><%# Eval("NumFactura", "{0:D6}")%></td>
-                                        <td style="text-align: center;"><%# Eval("Fecha", "{0:d}")%></td>
+                                        <td style="text-align: center;"><%# Eval("Fecha", "{0:dd/MM/yyyy}")%></td>
                                         <td style="text-align: left;"><%# Eval("QuienEnvia")%></td>
                                         <td style="text-align: left;"><%# Eval("QuienRecibe")%></td>
                                         <td style="text-align: right;"><%# Eval("Importe", "{0:n2}")%></td>

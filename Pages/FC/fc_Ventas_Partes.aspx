@@ -56,7 +56,7 @@
                                             <td style="text-align: left;width: 60px;"><%# Eval("IdFicha")%></td>
                                             <td style="text-align: left;"><%# Eval("nombre")%></td>
                                             <td style="text-align: center;"><%# Eval("IdFactura")%></td>
-                                            <td style="text-align: center;"><%# Eval("FecFactura", "{0:d}")%></td>
+                                            <td style="text-align: center;"><%# Eval("FecFactura", "{0:dd/MM/yyyy}")%></td>
                                             <td style="text-align: left;"><%# DescChofer(Eval("IdChofer"), Eval("Chofer"), Eval("Apodo")) %></td>
                                             <td style="text-align: center;"><%# DescCondicion(Eval("Condicion")) %></td>
                                             <td style="text-align: right;"><%# Eval("Importe")%></td>
@@ -110,7 +110,7 @@
                             <div class="form-group">
                                 <label class="col-md-2 col-xs-12 control-label">FECHA</label>
                                 <div class="col-md-4 col-xs-12">
-                                    <asp:TextBox CssClass="form-control" ID="tbFecFactura" runat="server"></asp:TextBox>
+                                    <asp:TextBox CssClass="form-control" ID="tbFecFactura" TextMode="Date" runat="server"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="form-group">

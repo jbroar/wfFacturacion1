@@ -19,7 +19,7 @@ Partial Public Class cr_Facturas_Rodajes
         End If
 
         If Not Page.IsPostBack Then
-            tbFecha.Text = Today.Date.ToString("dd/MM/yyyy")
+            tbFecha.Text = Today.Date.ToString("yyyy-MM-dd")
             refrescar()
         End If
 
@@ -90,8 +90,9 @@ Partial Public Class cr_Facturas_Rodajes
         Dim pFicha As String = e.CommandArgument
 
         Using db = DbConnectionFactory.CrearConexion()
-
-            Dim pIdFactura As Integer = Class_Consultas.Secuencia(pCompania, "COMBUSTIBLE", fecha, Class_Seccion.Usuario).ToString()
+        Using tran = db.BeginTransaction()
+            ' Numero y factura en una sola transaccion: si falla, no se salta la secuencia
+            Dim pIdFactura As Integer = Class_Consultas.Secuencia(db, tran, pCompania, "COMBUSTIBLE", fecha, Class_Seccion.Usuario)
 
             Dim iRes As Integer = db.ExecuteScalar(Of Integer)(
                 "EXEC sp_Facturas_Rodaje @usuario, @Programa, @IdCompania, @FecFactura, @IdFicha, @IdFactura, @TipFactura, @Festivo, @Lavado",
@@ -103,13 +104,17 @@ Partial Public Class cr_Facturas_Rodajes
                           .IdFactura = pIdFactura,
                           .TipFactura = pTipFactura,
                           .Festivo = tbFestivo.Text,
-                          .Lavado = drpLavado.SelectedValue})
+                          .Lavado = drpLavado.SelectedValue}, tran)
 
             If iRes < 0 Then
+                tran.Rollback()
                 lblMensaje.Text = "Datos no fueron transferido. Verifica e intentalo otra vez."
                 tbFecha.Focus()
                 Return
             End If
+
+            tran.Commit()
+        End Using
         End Using
         CargarTablas()
     End Sub
@@ -158,11 +163,13 @@ Partial Public Class cr_Facturas_Rodajes
         Dim pFactura As Integer = 0
 
         Using db = DbConnectionFactory.CrearConexion()
+        Using tran = db.BeginTransaction()
+            ' Todo el lote en una transaccion: si algo falla, se revierten facturas y numeros
             For Each r As System.Web.UI.WebControls.RepeaterItem In rpt_FichasSocio.Items
                 Dim IdFicha As String = CType(r.FindControl("lblIdFicha"), System.Web.UI.WebControls.Label).Text
 
                 'Dim fecha As Date = CDate(tbFecFactura.Text)
-                pFactura = Class_Consultas.Secuencia(pCompania, "COMBUSTIBLE", fecha, Class_Seccion.Usuario).ToString()
+                pFactura = Class_Consultas.Secuencia(db, tran, pCompania, "COMBUSTIBLE", fecha, Class_Seccion.Usuario)
 
                 db.Execute("EXEC sp_Facturas_Rodaje @usuario, @programa, @IdCompania, @FecFactura, @IdFicha, @IdFactura, @TipFactura, @Festivo, @Lavado",
                 New With {.usuario = Class_Seccion.Usuario,
@@ -173,8 +180,10 @@ Partial Public Class cr_Facturas_Rodajes
                           .IdFactura = pFactura,
                           .TipFactura = pTipFactura,
                           .Festivo = tbFestivo.Text,
-                          .Lavado = drpLavado.SelectedValue})
+                          .Lavado = drpLavado.SelectedValue}, tran)
             Next
+            tran.Commit()
+        End Using
         End Using
         CargarTablas()
     End Sub

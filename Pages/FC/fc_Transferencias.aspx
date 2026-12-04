@@ -14,7 +14,7 @@
                 <div class="form-group pull-right">
                     <label style="font-size:11px; font-family:Calibri;" class="col-md-4 col-xs-12 control-label">FECHA</label>
                     <div class="col-md-8 col-xs-12">
-                        <asp:TextBox CssClass="form-control" ID="tbFecha" runat="server"></asp:TextBox>
+                        <asp:TextBox CssClass="form-control" ID="tbFecha" TextMode="Date" runat="server"></asp:TextBox>
                     </div>
                 </div>
             </div>
@@ -67,7 +67,7 @@
                                     <ItemTemplate>
                                         <tr style="font-size: 12px; font-family: calibri;">
                                             <td style="text-align: center;"><%# Eval("IdFactura")%></td>
-                                            <td style="text-align: center;"><%# Eval("FecFactura", "{0:d}")%></td>
+                                            <td style="text-align: center;"><%# Eval("FecFactura", "{0:dd/MM/yyyy}")%></td>
                                             <td style="text-align: left;"><%# Eval("Chofer")%></td>
                                             <td style="text-align: center;"><%# Eval("IdFichaOrigen")%></td>
                                             <td style="text-align: center;"><%# Eval("Importe")%></td>
@@ -100,7 +100,7 @@
                                     <ItemTemplate>
                                         <tr style="font-size: 12px; font-family: calibri;">
                                             <td style="text-align: center;"><%# Eval("IdFactura")%></td>
-                                            <td style="text-align: center;"><%# Eval("FecFactura", "{0:d}")%></td>
+                                            <td style="text-align: center;"><%# Eval("FecFactura", "{0:dd/MM/yyyy}")%></td>
                                             <td style="text-align: left;"><%# Eval("Chofer")%></td>
                                             <td style="text-align: center;"><%# Eval("IdFichaOrigen")%></td>
                                             <td style="text-align: center;"><%# Eval("Importe")%></td>

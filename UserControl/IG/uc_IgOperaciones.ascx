@@ -89,7 +89,7 @@
                                 <ItemTemplate>
                                     <tr style="font-size: 12px; font-family: calibri;<%# If(CInt(Eval("Estado")) = 3, " color: #999; text-decoration: line-through;", "") %>">
                                         <td style="text-align: center;"><%# Eval("Numero")%></td>
-                                        <td style="text-align: center;"><%# Eval("Fecha")%></td>
+                                        <td style="text-align: center;"><%# Eval("Fecha", "{0:dd/MM/yyyy}")%></td>
                                         <td style="text-align: center;"><%# Eval("IdTipDoc")%></td>
                                         <td style="text-align: left;"><%# Eval("DescConcepto")%><%# If(CBool(Eval("EsAutomatica")), " <i class='fa fa-cog' title='Carga automatica'></i>", "")%></td>
                                         <td style="text-align: left;"><%# Eval("DescCuenta")%></td>

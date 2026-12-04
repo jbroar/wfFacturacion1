@@ -25,7 +25,7 @@
         }
     </style>
 </head>
-<body>
+<body class="x-dashboard-dark">
     <form runat="server" id="Form1" class="form-horizontal">
         <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
 

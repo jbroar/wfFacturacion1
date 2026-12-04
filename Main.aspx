@@ -225,7 +225,8 @@
                                 <p style="font-size:12px; color:#555;">Combustibles, partes y cobros</p>
                             </div>
                         </asp:LinkButton>
-                    </div>
+                    </div> 
+
                     <%-- Rodajes --%>
                     <div class="col-md-4" style="margin-bottom:20px;">
                         <asp:LinkButton ID="lnkRodajes" runat="server" CssClass="widget widget-default widget-item-icon"
@@ -253,19 +254,6 @@
                             </div>
                         </asp:LinkButton>
                     </div>
-
-                    <%-- Prestamos --%>
-<%--                    <div class="col-md-4" style="margin-bottom:20px;">
-                        <asp:LinkButton ID="lnkPrestamos" runat="server" CssClass="widget widget-default widget-item-icon" style="display:block; text-decoration:none; color:inherit;">
-                            <div class="col-md-3" style="padding:10px;">
-                                <span class="fa fa-money" style="font-size:50px; color:#1a3a5c;"></span>
-                            </div>
-                            <div class="col-md-9" style="padding:15px 5px;">
-                                <h4 style="margin:5px 0; color:#1a3a5c;"><b>PRESTAMOS</b></h4>
-                                <p style="font-size:12px; color:#555;">Gestion de prestamos y cobros</p>
-                            </div>
-                        </asp:LinkButton>
-                    </div>--%>
 
                     <%-- Compras --%>
                     <div class="col-md-4" style="margin-bottom:20px;">
@@ -305,7 +293,7 @@
                             </div>
                             <div class="col-md-9" style="padding:15px 5px;">
                                 <h4 style="margin:5px 0; color:#1a3a5c;"><b>ENVIOS</b></h4>
-                                <p style="font-size:12px; color:#555;">Envios y reseccion de Paquetes</p>
+                                <p style="font-size:12px; color:#555;">Envios y resección de Paquetes</p>
                             </div>
                         </asp:LinkButton>
                     </div>
@@ -319,10 +307,23 @@
                             </div>
                             <div class="col-md-9" style="padding:15px 5px;">
                                 <h4 style="margin:5px 0; color:#1a3a5c;"><b>LAVADO</b></h4>
-                                <p style="font-size:12px; color:#555;">Lavado de vehiculos de la Rampa</p>
+                                <p style="font-size:12px; color:#555;">Lavado de vehículos de la Rampa</p>
                             </div>
                         </asp:LinkButton>
                     </div>
+
+                    <%-- Prestamos --%>
+<%--                    <div class="col-md-4" style="margin-bottom:20px;">
+                        <asp:LinkButton ID="lnkPrestamos" runat="server" CssClass="widget widget-default widget-item-icon" style="display:block; text-decoration:none; color:inherit;">
+                            <div class="col-md-3" style="padding:10px;">
+                                <span class="fa fa-money" style="font-size:50px; color:#1a3a5c;"></span>
+                            </div>
+                            <div class="col-md-9" style="padding:15px 5px;">
+                                <h4 style="margin:5px 0; color:#1a3a5c;"><b>PRESTAMOS</b></h4>
+                                <p style="font-size:12px; color:#555;">Gestion de prestamos y cobros</p>
+                            </div>
+                        </asp:LinkButton>
+                    </div>--%>
 
                 </div>
             </div>

@@ -40,8 +40,8 @@ Partial Public Class fc_rpt_RecibosPeriodo
     Private Sub refrescar()
         divFormulario.Visible = True
         divReporte.Visible = False
-        tbFecDesde.Text = Today.Date.ToString("dd/MM/yyyy")
-        tbFecHasta.Text = Today.Date.ToString("dd/MM/yyyy")
+        tbFecDesde.Text = Today.Date.ToString("yyyy-MM-dd")
+        tbFecHasta.Text = Today.Date.ToString("yyyy-MM-dd")
         drpFicha.Focus()
     End Sub
 

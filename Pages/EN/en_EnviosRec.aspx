@@ -62,7 +62,7 @@
                                     <ItemTemplate>
                                         <tr>
                                             <td style="font-size: 11px; text-align: center; font-family: calibri;"><%# Eval("NumFactura")%></td>
-                                            <td style="font-size: 11px; text-align: center; font-family: calibri;"><%# Eval("FecFactura", "{0:d}")%></td>
+                                            <td style="font-size: 11px; text-align: center; font-family: calibri;"><%# Eval("FecFactura", "{0:dd/MM/yyyy}")%></td>
                                             <td style="font-size: 11px; text-align: right; font-family: calibri;"><%# Eval("Importe", "{0:c}")%></td>
                                             <td style="font-size: 11px; text-align: left; font-family: calibri;"><%# Eval("DescParadaDestino")%></td>
                                             <td style="font-size: 11px; text-align: left; font-family: calibri;"><%# Eval("QuienEnvia")%></td>
@@ -105,7 +105,7 @@
                             <div class="form-group">
                                 <label class="col-md-3 col-xs-12 control-label">FECRECIBO</label>
                                 <div class="col-md-9 col-xs-12">
-                                    <asp:TextBox CssClass="form-control" ID="tbFecRecibo" runat="server"></asp:TextBox>
+                                    <asp:TextBox CssClass="form-control" TextMode="Date" ID="tbFecRecibo" TextMode="Date" runat="server"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="form-group">

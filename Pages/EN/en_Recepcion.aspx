@@ -47,7 +47,7 @@
                                     <ItemTemplate>
                                         <tr style="font-size: 12px; font-family: calibri;">
                                             <td style="text-align: center;"><%# Eval("NumEnvio")%></td>
-                                            <td style="text-align: center;"><%# Eval("Fecha", "{0:d}")%></td>
+                                            <td style="text-align: center;"><%# Eval("Fecha", "{0:dd/MM/yyyy}")%></td>
                                             <td style="text-align: left;"><%# Eval("DescAgenciaOrigen")%></td>
                                             <td style="text-align: left;"><%# Eval("IdFicha")%></td>
                                             <td style="text-align: left;"><%# Eval("Apodo")%></td>
@@ -120,7 +120,7 @@
                                         <ItemTemplate>
                                             <tr style="font-size: 12px; font-family: calibri;">
                                                 <td style="text-align: center;"><%# Eval("NumFactura", "{0:D6}")%></td>
-                                                <td style="text-align: center;"><%# Eval("FecFactura", "{0:d}")%></td>
+                                                <td style="text-align: center;"><%# Eval("FecFactura", "{0:dd/MM/yyyy}")%></td>
                                                 <td style="text-align: left;"><%# Eval("QuienEnvia")%></td>
                                                 <td style="text-align: left;"><%# Eval("QuienRecibe")%></td>
                                                 <td style="text-align: right;"><%# Eval("Importe", "{0:c}")%></td>

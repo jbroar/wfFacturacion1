@@ -84,7 +84,7 @@
                         </headertemplate>
                         <itemtemplate>
                             <tr>
-                                <td><%# Eval("FecMovimiento") %></td>
+                                <td><%# Eval("FecMovimiento", "{0:dd/MM/yyyy}")%></td>
                                 <td><%# Eval("Codigo") & " " & Eval("Producto") %></td>
                                 <td class="text-center">
                                     <%# If(Eval("Tipo").ToString="ENTRADA",

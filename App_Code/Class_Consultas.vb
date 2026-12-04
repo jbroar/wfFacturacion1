@@ -208,6 +208,23 @@ Public Class Class_Consultas
 		Return Numero
 	End Function
 
+	' Sobrecarga: usa la conexion y transaccion del llamador para que el numero
+	' se revierta si falla el resto del guardado (evita saltos en la secuencia).
+	Public Shared Function Secuencia(ByVal db As IDbConnection, ByVal tran As IDbTransaction, ByVal pCompania As Integer, ByVal Modulo As String, ByVal pFecha As Date, ByVal Usuario As String) As Integer
+		Return db.ExecuteScalar(Of Integer)(
+			"EXEC sp_FacturaSecuenciaMensual_next @IdCompania, @Modulo, @FechaFactura, @Usuario",
+			New With {.IdCompania = pCompania, .Modulo = Modulo, .FechaFactura = pFecha, .Usuario = Usuario}, tran)
+	End Function
+
+	' Proximo numero tentativo sin consumirlo.
+	Public Shared Function SecuenciaPeek(ByVal pCompania As Integer, ByVal Modulo As String, ByVal pFecha As Date) As Integer
+		Using db = DbConnectionFactory.CrearConexion()
+			Return db.ExecuteScalar(Of Integer)(
+				"EXEC sp_FacturaSecuenciaMensual_peek @IdCompania, @Modulo, @FechaFactura",
+				New With {.IdCompania = pCompania, .Modulo = Modulo, .FechaFactura = pFecha})
+		End Using
+	End Function
+
 
 
 	'Public Shared Function Busca_FacturasDetalleId(ByVal pCompania As Integer, ByVal IdFactura As Integer,

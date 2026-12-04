@@ -25,7 +25,7 @@ Partial Public Class fc_rpt_CuadrePartesRecibos
         divReporte.Visible = False
         btnProcesar.Visible = True
         'hlPdf.Visible = False
-        tbFecha.Text = Today.Date.ToString("dd/MM/yyyy")
+        tbFecha.Text = Today.Date.ToString("yyyy-MM-dd")
         tbFecha.Focus()
     End Sub
 

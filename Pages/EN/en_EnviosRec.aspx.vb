@@ -169,9 +169,10 @@ Partial Class en_EnviosRec
     Private Sub mLimpiarCampos()
 
         Dim Modulo As String = "ENVIOREC"
-        tbFecRecibo.Text = Format(Today.Date, "dd/MM/yyyy")
+        tbFecRecibo.Text = Format(Today.Date, "yyyy-MM-dd")
         Dim fecha As Date = CDate(tbFecRecibo.Text)
-        tbNumRecibo.Text = Class_Consultas.Secuencia(pCompania, Modulo, fecha, Class_Seccion.Usuario).ToString()
+        ' Solo muestra el proximo numero; el definitivo se asigna al guardar (dentro de la transaccion)
+        tbNumRecibo.Text = Class_Consultas.SecuenciaPeek(pCompania, Modulo, fecha).ToString()
 
         tbIdEnvioRec.Text = Nothing
         tbFecRecibo.ReadOnly = True
@@ -317,6 +318,12 @@ Partial Class en_EnviosRec
         Try
             Dim pIdEnvioFac As Integer = CInt(tbIdEnvioFac.Text)
             Using db = DbConnectionFactory.CrearConexion()
+                Using tran = db.BeginTransaction()
+                ' Numero definitivo: se genera aqui, en la misma transaccion, para no saltar la secuencia
+                If CInt(If(tbIdEnvioRec.Text = "", "0", tbIdEnvioRec.Text)) = 0 Then
+                    tbNumRecibo.Text = Class_Consultas.Secuencia(db, tran, pCompania, "ENVIOREC", CDate(tbFecRecibo.Text), Class_Seccion.Usuario).ToString()
+                End If
+
                 pIdRecibo = db.ExecuteScalar(Of Integer)(
                     "EXEC sp_env_Recibos_Mant @IdRecibo, @NumRecibo, @FecRecibo, @IdEnvioFac, @IdAgencia, @Hora, @Recibe, @Cedula, @TelRecibe, @Despacha, @Cobrado, @Comentario, @Estado, @IdUsuario",
                     New With {.IdRecibo = CInt(If(tbIdEnvioRec.Text = "", "0", tbIdEnvioRec.Text)),
@@ -332,7 +339,9 @@ Partial Class en_EnviosRec
                               .Cobrado = CDec(If(tbCobrado.Text = "", "0", tbCobrado.Text)),
                               .Comentario = tbComentario.Text,
                               .Estado = "A",
-                              .IdUsuario = Class_Seccion.IdUsuario})
+                              .IdUsuario = Class_Seccion.IdUsuario}, tran)
+                tran.Commit()
+                End Using
 
                 Dim pEnvio = db.Query(Of DtoEnvioFacList)("EXEC sp_env_Facturas_List @IdCompania, @IdFactura",
                                       New With {.IdCompania = pCompania, .IdFactura = pIdEnvioFac}).FirstOrDefault()

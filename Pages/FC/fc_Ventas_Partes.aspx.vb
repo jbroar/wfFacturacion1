@@ -8,6 +8,17 @@ Partial Public Class fc_Ventas_Partes
     Dim pTipFactura As Integer = 2
     Dim pCompania As Integer
 
+    ' True mientras el documento es nuevo: el numero mostrado es tentativo (peek)
+    ' y el definitivo se genera al guardar, dentro de la transaccion.
+    Private Property EsNuevo As Boolean
+        Get
+            Return CBool(If(ViewState("EsNuevo"), False))
+        End Get
+        Set(value As Boolean)
+            ViewState("EsNuevo") = value
+        End Set
+    End Property
+
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         If (Class_Seccion.Compania > 0 And Class_Seccion.Compania < 9999) And Class_Seccion.IdUsuario > 0 Then
@@ -94,8 +105,10 @@ Partial Public Class fc_Ventas_Partes
                                                  New With {.IdCompania = pCompania, .IdFactura = pIdFactura, .FecFactura = pFecFactura})
 
                 If dat IsNot Nothing Then
+                    EsNuevo = False
+                    tbIdFactura.ReadOnly = False
                     tbIdFactura.Text = dat.IdFactura
-                    tbFecFactura.Text = ClsFunciones.ParseFecha(dat.FecFactura).ToString("dd/MM/yyyy")
+                    tbFecFactura.Text = ClsFunciones.ParseFecha(dat.FecFactura).ToString("yyyy-MM-dd")
                     uc_FichasAll.SelectedValue = dat.IdFicha
                     tbIdFicha.Text = dat.IdFicha
                     uc_Choferes.SelectedValue = dat.IdChofer
@@ -184,6 +197,8 @@ Partial Public Class fc_Ventas_Partes
     End Sub
 
     Private Sub mLimpiarCampos()
+        EsNuevo = False
+        tbIdFactura.ReadOnly = False
         tbIdFactura.Text = Nothing
         tbFecFactura.Text = Nothing
         tbIdFicha.Text = Nothing
@@ -235,6 +250,12 @@ Partial Public Class fc_Ventas_Partes
 
         Dim fecha As Date = CDate(tbFecFactura.Text)
         Using db = DbConnectionFactory.CrearConexion()
+        Using tran = db.BeginTransaction()
+            ' Numero definitivo: se genera aqui, en la misma transaccion, para no saltar la secuencia
+            If EsNuevo Then
+                tbIdFactura.Text = Class_Consultas.Secuencia(db, tran, pCompania, "COMBUSTIBLE", fecha, Class_Seccion.Usuario).ToString()
+            End If
+
             Dim iRes As Integer = db.ExecuteScalar(Of Integer)(
                     "EXEC sp_Facturas_Mant @Usuario, @Programa, @FechaUdt, @IdCompania, @IdFactura, @FecFactura, @IdFicha, @IdChofer, @Chofer, @IdFichaOrigen, @TipFactura, @FecPago, @Condicion, @Importe, @Mora, @Cobrado, @Comentario, @Estado, @Placa, @Lavado, @IdSocioResponsable, @IdBomba, @LecturaBomba",
                     New With {.Usuario = Class_Seccion.Usuario,
@@ -259,7 +280,7 @@ Partial Public Class fc_Ventas_Partes
                               .Lavado = "N",
                               .IdSocioResponsable = If(uc_Autoriza.SelectedValue = 0, 0, CInt(uc_Autoriza.SelectedValue)),
                               .IdBomba = 0,
-                              .LecturaBomba = 0})
+                              .LecturaBomba = 0}, tran)
 
             If iRes = 0 Then
 
@@ -277,17 +298,18 @@ Partial Public Class fc_Ventas_Partes
                                   .Cantidad = item.Cantidad,
                                   .Precio = item.Precio,
                                   .Importe = item.Importe,
-                                  .Estado = "A"})
+                                  .Estado = "A"}, tran)
 
                 Next
             End If
             If iRes <> 0 Then
+                tran.Rollback()
                 lblMensaje.Text = "Actualizacion no realizada"
                 Return False
             End If
 
             If DrpCondicion.SelectedValue = "1" Then
-                Dim pRecibo As Integer = Class_Consultas.Secuencia(pCompania, "RECIBO", fecha, Class_Seccion.Usuario).ToString()
+                Dim pRecibo As Integer = Class_Consultas.Secuencia(db, tran, pCompania, "RECIBO", fecha, Class_Seccion.Usuario)
 
                 Dim pRes As Integer = db.ExecuteScalar(Of Integer)(
                     "EXEC sp_Recibos_Mant @Usuario, @Programa, @FechaUdt, @IdCompania, @IdRecibo, @FecRecibo, @IdFicha, @TipPago, @Importe, @Comentario, @Estado, @IdAgencia, @IdUsuario",
@@ -303,9 +325,10 @@ Partial Public Class fc_Ventas_Partes
                               .Comentario = "Cobro mediane compra al contado",
                               .Estado = "A",
                               .IdAgencia = Class_Seccion.IdAgencia,
-                              .IdUsuario = Class_Seccion.IdUsuario})
+                              .IdUsuario = Class_Seccion.IdUsuario}, tran)
 
                 If pRes <> 0 Then
+                    tran.Rollback()
                     lblMensaje.Text = "Actualizacion de recibo no realizada"
                     Return False
                 End If
@@ -326,11 +349,13 @@ Partial Public Class fc_Ventas_Partes
                                       .FecFactura = fecha,
                                       .Cobrado = CDbl(tbImporte.Text),
                                       .Estado = "A",
-                                      .TipFactura = pTipFactura})
+                                      .TipFactura = pTipFactura}, tran)
 
                 End If
             End If
 
+            tran.Commit()
+        End Using
         End Using
 
         Dim htmlBytes As Byte() = Nothing
@@ -420,9 +445,12 @@ Partial Public Class fc_Ventas_Partes
         divListado.Visible = False
         divFormulario.Visible = True
 
-        tbFecFactura.Text = Format(Today.Date, "dd/MM/yyyy")
+        tbFecFactura.Text = Format(Today.Date, "yyyy-MM-dd")
         Dim fecha As Date = CDate(tbFecFactura.Text)
-        tbIdFactura.Text = Class_Consultas.Secuencia(pCompania, "COMBUSTIBLE", fecha, Class_Seccion.Usuario).ToString()
+        ' Solo muestra el proximo numero; el definitivo se asigna al guardar
+        tbIdFactura.Text = Class_Consultas.SecuenciaPeek(pCompania, "COMBUSTIBLE", fecha).ToString()
+        tbIdFactura.ReadOnly = True
+        EsNuevo = True
 
         tbTipFactura.Text = 2
         tbFecPago.Text = "2999-12-31"

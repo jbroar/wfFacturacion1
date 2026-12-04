@@ -24,8 +24,8 @@ Partial Public Class fc_rpt_FacturasFechas
         divFormulario.Visible = True
         divReporte.Visible = False
         btnProcesar.Visible = True
-        tbFecDesde.Text = Today.Date.ToString("dd/MM/yyyy")
-        tbFecHasta.Text = Today.Date.ToString("dd/MM/yyyy")
+        tbFecDesde.Text = Today.Date.ToString("yyyy-MM-dd")
+        tbFecHasta.Text = Today.Date.ToString("yyyy-MM-dd")
         tbFecDesde.Focus()
     End Sub
 

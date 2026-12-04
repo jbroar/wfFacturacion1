@@ -139,7 +139,7 @@
                                                     <asp:HiddenField ID="hfTipFactura" runat="server" Value='<%# Eval("TipFactura")%>' />
                                                     <asp:Label ID="lblTipFactura" runat="server" Text='<%# Eval("DescTipFactura")%>'></asp:Label></td>
                                                 <td style="text-align: center;">
-                                                    <asp:Label ID="lblFecFactura" runat="server" Text='<%# Eval("FecFactura", "{0:d}")%>'></asp:Label></td>
+                                                    <asp:Label ID="lblFecFactura" runat="server" Text='<%# Eval("FecFactura", "{0:dd/MM/yyyy}")%>'></asp:Label></td>
                                                 <td style="text-align: left;">
                                                     <asp:Label ID="lblChofer" runat="server" Text='<%# Eval("Chofer")%>'></asp:Label></td>
                                                 <td style="text-align: right;">
@@ -185,7 +185,7 @@
                                                             <asp:HiddenField ID="hfTipFactura" runat="server" Value='<%# Eval("TipFactura")%>' />
                                                             <asp:Label ID="lblTipFactura" runat="server" Text='<%# Eval("DescTipFactura")%>'></asp:Label></td>
                                                         <td style="text-align: center;">
-                                                            <asp:Label ID="lblFecFactura" runat="server" Text='<%# Eval("FecFactura", "{0:d}")%>'></asp:Label></td>
+                                                            <asp:Label ID="lblFecFactura" runat="server" Text='<%# Eval("FecFactura", "{0:dd/MM/yyyy}")%>'></asp:Label></td>
                                                         <td style="text-align: center;">
                                                             <asp:Label ID="lblChofer" runat="server" Text='<%# Eval("Chofer")%>'></asp:Label></td>
                                                         <td style="text-align: right;">

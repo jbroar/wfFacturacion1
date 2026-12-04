@@ -64,7 +64,7 @@
                                 <asp:Repeater runat="server" ID="rptMov">
                                     <ItemTemplate>
                                         <tr style="font-size: 12px; font-family: calibri;<%# If(CInt(Eval("Orden")) = 0, " font-weight: bold; background-color: #eef6f6;", "") %>">
-                                            <td style="text-align: center;"><%# Eval("Fecha")%></td>
+                                            <td style="text-align: center;"><%# Eval("Fecha", "{0:dd/MM/yyyy}")%></td>
                                             <td style="text-align: center;"><%# Eval("DescTipo")%></td>
                                             <td style="text-align: center;"><%# Eval("NumeroReferencia")%></td>
                                             <td style="text-align: left;"><%# Eval("Concepto")%></td>

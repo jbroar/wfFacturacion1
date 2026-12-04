@@ -14,8 +14,8 @@ Partial Public Class cm_Kardex
 
         If Not Page.IsPostBack Then
             CargarProductos()
-            tbFecDesde.Text = Format(New Date(Today.Year, Today.Month, 1), "dd/MM/yyyy")
-            tbFecHasta.Text = Format(Today.Date, "dd/MM/yyyy")
+            tbFecDesde.Text = Format(New Date(Today.Year, Today.Month, 1), "yyyy-MM-dd")
+            tbFecHasta.Text = Format(Today.Date, "yyyy-MM-dd")
         End If
 
         lblMensaje.Text = Nothing
@@ -91,8 +91,8 @@ Partial Public Class cm_Kardex
                         Drawing.Color.Red, Drawing.Color.Green)
                 End If
 
-                lblPeriodo.Text = If(tbFecDesde.Text <> "", tbFecDesde.Text, "inicio") &
-                                  " al " & If(tbFecHasta.Text <> "", tbFecHasta.Text, "hoy")
+                lblPeriodo.Text = If(tbFecDesde.Text <> "", ClsFunciones.FechaDMA(tbFecDesde.Text), "inicio") &
+                                  " al " & If(tbFecHasta.Text <> "", ClsFunciones.FechaDMA(tbFecHasta.Text), "hoy")
                 lblTotalMovimientos.Text = kardex.Count.ToString & " registro(s)"
                 divResultados.Visible = True
             End Using
